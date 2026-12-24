@@ -133,20 +133,20 @@ export function discoveryKey(chainId: string, level: number): string {
 }
 
 export function getUnlockedCategories(board: (BoardItem | null)[], level: number): ItemCategory[] {
-  const cats = new Set<ItemCategory>([
-    'bakery',
-    'garden',
-    'tools',
-    'football',
-    'tech',
-    'dolls',
-    'penguins',
-  ]);
-  const hasUnlockedCoffee = board.some(
-    (c) => c && c.kind === 'generator' && c.chainId === 'coffee' && !c.locked
-  );
-  if (hasUnlockedCoffee || level >= 2) {
-    cats.add('coffee');
+  const cats = new Set<ItemCategory>();
+  const allGenDefs = Object.values(GENERATORS);
+  for (const def of allGenDefs) {
+    const unlockedByLevel = level >= def.unlockLevel;
+    const unlockedOnBoard = board.some(
+      (c) => c && c.kind === 'generator' && c.chainId === def.chainId && !c.locked
+    );
+    if (unlockedByLevel || unlockedOnBoard) {
+      cats.add(def.chainId);
+    }
+  }
+  if (cats.size === 0) {
+    cats.add('bakery');
+    cats.add('garden');
   }
   return Array.from(cats);
 }
@@ -169,35 +169,84 @@ function randomInt(min: number, max: number): number {
 export function generateOrder(
   unlockedCategories: ItemCategory[],
   playerLevel: number,
-  existingIds: string[] = []
+  existingIds: string[] = [],
+  completedOrdersCount = 0
 ): Order {
-  const primaryCat = unlockedCategories[randomInt(0, unlockedCategories.length - 1)];
-  const maxTier = Math.min(7, 2 + Math.floor((playerLevel + 1) * 0.75));
-  const minTier = Math.max(2, maxTier - 2);
-  const primaryLevel = randomInt(minTier, Math.max(minTier, Math.min(6, maxTier)));
+  // Effective difficulty ramps smoothly with both level and completed orders
+  const difficulty = Math.max(1, playerLevel + Math.floor(completedOrdersCount / 6) * 0.35);
 
+  const primaryCat = unlockedCategories[randomInt(0, unlockedCategories.length - 1)];
+
+  let minTier = 2;
+  let maxTier = 3;
+  let secondChance = 0;
+  let secondMaxTier = 2;
+
+  if (difficulty < 2) {
+    minTier = 2;
+    maxTier = 3;
+    secondChance = 0;
+  } else if (difficulty < 3) {
+    minTier = 2;
+    maxTier = 4;
+    secondChance = 0.22;
+    secondMaxTier = 2;
+  } else if (difficulty < 5) {
+    minTier = 3;
+    maxTier = 5;
+    secondChance = 0.42;
+    secondMaxTier = 3;
+  } else if (difficulty < 7) {
+    minTier = 3;
+    maxTier = 6;
+    secondChance = 0.58;
+    secondMaxTier = 4;
+  } else {
+    minTier = 4;
+    maxTier = 7;
+    secondChance = 0.72;
+    secondMaxTier = 5;
+  }
+
+  const primaryLevel = randomInt(minTier, Math.max(minTier, maxTier));
   const requirements: OrderRequirement[] = [
     { chainId: primaryCat, level: primaryLevel, count: 1 },
   ];
 
-  // Add second item for medium/higher orders
-  const shouldAddSecond = playerLevel >= 2 && Math.random() < 0.48 && unlockedCategories.length > 1;
+  const shouldAddSecond =
+    unlockedCategories.length > 1 && Math.random() < secondChance;
   if (shouldAddSecond) {
     const others = unlockedCategories.filter((c) => c !== primaryCat);
     const secondCat = others[randomInt(0, others.length - 1)];
-    const secondLevel = randomInt(2, Math.max(2, Math.min(4, maxTier - 1)));
+    const secondLevel = randomInt(2, Math.max(2, Math.min(secondMaxTier, primaryLevel)));
     requirements.push({ chainId: secondCat, level: secondLevel, count: 1 });
+  }
+
+  // On higher difficulty (level 7+), occasionally add a compact 2-item bonus challenge
+  if (
+    difficulty >= 7 &&
+    requirements.length === 1 &&
+    primaryLevel <= 5 &&
+    Math.random() < 0.28
+  ) {
+    requirements[0].count = 2;
   }
 
   let rewardCoins = 0;
   let rewardXp = 0;
   for (const req of requirements) {
     const item = getItemDef(req.chainId, req.level);
-    rewardCoins += Math.round(item.sellValue * 2.1 + req.level * 4);
-    rewardXp += Math.round(req.level * 6 + 6);
+    rewardCoins += Math.round((item.sellValue * 2.1 + req.level * 4) * req.count);
+    rewardXp += Math.round((req.level * 6 + 6) * req.count);
   }
-  const rewardGems = requirements.length > 1 || primaryLevel >= 5 ? 1 : 0;
-  const rewardStars = requirements.length > 1 || primaryLevel >= 4 ? 2 : 1;
+  const rewardGems =
+    primaryLevel >= 6 ? 2 : requirements.length > 1 || primaryLevel >= 4 || requirements[0].count > 1 ? 1 : 0;
+  const rewardStars =
+    primaryLevel >= 6 || (requirements.length > 1 && primaryLevel >= 5)
+      ? 3
+      : requirements.length > 1 || primaryLevel >= 4 || requirements[0].count > 1
+        ? 2
+        : 1;
 
   const citizenId = CITIZEN_BY_CAT[primaryCat];
   const citizen = CITIZENS[citizenId];
@@ -224,59 +273,66 @@ export function createInitialState(): SaveState {
   const board: (BoardItem | null)[] = Array(BOARD_SIZE).fill(null);
 
   // 7x9 grid (rows 0..8, cols 0..6, total 63 cells)
-  // Row 0: Bonus corners + dusty starter previews
+  // Row 0: Bonus corners + cozy starter previews
   board[0] = createBonus('coin', 2);
-  board[2] = createItem('tools', 1);
-  board[3] = createItem('tools', 1);
-  board[4] = createItem('tools', 2, true);
+  board[2] = createItem('bakery', 2, true);
+  board[4] = createItem('garden', 2, true);
   board[6] = createBonus('energy', 2);
 
-  // Row 1: Starter bakery & garden ready-to-merge pairs
+  // Row 1: Ready-to-merge starter pairs for Bakery & Garden
   board[8] = createItem('bakery', 1);
   board[9] = createItem('bakery', 1);
-  board[10] = createItem('bakery', 2, true);
   board[11] = createItem('garden', 1);
   board[12] = createItem('garden', 1);
-  board[13] = createItem('garden', 2, true);
 
-  // Row 2: Classic generators
+  // Row 2: Active Level 1 generators with plenty of open space around them!
   board[15] = createGenerator('gen_bakery');
-  board[17] = createGenerator('gen_garden');
-  board[19] = createGenerator('gen_tools');
+  board[19] = createGenerator('gen_garden');
 
-  // Row 4: New generators — all unlocked right away!
-  board[29] = createGenerator('gen_football');
-  board[30] = createGenerator('gen_tech');
-  board[32] = createGenerator('gen_dolls');
-  board[33] = createGenerator('gen_penguins');
+  // Row 3: Cobwebbed mid-tier milestones to reward early merging
+  board[23] = createItem('bakery', 3, true);
+  board[25] = createItem('garden', 3, true);
 
-  // Row 5: Starter pairs for instant merges with the new 4 chains!
-  board[36] = createItem('football', 1);
-  board[37] = createItem('football', 1);
-  board[38] = createItem('tech', 1);
-  board[39] = createItem('tech', 1);
-  board[40] = createItem('dolls', 1);
-  board[41] = createItem('dolls', 1);
+  // Row 6: Bonus XP star + dusty starter glimpses for upcoming Level 2–3 chains
+  board[42] = createBonus('xp', 2);
+  board[44] = createItem('tools', 1, true);
+  board[46] = createItem('coffee', 1, true);
+  board[48] = createItem('football', 1, true);
 
-  // Row 6: Penguins starter pair + dusty upgrades
-  board[43] = createItem('football', 2, true);
-  board[44] = createItem('tech', 2, true);
-  board[45] = createItem('penguins', 1);
-  board[46] = createItem('penguins', 1);
-  board[47] = createItem('penguins', 2, true);
-  board[48] = createItem('dolls', 2, true);
+  // Row 7–8: Locked mystery generators unlocking gradually from Level 2 to Level 7!
+  board[50] = createGenerator('gen_tools', true);    // Level 2
+  board[52] = createGenerator('gen_coffee', true);   // Level 3
+  board[54] = createGenerator('gen_football', true); // Level 4
+  board[57] = createGenerator('gen_tech', true);     // Level 5
+  board[59] = createGenerator('gen_dolls', true);    // Level 6
+  board[61] = createGenerator('gen_penguins', true); // Level 7
 
-  // Row 8: Locked coffee machine (unlocks at Level 2) + bonus xp star
-  board[56] = createBonus('xp', 2);
-  board[60] = createItem('coffee', 2, true);
-  board[61] = createItem('coffee', 1, true);
-  board[62] = createGenerator('gen_coffee', true);
-
+  // Gentle Level 1 starting orders using only the 2 unlocked generators
   const orders: Order[] = [
     {
       id: createUid('ord'),
       citizenId: 'baker',
       greeting: 'Допоможеш до ранкової вітрини?',
+      requirements: [{ chainId: 'bakery', level: 2, count: 1 }],
+      rewardCoins: 16,
+      rewardXp: 15,
+      rewardGems: 0,
+      rewardStars: 1,
+    },
+    {
+      id: createUid('ord'),
+      citizenId: 'gardener',
+      greeting: 'Зберімо щось квітуче для парку.',
+      requirements: [{ chainId: 'garden', level: 2, count: 1 }],
+      rewardCoins: 16,
+      rewardXp: 15,
+      rewardGems: 0,
+      rewardStars: 1,
+    },
+    {
+      id: createUid('ord'),
+      citizenId: 'baker',
+      greeting: 'Пахне святом на всю вулицю!',
       requirements: [{ chainId: 'bakery', level: 3, count: 1 }],
       rewardCoins: 24,
       rewardXp: 20,
@@ -285,31 +341,11 @@ export function createInitialState(): SaveState {
     },
     {
       id: createUid('ord'),
-      citizenId: 'carpenter',
-      greeting: 'Готуємось до матчу на стадіоні!',
-      requirements: [{ chainId: 'football', level: 3, count: 1 }],
-      rewardCoins: 26,
-      rewardXp: 22,
-      rewardGems: 0,
-      rewardStars: 1,
-    },
-    {
-      id: createUid('ord'),
-      citizenId: 'barista',
-      greeting: 'Оновимо комп’ютерний куточок у кав’ярні.',
-      requirements: [{ chainId: 'tech', level: 3, count: 1 }],
-      rewardCoins: 28,
-      rewardXp: 24,
-      rewardGems: 0,
-      rewardStars: 1,
-    },
-    {
-      id: createUid('ord'),
       citizenId: 'gardener',
-      greeting: 'Збери милого пінгвінчика для вітрини!',
-      requirements: [{ chainId: 'penguins', level: 3, count: 1 }],
-      rewardCoins: 26,
-      rewardXp: 22,
+      greeting: 'Гарна квітка — добрий день!',
+      requirements: [{ chainId: 'garden', level: 3, count: 1 }],
+      rewardCoins: 24,
+      rewardXp: 20,
       rewardGems: 1,
       rewardStars: 1,
     },
@@ -320,16 +356,6 @@ export function createInitialState(): SaveState {
     'bakery:2',
     'garden:1',
     'garden:2',
-    'tools:1',
-    'tools:2',
-    'football:1',
-    'football:2',
-    'tech:1',
-    'tech:2',
-    'dolls:1',
-    'dolls:2',
-    'penguins:1',
-    'penguins:2',
     'coin:2',
     'energy:2',
     'xp:2',
@@ -525,25 +551,33 @@ export function loadSavedState(): SaveState | null {
       board = board.slice(0, BOARD_SIZE);
     }
 
-    // Ensure the 4 new generators exist on board (or in storage) after migration
-    const newGens: GeneratorId[] = ['gen_football', 'gen_tech', 'gen_dolls', 'gen_penguins'];
+    // Ensure all 8 generators exist on board (or in storage) respecting gradual unlocks for fresh saves
+    // Never re-lock generators that an existing player already unlocked!
+    const playerLevel = parsed.level ?? 1;
+    const allGenIds = Object.keys(GENERATORS) as GeneratorId[];
     const allItems = [...board, ...(parsed.storage ?? [])];
-    for (const genId of newGens) {
-      const cat = genId.replace('gen_', '') as ItemCategory;
-      const alreadyHas = allItems.some((c) => c && c.kind === 'generator' && c.chainId === cat);
+    for (const genId of allGenIds) {
+      const def = GENERATORS[genId];
+      const shouldBeLocked = playerLevel < def.unlockLevel;
+      const alreadyHas = allItems.some((c) => c && c.kind === 'generator' && c.chainId === def.chainId);
       if (!alreadyHas) {
         const idx = findNearestEmptyCell(board, 52);
         if (idx !== -1) {
-          board[idx] = createGenerator(genId);
-        }
-        const starterIdx = findNearestEmptyCell(board, idx !== -1 ? idx : 52);
-        if (starterIdx !== -1) {
-          board[starterIdx] = createItem(cat, 1);
-          const dk = discoveryKey(cat, 1);
-          if (!discovered.includes(dk)) discovered.push(dk);
+          board[idx] = createGenerator(genId, shouldBeLocked);
         }
       }
     }
+
+    // Unlock any locked generator whose unlockLevel has already been reached
+    board = board.map((c) => {
+      if (c && c.kind === 'generator' && c.locked) {
+        const gid = getGeneratorIdForItem(c);
+        if (gid && playerLevel >= GENERATORS[gid].unlockLevel) {
+          return { ...c, locked: false };
+        }
+      }
+      return c;
+    });
 
     // Ensure all orders have rewardStars
     orders = orders.map((o) => ({
@@ -552,9 +586,16 @@ export function loadSavedState(): SaveState | null {
     }));
 
     // Keep 4 orders filled on the taller layout
-    const unlockedCats = getUnlockedCategories(board, parsed.level ?? 1);
+    const unlockedCats = getUnlockedCategories(board, playerLevel);
     while (orders.length < 4) {
-      orders.push(generateOrder(unlockedCats, parsed.level ?? 1, orders.map((o) => o.id)));
+      orders.push(
+        generateOrder(
+          unlockedCats,
+          playerLevel,
+          orders.map((o) => o.id),
+          parsed.completedOrdersCount ?? 0
+        )
+      );
     }
 
     // Upgrade townTasks to Playducky Star-based 2-chapter structure while preserving completed flags

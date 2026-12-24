@@ -233,12 +233,12 @@ export function MergeBoard({
   const draggedItem = drag?.active ? board[drag.fromIndex] : null;
 
   return (
-    <div className="relative select-none w-full max-w-[468px] mx-auto">
+    <div className="relative select-none w-full mx-auto">
       {/* Warm caramel-walnut Merge Away tray */}
-      <div className="rounded-[20px] bg-gradient-to-b from-[#8A6243] to-[#63432C] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(47,38,31,0.28),0_4px_0_#4C3321,inset_0_1.5px_0_rgba(255,235,205,0.32)]">
+      <div className="rounded-[18px] bg-gradient-to-b from-[#8A6243] to-[#63432C] p-1.5 sm:p-2 shadow-[0_10px_24px_rgba(47,38,31,0.26),0_3px_0_#4C3321,inset_0_1.5px_0_rgba(255,235,205,0.32)]">
         <div
           ref={gridRef}
-          className="relative grid grid-cols-7 grid-rows-9 gap-1 rounded-[13px] bg-[#6E563F] p-1.5 touch-none shadow-[inset_0_3px_6px_rgba(38,26,18,0.45)]"
+          className="relative grid grid-cols-7 grid-rows-9 gap-[3px] rounded-[12px] bg-[#6E563F] p-1 sm:p-1.5 touch-none shadow-[inset_0_3px_6px_rgba(38,26,18,0.45)]"
           role="grid"
           aria-label="Ігрова дошка злиття 7 на 9"
         >
@@ -424,8 +424,12 @@ export function MergeBoard({
                     <>
                       <CobwebOverlay />
                       {item.kind === 'generator' && (
-                        <span className="absolute bottom-1 right-1 z-20 flex items-center justify-center w-5 h-5 rounded-full bg-[#6E4F3A] text-white shadow-sm">
-                          <Lock className="w-3 h-3" />
+                        <span
+                          className="absolute bottom-0.5 right-0.5 z-20 flex items-center gap-0.5 rounded-full bg-[#5C412E] text-[#FFF8E6] px-1.5 py-0.5 text-[8px] sm:text-[9px] font-extrabold leading-none shadow-md ring-1.5 ring-[#E9D7BC] tabular-nums"
+                          title={`Відкриється на рівні ${genDef?.unlockLevel ?? '?'}`}
+                        >
+                          <Lock className="w-2.5 h-2.5 shrink-0" />
+                          {genDef?.unlockLevel}
                         </span>
                       )}
                     </>

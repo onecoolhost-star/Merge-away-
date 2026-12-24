@@ -108,6 +108,7 @@ interface GameModalsProps {
   dailyFreeEnergyClaimed: boolean;
   townTasks: TownTask[];
   infoTarget: InfoTarget | null;
+  newlyUnlockedGenIds: GeneratorId[];
   board: (BoardItem | null)[];
   onClose: () => void;
   onRetrieveFromStorage: (slotIndex: number) => void;
@@ -155,6 +156,7 @@ export function GameModals({
   dailyFreeEnergyClaimed,
   townTasks,
   infoTarget,
+  newlyUnlockedGenIds,
   board,
   onClose,
   onRetrieveFromStorage,
@@ -604,12 +606,47 @@ export function GameModals({
             <p className="text-sm text-[#6C5D50] max-w-[34ch] mx-auto">
               Ви досягли нового рівня майстерності! Отримайте бонусну енергію, монети та кристали.
             </p>
-            {level === 2 && (
-              <div className="mt-4 rounded-xl bg-[#F4EBE5] border border-[#DFCBBF] px-3 py-2.5 inline-flex items-center gap-2 text-xs font-bold text-[#6E4530]">
-                <Lock className="w-3.5 h-3.5 text-[#1B8A5A]" />
-                Розблоковано генератор «Кавоварка» на дошці!
+            {newlyUnlockedGenIds.length > 0 && (
+              <div className="mt-4 flex flex-col gap-2 items-center">
+                {newlyUnlockedGenIds.map((gid) => {
+                  const genDef = GENERATORS[gid];
+                  if (!genDef) return null;
+                  return (
+                    <div
+                      key={gid}
+                      className="rounded-2xl border-2 px-3.5 py-2 inline-flex items-center gap-2.5 shadow-xs"
+                      style={{
+                        backgroundColor: genDef.bgTint,
+                        borderColor: `${genDef.accent}55`,
+                      }}
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-[#FFFDF8] p-0.5 shadow-xs shrink-0">
+                        <ItemArtwork kind="generator" chainId={genDef.chainId} level={1} />
+                      </div>
+                      <div className="text-left">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wide text-[#1B8A5A]">
+                          Новий генератор!
+                        </div>
+                        <div className="font-display font-bold text-sm text-[#3D2D22] leading-tight">
+                          {genDef.name}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
+            {(() => {
+              const nextGen = Object.values(GENERATORS)
+                .filter((g) => g.unlockLevel > level)
+                .sort((a, b) => a.unlockLevel - b.unlockLevel)[0];
+              if (!nextGen) return null;
+              return (
+                <div className="mt-3 text-xs font-semibold text-[#8A7562]">
+                  Наступний генератор — «{nextGen.name}» на рівні {nextGen.unlockLevel}
+                </div>
+              );
+            })()}
             <div className="flex items-center justify-center gap-5 mt-5 font-bold text-sm text-[#3D2D22] tabular-nums">
               <span className="flex items-center gap-1">
                 <Zap className="w-4 h-4 text-[#D9822B] fill-[#F5B727]" />+35

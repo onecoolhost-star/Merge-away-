@@ -49,36 +49,36 @@ export function HudBar({
     : 0;
 
   return (
-    <header className="w-full max-w-[468px] mx-auto flex items-center justify-between gap-1.5 px-1 py-1.5">
+    <header className="w-full mx-auto flex items-center justify-between gap-1 px-0.5 py-0.5">
       {/* Level shield + tiny XP bar */}
       <div className="flex items-center gap-1 shrink-0" title={`Рівень ${level} · ${xp}/${xpNeeded} XP`}>
-        <div className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-b from-[#459CE0] to-[#266FA8] text-white font-display font-extrabold text-sm tabular-nums shadow-[0_3px_0_#1A4E78,inset_0_1px_0_rgba(255,255,255,0.45)] border border-[#1E5C8C]">
+        <div className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-b from-[#459CE0] to-[#266FA8] text-white font-display font-extrabold text-xs sm:text-sm tabular-nums shadow-[0_2px_0_#1A4E78,inset_0_1px_0_rgba(255,255,255,0.45)] border border-[#1E5C8C]">
           {level}
         </div>
         <div className="hidden sm:flex flex-col w-9">
-          <div className="h-2 rounded-full bg-[#3D2D22]/25 overflow-hidden p-[1px]">
+          <div className="h-1.5 rounded-full bg-[#3D2D22]/25 overflow-hidden p-[1px]">
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#5BB8F7] to-[#2C7BB6] transition-all duration-300"
               style={{ width: `${xpPct}%` }}
             />
           </div>
-          <span className="text-[8px] font-extrabold text-[#4E3D30] tabular-nums leading-tight mt-0.5 text-center">
+          <span className="text-[7px] font-extrabold text-[#4E3D30] tabular-nums leading-tight mt-0.5 text-center">
             {xp}/{xpNeeded}
           </span>
         </div>
       </div>
 
       {/* Classic recessed game resource counters */}
-      <div className="flex items-center gap-1 sm:gap-1.5 tabular-nums">
+      <div className="flex items-center gap-1 tabular-nums">
         {/* Stars */}
         <button
           type="button"
           onClick={onOpenTown}
-          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#E6C574] shadow-[0_2px_0_#C7A049] hover:bg-[#FFF8E3] transition-colors cursor-pointer shrink-0"
+          className="flex items-center gap-0.5 h-7 px-1.5 sm:px-2 rounded-full bg-[#FFFDF8] border-2 border-[#E6C574] shadow-[0_2px_0_#C7A049] hover:bg-[#FFF8E3] transition-colors cursor-pointer shrink-0"
           title="Зірки пригоди — відкрити Глави"
         >
-          <Star className="w-3.5 h-3.5 text-[#D9822B] fill-[#F5B727] shrink-0" />
-          <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
+          <Star className="w-3 h-3 text-[#D9822B] fill-[#F5B727] shrink-0" />
+          <span className="text-[11px] font-extrabold text-[#3D2D22] whitespace-nowrap">
             {stars}
           </span>
         </button>
@@ -87,43 +87,43 @@ export function HudBar({
         <button
           type="button"
           onClick={onOpenEnergy}
-          className="relative flex items-center gap-1 h-8 pl-1.5 pr-1 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:brightness-[0.98] transition-all cursor-pointer shrink-0"
+          className="relative flex items-center gap-0.5 h-7 pl-1.5 pr-1 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:brightness-[0.98] transition-all cursor-pointer shrink-0"
           title="Поповнити енергію"
         >
-          <Zap className="w-3.5 h-3.5 text-[#D9822B] fill-[#F9C42D] shrink-0" />
+          <Zap className="w-3 h-3 text-[#D9822B] fill-[#F9C42D] shrink-0" />
           <div className="flex flex-col items-start leading-none">
-            <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
+            <span className="text-[11px] font-extrabold text-[#3D2D22] whitespace-nowrap">
               {energy}
             </span>
             {energyMissing && (
-              <span className="text-[8px] font-bold text-[#8A7562] whitespace-nowrap">
+              <span className="text-[7px] font-bold text-[#8A7562] whitespace-nowrap">
                 {formatCountdown(energyRemainingMs)}
               </span>
             )}
           </div>
-          <span className="ml-0.5 w-4 h-4 rounded-full bg-[#20A362] text-white flex items-center justify-center shrink-0">
-            <Plus className="w-3 h-3 stroke-[3]" />
+          <span className="ml-0.5 w-3.5 h-3.5 rounded-full bg-[#20A362] text-white flex items-center justify-center shrink-0">
+            <Plus className="w-2.5 h-2.5 stroke-[3]" />
           </span>
         </button>
 
         {/* Coins */}
         <div
-          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
+          className="flex items-center gap-0.5 h-7 px-1.5 sm:px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
           title="Монети"
         >
-          <Coins className="w-3.5 h-3.5 text-[#D9822B] shrink-0" />
-          <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
+          <Coins className="w-3 h-3 text-[#D9822B] shrink-0" />
+          <span className="text-[11px] font-extrabold text-[#3D2D22] whitespace-nowrap">
             {coins}
           </span>
         </div>
 
         {/* Gems */}
         <div
-          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
+          className="flex items-center gap-0.5 h-7 px-1.5 sm:px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
           title="Кристали"
         >
-          <Gem className="w-3.5 h-3.5 text-[#2C7BB6] shrink-0" />
-          <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
+          <Gem className="w-3 h-3 text-[#2C7BB6] shrink-0" />
+          <span className="text-[11px] font-extrabold text-[#3D2D22] whitespace-nowrap">
             {gems}
           </span>
         </div>
@@ -134,7 +134,7 @@ export function HudBar({
         <button
           type="button"
           onClick={onToggleMute}
-          className="w-8 h-8 rounded-xl bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:bg-[#F5ECE0] flex items-center justify-center text-[#5B4B3E] transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-lg bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:bg-[#F5ECE0] flex items-center justify-center text-[#5B4B3E] transition-colors cursor-pointer"
           aria-label={muted ? 'Увімкнути звук' : 'Вимкнути звук'}
           title={muted ? 'Увімкнути звук' : 'Вимкнути звук'}
         >
@@ -143,7 +143,7 @@ export function HudBar({
         <button
           type="button"
           onClick={onOpenReset}
-          className="w-8 h-8 rounded-xl bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:bg-[#FCECEE] flex items-center justify-center text-[#5B4B3E] hover:text-[#B93C4B] transition-colors cursor-pointer"
+          className="w-7 h-7 rounded-lg bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:bg-[#FCECEE] flex items-center justify-center text-[#5B4B3E] hover:text-[#B93C4B] transition-colors cursor-pointer"
           aria-label="Почати заново"
           title="Почати заново"
         >

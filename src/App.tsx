@@ -39,6 +39,7 @@ import {
   ChainId,
   FloatingFeedback,
   GameScreen,
+  GeneratorId,
   InfoTarget,
   ItemCategory,
   SaveState,
@@ -62,6 +63,7 @@ export default function App() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>('none');
   const [infoTarget, setInfoTarget] = useState<InfoTarget | null>(null);
+  const [newlyUnlockedGenIds, setNewlyUnlockedGenIds] = useState<GeneratorId[]>([]);
   const [particles, setParticles] = useState<BurstParticle[]>([]);
   const [floaters, setFloaters] = useState<FloatingFeedback[]>([]);
   const [hintPair, setHintPair] = useState<[number, number] | null>(null);
@@ -148,39 +150,76 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeModal]);
 
-  const applyXpGain = useCallback((prev: SaveState, amount: number): { next: SaveState; leveledUp: boolean } => {
-    let xp = prev.xp + amount;
-    let level = prev.level;
-    let coins = prev.coins;
-    let gems = prev.gems;
-    let energy = prev.energy;
-    let board = prev.board;
-    let leveledUp = false;
+  const applyXpGain = useCallback(
+    (
+      prev: SaveState,
+      amount: number
+    ): { next: SaveState; leveledUp: boolean; unlockedGenIds: GeneratorId[] } => {
+      let xp = prev.xp + amount;
+      let level = prev.level;
+      let coins = prev.coins;
+      let gems = prev.gems;
+      let energy = prev.energy;
+      let board = [...prev.board];
+      let parcels = [...prev.parcels];
+      let discovered = [...prev.discovered];
+      let leveledUp = false;
+      const unlockedGenIds: GeneratorId[] = [];
 
-    while (xp >= getXpNeededForLevel(level)) {
-      xp -= getXpNeededForLevel(level);
-      level += 1;
-      leveledUp = true;
-      energy = Math.min(prev.maxEnergy + 30, energy + 35);
-      coins += level * 20;
-      gems += 3;
+      while (xp >= getXpNeededForLevel(level)) {
+        xp -= getXpNeededForLevel(level);
+        level += 1;
+        leveledUp = true;
+        energy = Math.min(prev.maxEnergy + 30, energy + 35);
+        coins += level * 20;
+        gems += 3;
 
-      // Unlock Coffee generator at Level 2!
-      if (level === 2) {
-        board = board.map((c) => {
-          if (c && c.kind === 'generator' && c.chainId === 'coffee' && c.locked) {
-            return { ...c, locked: false, anim: 'merge' };
+        // Gradually unlock any generators whose unlockLevel is reached!
+        for (const def of Object.values(GENERATORS)) {
+          if (def.unlockLevel > level) continue;
+          let unlockedNow = false;
+          let genBoardIdx = -1;
+          board = board.map((c, idx) => {
+            if (c && c.kind === 'generator' && c.chainId === def.chainId && c.locked) {
+              unlockedNow = true;
+              genBoardIdx = idx;
+              return { ...c, locked: false, anim: 'merge' };
+            }
+            return c;
+          });
+
+          if (unlockedNow) {
+            unlockedGenIds.push(def.id);
+            const starterKey = discoveryKey(def.chainId, 1);
+            if (!discovered.includes(starterKey)) {
+              discovered.push(starterKey);
+            }
+            // Drop a starter item next to the new generator (or queue it as a parcel if full)
+            const emptyIdx = findNearestEmptyCell(board, genBoardIdx !== -1 ? genBoardIdx : 24);
+            if (emptyIdx !== -1) {
+              board[emptyIdx] = { ...createItem(def.chainId, 1), anim: 'spawn' };
+            } else {
+              parcels = [
+                ...parcels,
+                createParcel(`Старт: ${def.name}`, {
+                  kind: 'item',
+                  chainId: def.chainId,
+                  level: 1,
+                }),
+              ];
+            }
           }
-          return c;
-        });
+        }
       }
-    }
 
-    return {
-      next: { ...prev, xp, level, coins, gems, energy, board },
-      leveledUp,
-    };
-  }, []);
+      return {
+        next: { ...prev, xp, level, coins, gems, energy, board, parcels, discovered },
+        leveledUp,
+        unlockedGenIds,
+      };
+    },
+    []
+  );
 
   const addDiscovery = (discovered: string[], chainId: ChainId, level: number): string[] => {
     const k = discoveryKey(chainId, level);
@@ -312,15 +351,18 @@ export default function App() {
           spawnBurst(index, 6);
           spawnFloater(index, `+${val} XP`, '#2C7BB6');
           let leveled = false;
+          let unlockedIds: GeneratorId[] = [];
           setState((prev) => {
             const nextBoard = [...prev.board];
             nextBoard[index] = null;
             const res = applyXpGain({ ...prev, board: nextBoard }, val);
             leveled = res.leveledUp;
+            unlockedIds = res.unlockedGenIds;
             return res.next;
           });
           window.setTimeout(() => {
             if (leveled) {
+              setNewlyUnlockedGenIds(unlockedIds);
               sound.levelUp();
               setActiveModal('levelup');
             }
@@ -534,6 +576,7 @@ export default function App() {
 
     sound.orderComplete();
     let leveledUp = false;
+    let unlockedIds: GeneratorId[] = [];
 
     setState((prev) => {
       const nextBoard = [...prev.board];
@@ -567,13 +610,15 @@ export default function App() {
 
       const xpRes = applyXpGain(withReward, order.rewardXp);
       leveledUp = xpRes.leveledUp;
+      unlockedIds = xpRes.unlockedGenIds;
 
       const unlockedCats: ItemCategory[] = getUnlockedCategories(xpRes.next.board, xpRes.next.level);
       const remainingOrders = xpRes.next.orders.filter((o) => o.id !== orderId);
       const freshOrder = generateOrder(
         unlockedCats,
         xpRes.next.level,
-        remainingOrders.map((o) => o.id)
+        remainingOrders.map((o) => o.id),
+        xpRes.next.completedOrdersCount
       );
 
       return {
@@ -587,6 +632,7 @@ export default function App() {
     showToast(`Замовлення виконано! +${order.rewardCoins} мон. · +${order.rewardStars ?? 1} ★`);
     window.setTimeout(() => {
       if (leveledUp) {
+        setNewlyUnlockedGenIds(unlockedIds);
         sound.levelUp();
         setActiveModal('levelup');
       }
@@ -864,7 +910,7 @@ export default function App() {
 
   return (
     <div
-      className="relative min-h-screen w-full overflow-x-hidden flex flex-col items-center justify-start py-1.5 sm:py-2.5 px-2 sm:px-4"
+      className="relative min-h-dvh w-full overflow-x-hidden flex flex-col items-center justify-start py-1 sm:py-1.5 px-1.5 sm:px-3"
       style={{
         backgroundColor: '#DCE6D9',
         backgroundImage: `linear-gradient(180deg, rgba(234,241,232,0.52) 0%, rgba(214,227,211,0.68) 100%), url("${BACKDROP_URL}")`,
@@ -873,8 +919,13 @@ export default function App() {
         backgroundAttachment: 'fixed',
       }}
     >
-      {/* Centered authentic mobile-game playfield stack */}
-      <div className="w-full max-w-[468px] flex flex-col gap-2">
+      {/* Centered playfield sized so HUD + Orders + 7×9 Board + expanded chain hints fit on one screen */}
+      <div
+        className="w-full flex flex-col gap-1 sm:gap-1.5"
+        style={{
+          maxWidth: 'min(428px, max(296px, calc((100dvh - 298px) * 7 / 9 + 46px)))',
+        }}
+      >
         <HudBar
           level={state.level}
           xp={state.xp}
@@ -1017,8 +1068,12 @@ export default function App() {
         dailyFreeEnergyClaimed={state.dailyFreeEnergyClaimed}
         townTasks={state.townTasks}
         infoTarget={infoTarget}
+        newlyUnlockedGenIds={newlyUnlockedGenIds}
         board={state.board}
-        onClose={() => setActiveModal('none')}
+        onClose={() => {
+          setActiveModal('none');
+          if (activeModal === 'levelup') setNewlyUnlockedGenIds([]);
+        }}
         onRetrieveFromStorage={handleRetrieveFromStorage}
         onExpandStorage={handleExpandStorage}
         onClaimDiscovery={handleClaimDiscovery}

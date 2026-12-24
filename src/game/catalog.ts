@@ -112,7 +112,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 10_000,
     accent: '#4C6482',
     bgTint: '#EBF0F6',
-    unlockLevel: 1,
+    unlockLevel: 2,
   },
   gen_coffee: {
     id: 'gen_coffee',
@@ -123,7 +123,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 11_000,
     accent: '#7A4B32',
     bgTint: '#F4EBE5',
-    unlockLevel: 2,
+    unlockLevel: 3,
   },
   gen_football: {
     id: 'gen_football',
@@ -134,7 +134,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 9_000,
     accent: '#1E7E4E',
     bgTint: '#E6F5EC',
-    unlockLevel: 1,
+    unlockLevel: 4,
   },
   gen_tech: {
     id: 'gen_tech',
@@ -145,7 +145,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 10_000,
     accent: '#2D6BA3',
     bgTint: '#E8F2FA',
-    unlockLevel: 1,
+    unlockLevel: 5,
   },
   gen_dolls: {
     id: 'gen_dolls',
@@ -156,7 +156,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 9_500,
     accent: '#C4537A',
     bgTint: '#FBEBF1',
-    unlockLevel: 1,
+    unlockLevel: 6,
   },
   gen_penguins: {
     id: 'gen_penguins',
@@ -167,7 +167,7 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     rechargeMs: 9_500,
     accent: '#2A7B9B',
     bgTint: '#E6F4F9',
-    unlockLevel: 1,
+    unlockLevel: 7,
   },
 };
 
@@ -621,7 +621,7 @@ export function getMaxLevel(chainId: ChainId): number {
 }
 
 export function getXpNeededForLevel(level: number): number {
-  return 35 + (level - 1) * 28;
+  return Math.round(30 + (level - 1) * 18 + (level - 1) * (level - 1) * 5);
 }
 
 export function getStorageExpandCost(currentCapacity: number): number {

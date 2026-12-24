@@ -97,7 +97,7 @@ export function InspectorBar({
               className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-xl hover:bg-[#F5ECE0] p-0.5 transition-colors cursor-pointer"
               title="Показати всі предмети цього генератора"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#F4EDE0] flex items-center justify-center shrink-0 p-0.5">
+              <div className="w-8 h-8 rounded-lg bg-[#F4EDE0] flex items-center justify-center shrink-0 p-0.5">
                 <ItemArtwork kind="generator" chainId={selectedItem.chainId} level={1} />
               </div>
               <div className="min-w-0 flex-1">
@@ -142,21 +142,21 @@ export function InspectorBar({
         );
 
         chainStrip = (
-          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1.5 border-t border-[#ECE1CE]">
-            <span className="text-[9px] font-extrabold text-[#8A7562] shrink-0 pr-0.5">
+          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1 border-t border-[#ECE1CE]">
+            <span className="text-[8px] font-extrabold text-[#8A7562] shrink-0 pr-0.5">
               Дає:
             </span>
             {chain.items.map((item, idx) => (
               <div key={item.level} className="flex items-center gap-0.5 shrink-0">
-                {idx > 0 && <ChevronRight className="w-2.5 h-2.5 text-[#C7B69B] shrink-0" />}
+                {idx > 0 && <ChevronRight className="w-2 h-2 text-[#C7B69B] shrink-0" />}
                 <button
                   type="button"
                   onClick={onOpenInfo}
                   title={`${item.name} (рів. ${item.level})`}
-                  className="relative w-7 h-7 rounded-lg bg-[#F5EFE4] hover:bg-[#EBE0CE] border border-[#E0D2BC] flex items-center justify-center cursor-pointer"
+                  className="relative w-6 h-6 rounded-md bg-[#F5EFE4] hover:bg-[#EBE0CE] border border-[#E0D2BC] flex items-center justify-center cursor-pointer"
                 >
                   <ItemArtwork kind="item" chainId={def.chainId} level={item.level} className="w-[88%] h-[88%]" />
-                  <span className="absolute -bottom-0.5 -right-0.5 text-[7px] font-extrabold text-[#4F3E30] bg-[#FFFDF8] rounded px-0.5 leading-tight tabular-nums">
+                  <span className="absolute -bottom-0.5 -right-0.5 text-[6px] font-extrabold text-[#4F3E30] bg-[#FFFDF8] rounded px-0.5 leading-tight tabular-nums">
                     {item.level}
                   </span>
                 </button>
@@ -181,7 +181,7 @@ export function InspectorBar({
             title="Відкрити повний опис ланцюжка та генератора"
           >
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 p-0.5"
+              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 p-0.5"
               style={{ backgroundColor: chain.bgTint }}
             >
               <ItemArtwork
@@ -262,18 +262,18 @@ export function InspectorBar({
 
       // Show spawner icon + full sequence right inline on tap!
       chainStrip = (
-        <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1.5 border-t border-[#ECE1CE]">
+        <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1 border-t border-[#ECE1CE]">
           {sourceGen && (
             <div className="flex items-center gap-0.5 shrink-0 pr-1 mr-0.5 border-r border-[#E2D5C0]">
               <button
                 type="button"
                 onClick={() => onFocusGenerator(sourceGen.chainId)}
                 title={`Знайти генератор: ${sourceGen.name}`}
-                className="relative w-7 h-7 rounded-lg border-2 border-[#D9822B] bg-[#FFF6E3] hover:brightness-95 flex items-center justify-center cursor-pointer shadow-xs"
+                className="relative w-6 h-6 rounded-md border-2 border-[#D9822B] bg-[#FFF6E3] hover:brightness-95 flex items-center justify-center cursor-pointer shadow-xs"
               >
                 <ItemArtwork kind="generator" chainId={sourceGen.chainId} level={1} className="w-[90%] h-[90%]" />
               </button>
-              <ChevronRight className="w-2.5 h-2.5 text-[#D9822B] shrink-0" />
+              <ChevronRight className="w-2 h-2 text-[#D9822B] shrink-0" />
             </div>
           )}
 
@@ -281,12 +281,12 @@ export function InspectorBar({
             const isCurrent = item.level === selectedItem.level;
             return (
               <div key={item.level} className="flex items-center gap-0.5 shrink-0">
-                {idx > 0 && <ChevronRight className="w-2.5 h-2.5 text-[#C7B69B] shrink-0" />}
+                {idx > 0 && <ChevronRight className="w-2 h-2 text-[#C7B69B] shrink-0" />}
                 <button
                   type="button"
                   onClick={onOpenInfo}
                   title={`${item.name} (рів. ${item.level})`}
-                  className={`relative w-7 h-7 rounded-lg flex items-center justify-center cursor-pointer transition-all ${
+                  className={`relative w-6 h-6 rounded-md flex items-center justify-center cursor-pointer transition-all ${
                     isCurrent
                       ? 'bg-[#DCF5E7] border-2 border-[#20A362] scale-105 shadow-xs'
                       : 'bg-[#F5EFE4] hover:bg-[#EBE0CE] border border-[#E0D2BC]'
@@ -299,7 +299,7 @@ export function InspectorBar({
                     className="w-[88%] h-[88%]"
                   />
                   <span
-                    className={`absolute -bottom-0.5 -right-0.5 text-[7px] font-extrabold rounded px-0.5 leading-tight tabular-nums ${
+                    className={`absolute -bottom-0.5 -right-0.5 text-[6px] font-extrabold rounded px-0.5 leading-tight tabular-nums ${
                       isCurrent ? 'bg-[#20A362] text-white' : 'bg-[#FFFDF8] text-[#4F3E30]'
                     }`}
                   >
@@ -315,16 +315,16 @@ export function InspectorBar({
   }
 
   return (
-    <footer className="w-full max-w-[468px] mx-auto px-0.5">
-      <div className="rounded-2xl bg-[#FFFDF8]/96 border-2 border-[#DECDB2] shadow-[0_4px_0_#C7B394] px-2.5 py-1.5 flex flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2 min-h-[46px]">
+    <footer className="w-full mx-auto px-0.5">
+      <div className="rounded-2xl bg-[#FFFDF8]/96 border-2 border-[#DECDB2] shadow-[0_3px_0_#C7B394] px-2 py-1 flex flex-col gap-1">
+        <div className="flex items-center justify-between gap-1.5 min-h-[38px]">
           <div className="flex-1 min-w-0">{leftContent}</div>
 
-          <div className="flex items-center gap-1 pl-1.5 border-l border-[#E8DEC9] shrink-0">
+          <div className="flex items-center gap-1 pl-1 border-l border-[#E8DEC9] shrink-0">
             <button
               type="button"
               onClick={onOpenStorage}
-              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#FAF3E6] to-[#EDE2CF] border border-[#D4C3A7] shadow-[0_2px_0_#C1AD8E] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#6E4F3A] transition-all cursor-pointer"
+              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#FAF3E6] to-[#EDE2CF] border border-[#D4C3A7] shadow-[0_2px_0_#C1AD8E] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#6E4F3A] transition-all cursor-pointer"
               aria-label="Комора"
               title={`Комора (${storageCount}/${storageCapacity})`}
             >
@@ -337,14 +337,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenDaily}
-              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#EEF6FC] to-[#D8EAF8] border border-[#A5CBE8] shadow-[0_2px_0_#7EB0D6] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1F5E8E] transition-all cursor-pointer"
+              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#EEF6FC] to-[#D8EAF8] border border-[#A5CBE8] shadow-[0_2px_0_#7EB0D6] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1F5E8E] transition-all cursor-pointer"
               aria-label="Щоденні виклики"
               title="Щоденні виклики"
             >
               <CalendarCheck className="w-3.5 h-3.5" />
               <span className="text-[7px] font-extrabold leading-none mt-0.5">Дня</span>
               {claimableDailyCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white tabular-nums">
                   {claimableDailyCount}
                 </span>
               )}
@@ -353,14 +353,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenCollection}
-              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#EBF7F0] to-[#D4EDE0] border border-[#A5D4BA] shadow-[0_2px_0_#7FB899] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1B7A4B] transition-all cursor-pointer"
+              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#EBF7F0] to-[#D4EDE0] border border-[#A5D4BA] shadow-[0_2px_0_#7FB899] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1B7A4B] transition-all cursor-pointer"
               aria-label="Книга та наклейки"
               title="Книга колекції та альбом наклейок"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span className="text-[7px] font-extrabold leading-none mt-0.5">Книга</span>
               {unclaimedDiscoveriesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white tabular-nums">
                   {unclaimedDiscoveriesCount}
                 </span>
               )}
@@ -369,14 +369,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenTown}
-              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#FFF6E3] to-[#F7E5BF] border border-[#E3C58A] shadow-[0_2px_0_#CAA462] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#8F5919] transition-all cursor-pointer"
+              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#FFF6E3] to-[#F7E5BF] border border-[#E3C58A] shadow-[0_2px_0_#CAA462] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#8F5919] transition-all cursor-pointer"
               aria-label="Глави пригоди"
               title="Глави пригоди та відновлення площі"
             >
               <Star className="w-3.5 h-3.5 fill-[#F5B727]" />
               <span className="text-[7px] font-extrabold leading-none mt-0.5">Глави</span>
               {hasAffordableTownTask && (
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#E04E4E] ring-2 ring-white" />
+                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#E04E4E] ring-1.5 ring-white" />
               )}
             </button>
           </div>
