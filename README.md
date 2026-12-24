@@ -1,11 +1,29 @@
-<div align="center">
+# Майстерня Злиття
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Повністю автономна браузерна гра у стилі *Merge Away!*. Вона **не потребує Google Cloud, платних сервісів, серверів чи API-ключів** — уся логіка, звуки (Web Audio API) та збереження прогресу (`localStorage`) працюють безпосередньо у вашому браузері.
 
-  <h1>Built with AI Studio</h2>
+## Локальний запуск
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Після запуску відкрийте адресу, яку покаже Vite (зазвичай `http://localhost:3000`).
 
-</div>
+## Безкоштовна публікація в інтернеті
+
+Зберіть статичні файли:
+
+```bash
+npm run build
+```
+
+Папку `dist/` можна безкоштовно завантажити на будь-який статичний хостинг:
+- **GitHub Pages**
+- **Cloudflare Pages**
+- **Netlify** (drag & drop папки `dist/`)
+- **Vercel**
+- **itch.io** (HTML5-гра, завдяки `base: './'` усі файли та картинки працюють із підшляхів)
+
+Пам'ятки й портрети персонажів уже вбудовано у збірку Vite, а без інтернету гра також коректно працює зі стандартними системними шрифтами.

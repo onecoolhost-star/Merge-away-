@@ -1,0 +1,6 @@
+{
+  "name": "Майстерня Злиття",
+  "description": "Затишна браузерна гра зі злиттям предметів у стилі Merge Away! Генеруйте солодощі, квіти, інструменти та каву, об'єднуйте їх і виконуйте замовлення містян.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
