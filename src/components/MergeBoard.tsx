@@ -291,7 +291,9 @@ export function MergeBoard({
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}
                   onPointerCancel={() => setDrag(null)}
-                  className={`relative w-full h-full rounded-[10px] sm:rounded-[12px] flex items-center justify-center transition-transform duration-150 overflow-hidden cursor-pointer ${
+                  className={`relative w-full h-full rounded-[10px] sm:rounded-[12px] flex items-center justify-center transition-transform duration-150 cursor-pointer ${
+                    item?.kind === 'generator' && !item.locked ? 'overflow-visible z-[4]' : 'overflow-hidden'
+                  } ${
                     isMergeTarget && isDragOver
                       ? 'ring-3 ring-[#10B981] bg-[#CCF5DF] scale-105 z-10'
                       : item?.locked
@@ -305,7 +307,7 @@ export function MergeBoard({
                               : item?.isBubble
                                 ? 'bg-[#E2F5FD] ring-1 ring-[#78C7E8]'
                                 : item?.kind === 'generator'
-                                  ? 'bg-gradient-to-b from-[#FFF9E8] to-[#F5E1B8] ring-1.5 ring-[#CFA055]'
+                                  ? 'bg-gradient-to-b from-[#FFFBF0] to-[#F6DFB0] ring-2 ring-[#D4A04A] border-b-2 border-[#B57B24]'
                                   : isEven
                                     ? 'bg-[#FFFDF7] hover:brightness-[0.98]'
                                     : 'bg-[#F2E5CF] hover:brightness-[0.98]'
@@ -320,7 +322,7 @@ export function MergeBoard({
                     boxShadow: item?.locked
                       ? 'inset 0 2px 5px rgba(32,26,20,0.45)'
                       : item?.kind === 'generator'
-                        ? 'inset 0 2px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(168,120,52,0.22)'
+                        ? '0 2px 4px rgba(72,46,20,0.22), inset 0 2px 0 rgba(255,255,255,0.9)'
                         : isEven
                           ? 'inset 0 1.5px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(130,104,76,0.12)'
                           : 'inset 0 1.5px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(130,104,76,0.18)',
@@ -336,7 +338,9 @@ export function MergeBoard({
                   {item && !isDragSource && (
                     <div
                       className={`relative flex items-center justify-center ${
-                        item.kind === 'generator' ? 'w-[94%] h-[94%]' : 'w-[86%] h-[86%]'
+                        item.kind === 'generator'
+                          ? 'w-[114%] h-[114%] -translate-y-[4%] pointer-events-none'
+                          : 'w-[86%] h-[86%]'
                       } ${
                         item.anim === 'spawn'
                           ? 'animate-item-spawn'
@@ -355,8 +359,12 @@ export function MergeBoard({
                         kind={item.kind}
                         chainId={item.chainId}
                         level={item.level}
-                        className={`drop-shadow-[0_2px_2px_rgba(47,38,31,0.18)] ${
-                          item.isBubble ? 'w-[76%] h-[76%]' : 'w-full h-full'
+                        className={`${
+                          item.isBubble
+                            ? 'w-[76%] h-[76%] drop-shadow-[0_2px_2px_rgba(47,38,31,0.18)]'
+                            : item.kind === 'generator'
+                              ? 'w-full h-full drop-shadow-[0_4px_5px_rgba(47,32,20,0.34)]'
+                              : 'w-full h-full drop-shadow-[0_2px_2px_rgba(47,38,31,0.18)]'
                         }`}
                       />
 
@@ -373,10 +381,10 @@ export function MergeBoard({
                       {/* Generator lightning charge badge */}
                       {item.kind === 'generator' && !item.locked && (
                         <span
-                          className={`absolute -bottom-0.5 -right-0.5 flex items-center gap-0.5 rounded-full px-1 py-0.5 text-[9px] sm:text-[10px] font-extrabold leading-none shadow-sm ring-1 ring-white tabular-nums ${
+                          className={`absolute -bottom-0.5 -right-0.5 z-20 flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold leading-none shadow-md ring-2 ring-white tabular-nums ${
                             genEmpty
-                              ? 'bg-[#6E4F3A] text-[#F5EFE4]'
-                              : 'bg-[#F5B727] text-[#3D2D22]'
+                              ? 'bg-[#5E4738] text-[#F5EFE4]'
+                              : 'bg-[#FFCA28] text-[#3B260F]'
                           }`}
                         >
                           {genEmpty ? (

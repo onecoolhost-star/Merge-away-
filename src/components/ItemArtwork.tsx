@@ -183,17 +183,19 @@ function GeneratorPedestal({ chainId }: { chainId: ChainId }) {
   const c = PEDESTAL_COLORS[chainId] ?? { ring: '#7A542F', base: '#C99658', top: '#FFF2D6' };
   return (
     <g>
-      <circle cx="32" cy="34" r="31" fill={glowId} />
-      {/* 3D chunky badge base */}
-      <ellipse cx="32" cy="54.5" rx="25" ry="7.2" fill={c.ring} opacity="0.5" />
-      <ellipse cx="32" cy="52" rx="23.5" ry="6.2" fill={c.base} stroke={c.ring} strokeWidth="1.4" />
-      <ellipse cx="32" cy="50.5" rx="21" ry="4.5" fill={c.top} opacity="0.65" />
-      {/* Tiny top-right star glint marking every spawner */}
+      {/* Bright soft Playducky aura */}
+      <circle cx="32" cy="33" r="32" fill={glowId} opacity="0.85" />
+      {/* Bold chunky cartoon base cushion */}
+      <ellipse cx="32" cy="56.5" rx="26.5" ry="7.2" fill={S} opacity="0.28" />
+      <ellipse cx="32" cy="54" rx="25.5" ry="6.8" fill={c.base} stroke={S} strokeWidth="2.2" />
+      <ellipse cx="32" cy="52.4" rx="21.5" ry="4.4" fill={c.top} opacity="0.72" />
+      {/* Playful golden twinkle star top-right */}
       <path
-        d="M52 9 L53.3 12.2 L56.5 13.5 L53.3 14.8 L52 18 L50.7 14.8 L47.5 13.5 L50.7 12.2 Z"
-        fill="#FFF9DB"
-        stroke="#C98A1A"
-        strokeWidth="0.9"
+        d="M55 4.5 L56.8 8.8 L61 10.5 L56.8 12.2 L55 16.5 L53.2 12.2 L49 10.5 L53.2 8.8 Z"
+        fill="#FFE96A"
+        stroke={S}
+        strokeWidth="1.4"
+        strokeLinejoin="round"
       />
     </g>
   );
@@ -201,242 +203,273 @@ function GeneratorPedestal({ chainId }: { chainId: ChainId }) {
 
 function renderGenerator(chainId: ChainId) {
   switch (chainId) {
-    case 'bakery': // Кошик пекаря
+    case 'bakery': // Кошик пекаря — пухкий кошик з кухарським ковпаком, круасаном та пончиком!
       return (
         <g>
           <GeneratorPedestal chainId="bakery" />
-          {/* Curved wicker handle with dark outline & highlight */}
-          <path d="M15 31 C15 8 49 8 49 31" fill="none" stroke={S} strokeWidth="7.8" strokeLinecap="round" />
-          <path d="M15 31 C15 8 49 8 49 31" fill="none" stroke="url(#ma-wicker)" strokeWidth="4.4" strokeLinecap="round" />
-          <path d="M18.5 23 C22 13 31 10.5 39 13" fill="none" stroke="#FFF2D1" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
-          {/* Golden baguette + plump croissant peeking out */}
-          <ellipse cx="23.5" cy="26" rx="7" ry="12" transform="rotate(-22 23.5 26)" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
-          <path d="M19 22 L25 24 M20 27.5 L26 29.5" stroke="#8C4B12" strokeWidth="1.9" strokeLinecap="round" />
-          <path d="M18.5 20 C20 17.5 23 16 25 16.5" stroke="#FFF5D9" strokeWidth="1.5" strokeLinecap="round" opacity="0.75" />
-          <ellipse cx="40.5" cy="26" rx="7.5" ry="10.5" transform="rotate(16 40.5 26)" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
-          <path d="M36 22.5 L42.5 24.5 M37 27.5 L43 29.5" stroke="#9C5714" strokeWidth="1.8" strokeLinecap="round" />
-          {/* Strawberry pastry peeking center */}
-          <circle cx="32" cy="25" r="6.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.8" />
-          <circle cx="32" cy="20.5" r="3.4" fill="url(#ma-red)" stroke={S} strokeWidth="1.5" />
-          {/* Braided 3D basket body */}
-          <path d="M9.5 30 H54.5 L48.5 52 C47.3 54.5 45.2 55.5 42.5 55.5 H21.5 C18.8 55.5 16.7 54.5 15.5 52 Z" fill="url(#ma-wicker)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          {/* Woven horizontal & vertical shadow lines */}
-          <path d="M12.5 37.5 H51.5 M14 43.5 H50 M16 49.5 H48" stroke="#6E3B10" strokeWidth="1.8" opacity="0.58" />
-          <path d="M21 34 L23 54 M28.5 34 L29 55 M35.5 34 L35 55 M43 34 L41 54" stroke="#F7D494" strokeWidth="1.3" opacity="0.55" />
-          {/* Thick braided basket rim */}
-          <rect x="7.5" y="27.5" width="49" height="8" rx="4" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" />
-          <path d="M13 30 H41" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
-          {/* Berry gingham cloth draped with white trim */}
-          <path d="M19 29 H45 L42.5 41.5 L36.5 38 L32 42 L27.5 38 L21.5 41.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
-          <path d="M23 30.5 V38.5 M32 30.5 V40 M41 30.5 V38.5" stroke="#FFFFFF" strokeWidth="2.2" opacity="0.48" />
-          {/* Brass rivets on handle sides */}
-          <circle cx="14.5" cy="31.5" r="2.2" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
-          <circle cx="49.5" cy="31.5" r="2.2" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
+          {/* Chubby curved wicker handle */}
+          <path d="M12 31 C12 4 52 4 52 31" fill="none" stroke={S} strokeWidth="8.5" strokeLinecap="round" />
+          <path d="M12 31 C12 4 52 4 52 31" fill="none" stroke="url(#ma-wicker)" strokeWidth="4.4" strokeLinecap="round" />
+          {/* Puffy white cartoon chef hat tilted right */}
+          <g transform="rotate(14 42 15)">
+            <path d="M31 20 C27 17 28 9 35 10 C37 4 47 4 49 10 C55 9 57 17 52 20 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+            <rect x="33" y="18.5" width="18" height="6" rx="2.5" fill="#FFFFFF" stroke={S} strokeWidth="2.3" />
+          </g>
+          {/* Giant golden croissant peeking left */}
+          <path d="M8 29 C8 16 20 11 30 16 C33 19 32 28 24 30 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
+          <path d="M15 16 L18 27 M22 14 L23 26" stroke="#A65E14" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Pink frosted donut peeking center */}
+          <circle cx="33" cy="24" r="9.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.6" />
+          <circle cx="33" cy="24" r="3" fill="#FFF7E6" stroke={S} strokeWidth="2" />
+          <rect x="27" y="19" width="4" height="2" rx="1" transform="rotate(20 27 19)" fill="#FFE96A" />
+          <rect x="36" y="18.5" width="4" height="2" rx="1" transform="rotate(-25 36 18.5)" fill="#7EF2B2" />
+          {/* Big chunky woven basket */}
+          <path d="M5 29 H59 L51.5 53 C50.5 56 47.8 57.5 44.5 57.5 H19.5 C16.2 57.5 13.5 56 12.5 53 Z" fill="url(#ma-wicker)" stroke={S} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M9.5 38 H54.5 M11.5 46.5 H52.5" stroke="#7A4212" strokeWidth="2.4" strokeLinecap="round" opacity="0.65" />
+          <path d="M18 33 L21 55 M27 33 L28 56 M37 33 L36 56 M46 33 L43 55" stroke="#FFE0A3" strokeWidth="1.9" opacity="0.55" />
+          {/* Plump rounded basket rim */}
+          <rect x="3.5" y="25.5" width="57" height="9.5" rx="4.8" fill="url(#ma-crust)" stroke={S} strokeWidth="2.8" />
+          <ellipse cx="22" cy="29" rx="11" ry="2.2" fill="#FFFFFF" opacity="0.55" />
+          {/* Iconic scalloped berry cloth + cute white dots */}
+          <path d="M17 28.5 H47 L44.5 43.5 Q40 40 36 44 Q32 40 28 44 Q24 40 19.5 43.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="25" cy="34.5" r="2.1" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="32" cy="37.5" r="2.1" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="39" cy="34.5" r="2.1" fill="#FFFFFF" opacity="0.85" />
         </g>
       );
-    case 'garden': // Садовий ящик
+
+    case 'garden': // Садова лійка — абсолютно унікальний силует із соняшником та сонечком!
       return (
         <g>
           <GeneratorPedestal chainId="garden" />
-          {/* Lush layered botanical leaves & blooming flowers */}
-          <path d="M17 29 C9 20 13 9 23 15 C22 7 32 9 30 23 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
-          <path d="M36 29 C34 14 45 9 47 20 C54 16 54 27 42 29 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
-          {/* Pink tulip left */}
-          <path d="M17.5 18.5 C16.5 25 21 27.5 24 27.5 C27 27.5 29 24.5 28.5 19 L25 21.5 L23 15 L20.5 21 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
-          {/* Golden sunflower center-top */}
+          {/* Big curved cream-mint handle left */}
+          <path d="M19 29 C2 28 2 49 20 50" fill="none" stroke={S} strokeWidth="8.2" strokeLinecap="round" />
+          <path d="M19 29 C2 28 2 49 20 50" fill="none" stroke="#85E6B0" strokeWidth="4" strokeLinecap="round" />
+          {/* Angled brass watering spout right */}
+          <path d="M44 43 L56 26 L60 30 L47 49 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <ellipse cx="58.5" cy="26.5" rx="4.5" ry="6.2" transform="rotate(-38 58.5 26.5)" fill="url(#ma-brass)" stroke={S} strokeWidth="2.4" />
+          {/* Water droplets splashing joyfully */}
+          <circle cx="62" cy="19" r="2" fill="#6ED7FA" stroke={S} strokeWidth="1" />
+          <circle cx="57" cy="15" r="1.5" fill="#9EE7FF" />
+          {/* Giant smiling yellow sunflower bursting out the top */}
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-            <ellipse key={deg} cx="35" cy="10.5" rx="2.7" ry="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.1" transform={`rotate(${deg} 35 16)`} />
+            <ellipse key={deg} cx="32" cy="7.5" rx="3.8" ry="6.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" transform={`rotate(${deg} 32 15.5)`} />
           ))}
-          <circle cx="35" cy="16" r="4.8" fill="url(#ma-coffee)" stroke={S} strokeWidth="1.7" />
-          {/* Tiny daisy right */}
-          <circle cx="46" cy="23.5" r="4.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.5" />
-          <circle cx="46" cy="23.5" r="1.8" fill="url(#ma-gold)" />
-          {/* Beveled cedar crate body */}
-          <rect x="9.5" y="29" width="45" height="25.5" rx="4.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.4" />
-          <line x1="10" y1="37.5" x2="54" y2="37.5" stroke="#4D2A12" strokeWidth="2" />
-          <line x1="10" y1="46" x2="54" y2="46" stroke="#4D2A12" strokeWidth="2" />
-          {/* Iron corner brackets with brass rivets */}
-          <rect x="9.5" y="29" width="6.5" height="25.5" rx="2.5" fill="url(#ma-slate)" opacity="0.28" />
-          <rect x="48" y="29" width="6.5" height="25.5" rx="2.5" fill="url(#ma-slate)" opacity="0.28" />
-          <circle cx="13" cy="33.5" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
-          <circle cx="51" cy="33.5" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
-          <circle cx="13" cy="50" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
-          <circle cx="51" cy="50" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
-          {/* Top thick crate lip */}
-          <rect x="7.5" y="25.5" width="49" height="7" rx="3.2" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
-          <path d="M12 27.8 H39" stroke="url(#ma-gloss)" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Medallion emblem */}
-          <circle cx="32" cy="42" r="7.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
-          <path d="M32 46.5 V39 M32 42 C28 41 28 37.5 32 39.5 M32 41 C36 40 36 36.5 32 38.5" stroke="#1E7D48" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <circle cx="32" cy="15.5" r="6.8" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.2" />
+          <circle cx="29.8" cy="14.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="34.2" cy="14.5" r="1.2" fill="#FFFFFF" />
+          <path d="M29.5 17.5 Q32 20 34.5 17.5" stroke="#FFE9A8" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+          {/* Plump rounded watering can body */}
+          <path d="M16 25 H48 L50 51.5 C50 55 46.5 57.5 42 57.5 H22 C17.5 57.5 14 55 14 51.5 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="3" strokeLinejoin="round" />
+          {/* Bright rim collar */}
+          <rect x="13" y="22.5" width="38" height="7" rx="3.5" fill="#9CF2BC" stroke={S} strokeWidth="2.5" />
+          {/* Cute glossy pink tulip sticker on can front */}
+          <path d="M24 37 C23.5 45 27.5 48.5 32 48.5 C36.5 48.5 40.5 45 40 37 L35.5 40.5 L32 33 L28.5 40.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Cute tiny cartoon ladybug on the rim */}
+          <circle cx="19" cy="24.5" r="3.8" fill="url(#ma-red)" stroke={S} strokeWidth="1.6" />
+          <circle cx="17.8" cy="24.2" r="0.9" fill={S} />
+          <circle cx="20.4" cy="24.8" r="0.9" fill={S} />
+          {/* Glossy bean highlight */}
+          <ellipse cx="22" cy="36" rx="2.6" ry="6.5" fill="#FFFFFF" opacity="0.5" transform="rotate(-6 22 36)" />
         </g>
       );
-    case 'tools': // Скринька майстра
+
+    case 'tools': // Скринька майстра — мультяшна червона скринька, з якої стирчать молоток і ключ!
       return (
         <g>
           <GeneratorPedestal chainId="tools" />
-          {/* Steel handle arching up */}
-          <path d="M21 20 V12.5 C21 9.5 23.5 8.5 26.5 8.5 H37.5 C40.5 8.5 43 9.5 43 12.5 V20" fill="none" stroke={S} strokeWidth="7.5" strokeLinecap="round" />
-          <path d="M21 20 V12.5 C21 9.5 23.5 8.5 26.5 8.5 H37.5 C40.5 8.5 43 9.5 43 12.5 V20" fill="none" stroke="url(#ma-steel)" strokeWidth="4" strokeLinecap="round" />
-          {/* Tools peeking from open glowing seam */}
-          <rect x="17" y="14" width="5.5" height="12" rx="1.5" transform="rotate(-18 19 20)" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
-          <rect x="41" y="13.5" width="5.5" height="12" rx="1.5" transform="rotate(20 43 20)" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" />
-          {/* Slanted crimson lid */}
-          <path d="M8.5 28 L14 17.5 H50 L55.5 28 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <path d="M16 20.5 H41" stroke="url(#ma-gloss)" strokeWidth="2.8" strokeLinecap="round" />
-          {/* Heavy ribbed base box */}
-          <rect x="8.5" y="28" width="47" height="26.5" rx="4.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
-          <rect x="12.5" y="34" width="39" height="4.2" rx="2" fill="#FFFFFF" opacity="0.22" />
-          <rect x="12.5" y="44" width="39" height="4" rx="2" fill="#59121B" opacity="0.32" />
-          {/* Brushed steel corner bumpers */}
-          <rect x="8.5" y="28" width="5.5" height="26.5" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" opacity="0.88" />
-          <rect x="50" y="28" width="5.5" height="26.5" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" opacity="0.88" />
-          {/* Chunky brass double latch */}
-          <rect x="25.5" y="25" width="13" height="12.5" rx="3" fill="url(#ma-brass)" stroke={S} strokeWidth="2.2" />
-          <rect x="29.5" y="29" width="5" height="5" rx="1.2" fill={S} />
-          <path d="M27.5 27 H36.5" stroke="#FFF9D6" strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
+          {/* Giant cartoon wrench shooting out top-left */}
+          <g transform="rotate(-30 22 18)">
+            <rect x="18" y="8" width="8.5" height="22" rx="3" fill="url(#ma-steel)" stroke={S} strokeWidth="2.5" />
+            <circle cx="22.2" cy="7.5" r="7.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.5" />
+            <rect x="19.5" y="1.5" width="5.5" height="7" fill="#FFF7E6" />
+          </g>
+          {/* Chunky wooden hammer shooting out top-right */}
+          <g transform="rotate(26 42 18)">
+            <rect x="38.5" y="12" width="7" height="20" rx="2.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" />
+            <path d="M31 6 H52 C54.5 6 55.5 9 54 12.5 L49 12 L47 14.5 H31 Z" fill="url(#ma-steel)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          </g>
+          {/* Bold arched handle */}
+          <path d="M19 26 C19 13 45 13 45 26" fill="none" stroke={S} strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M19 26 C19 13 45 13 45 26" fill="none" stroke="url(#ma-gold)" strokeWidth="3.8" strokeLinecap="round" />
+          {/* Bulging tilted lid showing golden glow */}
+          <path d="M4.5 29 L10.5 18.5 H53.5 L59.5 29 Z" fill="url(#ma-red)" stroke={S} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M13 22 H37" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+          {/* Chunky 3D crimson body */}
+          <rect x="4.5" y="28.5" width="55" height="28.5" rx="6" fill="url(#ma-red)" stroke={S} strokeWidth="3" />
+          {/* Playful yellow hazard trim band */}
+          <rect x="6" y="45" width="52" height="6.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
+          <path d="M14 45 L18 51.5 M26 45 L30 51.5 M38 45 L42 51.5 M50 45 L54 51.5" stroke={S} strokeWidth="2.2" opacity="0.7" />
+          {/* Glossy steel corners */}
+          <rect x="4.5" y="28.5" width="6.5" height="28.5" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="1.8" />
+          <rect x="53" y="28.5" width="6.5" height="28.5" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="1.8" />
+          {/* Giant cartoon golden padlock latch */}
+          <rect x="24" y="25" width="16" height="15" rx="4" fill="url(#ma-brass)" stroke={S} strokeWidth="2.7" />
+          <circle cx="32" cy="31.5" r="2.8" fill={S} />
+          <path d="M32 32.5 V36.5" stroke={S} strokeWidth="2.6" strokeLinecap="round" />
+          <ellipse cx="28.5" cy="28" rx="3" ry="1.3" fill="#FFFFFF" opacity="0.8" />
         </g>
       );
-    case 'coffee': // Кавоварка
+
+    case 'coffee': // Кавоварка — ретро-капучинатор у мультяшному стилі з хмарками пари!
       return (
         <g>
           <GeneratorPedestal chainId="coffee" />
-          {/* Steam curls rising from top */}
-          <path d="M23 9 C21 6.5 24 4.5 22.5 2.5 M42 8 C44 5.5 41 3.5 42.5 1.8" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.85" />
-          {/* Copper & espresso body */}
-          <rect x="12" y="10" width="40" height="42.5" rx="6.5" fill="url(#ma-copper)" stroke={S} strokeWidth="2.4" />
-          <rect x="15" y="13.5" width="34" height="12.5" rx="3.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
-          {/* Brass pressure dial + glowing power LED */}
-          <circle cx="32" cy="19.8" r="5" fill="#FFFFFF" stroke={S} strokeWidth="1.8" />
-          <line x1="32" y1="19.8" x2="35" y2="17" stroke="#DE4652" strokeWidth="1.9" strokeLinecap="round" />
-          <circle cx="21" cy="19.8" r="2.6" fill="#2DD47E" stroke={S} strokeWidth="1.2" />
-          <circle cx="43" cy="19.8" r="2.6" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
-          {/* Recessed dark brew chamber */}
-          <rect x="17" y="29" width="30" height="20.5" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
-          {/* Chrome grouphead + portafilter handle */}
-          <rect x="26" y="27.5" width="12" height="5.5" rx="1.8" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
-          <path d="M38 30.2 L54 33" stroke={S} strokeWidth="5" strokeLinecap="round" />
-          <path d="M38 30.2 L53 32.8" stroke="#8C5129" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Pouring golden espresso stream */}
-          <line x1="30.5" y1="33" x2="30.5" y2="39" stroke="#D9984C" strokeWidth="2.1" strokeLinecap="round" />
-          <line x1="33.5" y1="33" x2="33.5" y2="39" stroke="#8F4E20" strokeWidth="1.9" strokeLinecap="round" />
-          {/* Glossy porcelain cup */}
-          <path d="M23.5 39 H40.5 L38 49 H26 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
-          <ellipse cx="32" cy="39" rx="8.5" ry="2.4" fill="url(#ma-coffee)" stroke={S} strokeWidth="1.4" />
-          {/* Slotted chrome drip tray */}
-          <rect x="9.5" y="49.5" width="45" height="6.5" rx="3.2" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
-          <path d="M16 12 H39" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Puffy white cartoon steam clouds */}
+          <circle cx="21" cy="7.5" r="4.5" fill="#FFFFFF" stroke="#B5C7D3" strokeWidth="1.4" />
+          <circle cx="26" cy="5.5" r="3.5" fill="#FFFFFF" />
+          <circle cx="43" cy="6.5" r="4.2" fill="#FFFFFF" stroke="#B5C7D3" strokeWidth="1.4" />
+          {/* Cute domed brass-teal retro coffee body */}
+          <path d="M9 22 C9 12 18 9 32 9 C46 9 55 12 55 22 V50.5 C55 54.5 51.5 57 47 57 H17 C12.5 57 9 54.5 9 50.5 Z" fill="url(#ma-copper)" stroke={S} strokeWidth="3" />
+          {/* Cream rounded top face with big cheerful dial gauge */}
+          <rect x="13" y="13" width="38" height="15" rx="5.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.4" />
+          <circle cx="32" cy="20.5" r="6.5" fill="#FFFFFF" stroke={S} strokeWidth="2.2" />
+          <line x1="32" y1="20.5" x2="36" y2="16.5" stroke="#DE4652" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="32" cy="20.5" r="1.8" fill={S} />
+          <circle cx="20" cy="20.5" r="3.2" fill="#32D682" stroke={S} strokeWidth="1.6" />
+          <circle cx="44" cy="20.5" r="3.2" fill="#FF6B78" stroke={S} strokeWidth="1.6" />
+          {/* Recessed dark brew arch */}
+          <rect x="15" y="30" width="34" height="21" rx="5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.3" />
+          {/* Chunky metallic portafilter sticking boldly right */}
+          <rect x="25" y="28" width="14" height="6" rx="2.2" fill="url(#ma-steel)" stroke={S} strokeWidth="2" />
+          <path d="M39 31 L59 34" stroke={S} strokeWidth="6.8" strokeLinecap="round" />
+          <path d="M39 31 L58 33.8" stroke="#D9984C" strokeWidth="3" strokeLinecap="round" />
+          {/* Pouring golden crema stream */}
+          <path d="M30 34 V41 M34 34 V41" stroke="#F5BA54" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Big white mug with heart logo */}
+          <path d="M22 40 H42 L39 51 H25 Z" fill="#FFFFFF" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M32 48.2 C29.5 46.2 29.5 43.2 31.2 43.2 C32 43.2 32 44.2 32 44.2 C32 44.2 32.3 43.2 33 43.2 C34.8 43.2 34.8 46.2 32 48.2 Z" fill="#DE4652" />
+          {/* Thick chrome drip tray base */}
+          <rect x="6" y="50" width="52" height="7.5" rx="3.8" fill="url(#ma-steel)" stroke={S} strokeWidth="2.6" />
+          <ellipse cx="22" cy="12" rx="9" ry="2" fill="#FFFFFF" opacity="0.6" />
         </g>
       );
-    case 'football': // Спортивна сумка
+
+    case 'football': // Спортивна сумка — гігантський футбольний м'яч визирає з розстібнутого баула!
       return (
         <g>
           <GeneratorPedestal chainId="football" />
-          {/* Thick padded arched duffel handles */}
-          <path d="M20 22 C20 9.5 44 9.5 44 22" fill="none" stroke={S} strokeWidth="7.2" strokeLinecap="round" />
-          <path d="M20 22 C20 9.5 44 9.5 44 22" fill="none" stroke="url(#ma-slate)" strokeWidth="4" strokeLinecap="round" />
-          {/* Grip pad at top of handle */}
-          <rect x="26.5" y="10" width="11" height="5" rx="2.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.6" />
-          {/* Plump emerald gym bag body */}
-          <path d="M9 26.5 C9 21 14 19 19 19 H45 C50 19 55 21 55 26.5 V48 C55 52.5 51 55 46 55 H18 C13 55 9 52.5 9 48 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.4" />
-          {/* Side pocket caps */}
-          <path d="M9 27 C13 27 14 31 14 37 C14 43 13 48 9 48" fill="#135931" opacity="0.45" />
-          <path d="M55 27 C51 27 50 31 50 37 C50 43 51 48 55 48" fill="#135931" opacity="0.45" />
-          {/* Varsity stripes + zipper track */}
-          <rect x="9.8" y="27.5" width="44.4" height="5.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.3" />
-          <rect x="9.8" y="30" width="44.4" height="1.6" fill="url(#ma-gold)" />
-          <path d="M19 19 V54.5 M45 19 V54.5" stroke={S} strokeWidth="2.2" opacity="0.55" />
-          {/* Glossy soccer ball emblem front-and-center */}
-          <circle cx="32" cy="40.5" r="11.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" />
-          <polygon points="32,32.5 37.5,36.4 35.4,42.8 28.6,42.8 26.5,36.4" fill="#212B36" />
-          <path d="M32 32.5 V29 M37.5 36.4 L42 35 M35.4 42.8 L39 47 M28.6 42.8 L25 47 M26.5 36.4 L22 35" stroke="#212B36" strokeWidth="1.8" />
-          <ellipse cx="27" cy="34.5" rx="3.5" ry="1.8" fill="#FFFFFF" opacity="0.72" transform="rotate(-28 27 34.5)" />
-          <path d="M15 22.5 H36" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Big bouncing classic soccer ball bursting out the top! */}
+          <circle cx="32" cy="19.5" r="15.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.9" />
+          <polygon points="32,10.5 39,15.5 36.2,23.5 27.8,23.5 25,15.5" fill="#1F2933" stroke={S} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M32 10.5 V4.5 M39 15.5 L46 13 M36.2 23.5 L41 29 M27.8 23.5 L23 29 M25 15.5 L18 13" stroke="#1F2933" strokeWidth="2.2" />
+          <ellipse cx="24" cy="11.5" rx="4.5" ry="2.2" fill="#FFFFFF" opacity="0.82" transform="rotate(-32 24 11.5)" />
+          {/* Thick curved black strap handle */}
+          <path d="M12 31 C6 25 9 17 15 19" fill="none" stroke={S} strokeWidth="6" strokeLinecap="round" />
+          <path d="M52 31 C58 25 55 17 49 19" fill="none" stroke={S} strokeWidth="6" strokeLinecap="round" />
+          {/* Plump rounded emerald stadium duffel */}
+          <path d="M5 31 C5 26 10 24.5 16 24.5 H48 C54 24.5 59 26 59 31 V50 C59 54.5 54.5 57.5 49 57.5 H15 C9.5 57.5 5 54.5 5 50 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="3" />
+          {/* Bold white-gold varsity stripe */}
+          <rect x="6.2" y="34" width="51.6" height="8" fill="#FFFFFF" stroke={S} strokeWidth="1.6" />
+          <rect x="6.2" y="36.8" width="51.6" height="2.6" fill="url(#ma-gold)" />
+          {/* Gold trophy star emblem on front */}
+          <circle cx="32" cy="41.5" r="9.5" fill="url(#ma-brass)" stroke={S} strokeWidth="2.5" />
+          <polygon points="32,35.5 33.8,39.5 38,39.8 34.8,42.5 35.8,46.8 32,44.5 28.2,46.8 29.2,42.5 26,39.8 30.2,39.5" fill="#FFFFFF" stroke="#9C5714" strokeWidth="0.9" />
+          {/* Golden zipper charm dangling right */}
+          <path d="M50 28 V38" stroke={S} strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="50" cy="40" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
         </g>
       );
-    case 'tech': // Коробка гаджетів
+
+    case 'tech': // Робот-бокс гаджетів — милий мультяшний робот-монітор з вічками!
       return (
         <g>
           <GeneratorPedestal chainId="tech" />
-          {/* Signal antenna peeking from top */}
-          <line x1="44" y1="15" x2="48.5" y2="6.5" stroke={S} strokeWidth="4" strokeLinecap="round" />
-          <line x1="44" y1="15" x2="48.5" y2="6.5" stroke="url(#ma-steel)" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="48.8" cy="6.2" r="2.8" fill="#4CE8FF" stroke={S} strokeWidth="1.4" />
-          {/* Angled titanium-blue lid */}
-          <path d="M8.5 25 L16.5 13 H47.5 L55.5 25 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <path d="M17 16 H42" stroke="url(#ma-gloss)" strokeWidth="2.8" strokeLinecap="round" />
-          {/* Main beveled gadget box */}
-          <rect x="8.5" y="25" width="47" height="29.5" rx="5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" />
-          {/* Glowing cyan LED strip */}
-          <rect x="11" y="26.5" width="42" height="3.2" rx="1.6" fill="#7BF2FF" opacity="0.9" />
-          {/* Corner brushed metal bumpers */}
-          <rect x="8.5" y="25" width="5" height="29.5" rx="2" fill="url(#ma-steel)" opacity="0.45" />
-          <rect x="50.5" y="25" width="5" height="29.5" rx="2" fill="url(#ma-steel)" opacity="0.45" />
-          {/* Recessed dark bezel + glossy bright screen */}
-          <rect x="17" y="32" width="30" height="18" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.1" />
-          <rect x="19.5" y="34.5" width="25" height="13" rx="2" fill="url(#ma-screen)" />
-          <path d="M22.5 44 L27.5 39 L31.5 42.5 L38.5 36.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="38.5" cy="36.5" r="2" fill="#FFF8B8" />
-          {/* Diagonal screen shine */}
-          <path d="M22 35.5 H31 L25 46 H20 Z" fill="#FFFFFF" opacity="0.28" />
-          {/* Power LEDs */}
-          <circle cx="13.2" cy="41.5" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <circle cx="50.8" cy="41.5" r="2.2" fill="#52F29D" stroke={S} strokeWidth="1.2" />
+          {/* Bouncy cartoon antenna with glowing orb */}
+          <line x1="32" y1="13.5" x2="32" y2="5.5" stroke={S} strokeWidth="5.2" strokeLinecap="round" />
+          <line x1="32" y1="13.5" x2="32" y2="5.5" stroke="url(#ma-steel)" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="32" cy="5.5" r="4.8" fill="#FFE94F" stroke={S} strokeWidth="2.2" />
+          <circle cx="30.5" cy="4" r="1.4" fill="#FFFFFF" />
+          {/* Cute chunky side headphone ears */}
+          <rect x="2.5" y="26.5" width="7.5" height="17" rx="3.8" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" />
+          <rect x="54" y="26.5" width="7.5" height="17" rx="3.8" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" />
+          {/* Big rounded sky-blue robot head body */}
+          <rect x="8.5" y="13.5" width="47" height="43.5" rx="13" fill="url(#ma-blue)" stroke={S} strokeWidth="3" />
+          <ellipse cx="22" cy="17.5" rx="10" ry="2.6" fill="#FFFFFF" opacity="0.58" />
+          {/* Dark glossy rounded face visor */}
+          <rect x="14" y="20" width="36" height="21.5" rx="7" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
+          {/* Happy winking pixel robot eyes (^ ^) & smile */}
+          <path d="M21 31 Q24.5 24.5 28 31" stroke="#62F5FF" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          <path d="M36 31 Q39.5 24.5 43 31" stroke="#62F5FF" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          <path d="M28.5 35.5 Q32 38.5 35.5 35.5" stroke="#52F29D" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+          {/* Cute glossy arcade buttons on belly */}
+          <circle cx="21" cy="49" r="4" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" />
+          <circle cx="32" cy="49" r="4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+          <circle cx="43" cy="49" r="4" fill="#4CE88A" stroke={S} strokeWidth="1.9" />
+          {/* Tiny button shines */}
+          <circle cx="19.8" cy="47.7" r="1.1" fill="#FFFFFF" />
+          <circle cx="30.8" cy="47.7" r="1.1" fill="#FFFFFF" />
+          <circle cx="41.8" cy="47.7" r="1.1" fill="#FFFFFF" />
         </g>
       );
-    case 'dolls': // Скриня іграшок
+
+    case 'dolls': // Скриня іграшок — рожевий будиночок-скриня з ведмедиком, зайчиком і гігантським бантом!
       return (
         <g>
           <GeneratorPedestal chainId="dolls" />
-          {/* Cute pastel bunny ears peeking behind the lid! */}
-          <ellipse cx="21" cy="14" rx="3.5" ry="7.5" transform="rotate(-18 21 14)" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
-          <ellipse cx="21" cy="14.5" rx="1.6" ry="4.5" transform="rotate(-18 21 14.5)" fill="#FFA8C5" />
-          {/* Arched quilted toy chest lid */}
-          <path d="M8.5 28 C8.5 16.5 18 11.5 32 11.5 C46 11.5 55.5 16.5 55.5 28 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
-          {/* Glossy chest body */}
-          <rect x="8.5" y="28" width="47" height="26.5" rx="4.8" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
-          {/* Golden trim edges */}
-          <rect x="8.5" y="26.5" width="47" height="4.2" rx="1.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.5" />
-          {/* Wide vertical gold ribbon */}
-          <rect x="28.5" y="11.5" width="7" height="43" fill="url(#ma-brass)" stroke={S} strokeWidth="1.8" />
-          {/* Oversized satin golden bow */}
-          <path d="M32 13 C22.5 4.5 14 11.5 21.5 17 C27 20 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M32 13 C41.5 4.5 50 11.5 42.5 17 C37 20 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
-          <circle cx="32" cy="13.5" r="4" fill="#FFF0A8" stroke={S} strokeWidth="1.9" />
-          {/* Sparkling heart emblem on left */}
-          <path d="M18.5 44.5 C14.5 41.5 14.5 37 17.5 37 C18.5 37 18.5 38.2 18.5 38.2 C18.5 38.2 19 37 20 37 C23 37 22.5 41.5 18.5 44.5 Z" fill="#FFF5F9" stroke={S} strokeWidth="1.2" />
-          <ellipse cx="18" cy="20" rx="6.5" ry="2.6" fill="url(#ma-gloss)" transform="rotate(-18 18 20)" />
+          {/* Adorable plush bunny ears peeking left */}
+          <ellipse cx="17" cy="14" rx="4.4" ry="9.5" transform="rotate(-22 17 14)" fill="#FFFFFF" stroke={S} strokeWidth="2.5" />
+          <ellipse cx="17" cy="14.5" rx="2" ry="5.5" transform="rotate(-22 17 14.5)" fill="#FF9DC1" />
+          {/* Cute teddy bear head peeking right */}
+          <circle cx="45" cy="14" r="4.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
+          <circle cx="48" cy="20" r="8.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.5" />
+          <ellipse cx="48" cy="22" rx="4.2" ry="3.2" fill="#FFF0D9" />
+          <circle cx="45.2" cy="18.2" r="1.3" fill={S} />
+          <circle cx="50.8" cy="18.2" r="1.3" fill={S} />
+          <circle cx="48" cy="21.2" r="1.5" fill={S} />
+          {/* Scalloped rounded storybook pink gift box */}
+          <rect x="6.5" y="26.5" width="51" height="30.5" rx="9" fill="url(#ma-pink)" stroke={S} strokeWidth="3" />
+          {/* Fluffy white cream scalloped lid */}
+          <path d="M5 26 C5 18 11 16 17 16 H47 C53 16 59 18 59 26 Q53 31 47 26 Q41 31 35 26 Q29 31 23 26 Q17 31 11 26 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
+          {/* Huge vertical satin golden ribbon */}
+          <rect x="27" y="16" width="10" height="41" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+          {/* Giant puffy cartoon satin bow */}
+          <path d="M32 17 C20 5 11 14 19.5 21 C25.5 24 32 17 32 17 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M32 17 C44 5 53 14 44.5 21 C38.5 24 32 17 32 17 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="32" cy="17.5" r="5" fill="#FFF3A8" stroke={S} strokeWidth="2.3" />
+          {/* Cute glowing white heart sticker */}
+          <path d="M16.5 47.5 C11.5 43.5 11.5 38 15.2 38 C16.4 38 16.5 39.5 16.5 39.5 C16.5 39.5 17 38 18.2 38 C22 38 21.5 43.5 16.5 47.5 Z" fill="#FFFFFF" stroke={S} strokeWidth="1.8" />
+          {/* Floating mini star sparkle */}
+          <circle cx="48" cy="40" r="2.8" fill="#FFE96A" stroke={S} strokeWidth="1.4" />
         </g>
       );
-    case 'penguins': // Крижана брила
+
+    case 'penguins': // Крижане іглу з величезним усміхненим пінгвінчиком!
     default:
       return (
         <g>
           <GeneratorPedestal chainId="penguins" />
-          {/* Faceted glacier crystal cluster with deep sapphire shade */}
-          <polygon points="8,49 12.5,20 26,8.5 42,12 55,25 56,49 40,55.5 19,55.5" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          {/* Left bright sunlit ice facet */}
-          <polygon points="12.5,20 26,8.5 31,26 17,36" fill="#ECFBFF" opacity="0.78" />
-          {/* Top-right crystal prism facet */}
-          <polygon points="26,8.5 42,12 46,28 31,26" fill="url(#ma-ice)" opacity="0.9" />
-          {/* Lower snow ledge */}
-          <path d="M10 47 C18 42 46 42 54 47 L40 55 H19 Z" fill="#F2FDFF" opacity="0.6" />
-          {/* Cute chubby penguin mascot peeking proudly */}
-          <ellipse cx="32" cy="40" rx="10.8" ry="12" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
-          <ellipse cx="32" cy="43.5" rx="6.6" ry="7.8" fill="url(#ma-cream)" />
-          {/* Cozy red scarf */}
-          <path d="M23.5 41.5 Q32 45 40.5 41.5" stroke="url(#ma-red)" strokeWidth="4.2" strokeLinecap="round" fill="none" />
-          <rect x="36" y="42" width="4.2" height="7" rx="1.5" fill="url(#ma-red)" stroke={S} strokeWidth="1.2" />
-          {/* Expressive glossy eyes */}
-          <circle cx="28" cy="36" r="2.4" fill="#FFFFFF" />
-          <circle cx="36" cy="36" r="2.4" fill="#FFFFFF" />
-          <circle cx="28.3" cy="36.1" r="1.25" fill={S} />
-          <circle cx="35.7" cy="36.1" r="1.25" fill={S} />
-          <circle cx="28.7" cy="35.5" r="0.55" fill="#FFFFFF" />
-          <circle cx="36.1" cy="35.5" r="0.55" fill="#FFFFFF" />
-          {/* Shiny golden beak */}
-          <polygon points="28.2,37.8 35.8,37.8 32,42.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" strokeLinejoin="round" />
-          {/* Tiny snowflake glint */}
-          <path d="M18 17 L19.2 19.5 L21.8 20.5 L19.2 21.5 L18 24 L16.8 21.5 L14.2 20.5 L16.8 19.5 Z" fill="#FFFFFF" opacity="0.92" />
+          {/* Chunky rounded cartoon glacier igloo dome */}
+          <path d="M5 47 C5 18 17 7 32 7 C47 7 59 18 59 47 C59 53.5 54.5 57.5 48 57.5 H16 C9.5 57.5 5 53.5 5 47 Z" fill="url(#ma-ice)" stroke={S} strokeWidth="3" />
+          {/* Ice block grid lines */}
+          <path d="M11 23 H53 M7 35 H57 M32 7 V23 M20 23 V35 M44 23 V35" stroke="#4AA8CC" strokeWidth="2" opacity="0.65" />
+          {/* Bright snow highlight cap */}
+          <path d="M13 18 C18 11 25 9 32 9 C36 9 39 10 42 12" stroke="#FFFFFF" strokeWidth="4.2" strokeLinecap="round" fill="none" opacity="0.88" />
+          {/* Deep sapphire igloo arch doorway */}
+          <path d="M14 57 V38 C14 27 22 22 32 22 C42 22 50 27 50 38 V57 Z" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.5" />
+          {/* Oversized super-cute chubby cartoon penguin mascot popping out! */}
+          <ellipse cx="32" cy="42.5" rx="14.5" ry="15" fill="url(#ma-slate)" stroke={S} strokeWidth="2.7" />
+          {/* Playful waving flippers */}
+          <ellipse cx="16.5" cy="42" rx="4.2" ry="8" transform="rotate(-35 16.5 42)" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
+          <ellipse cx="47.5" cy="42" rx="4.2" ry="8" transform="rotate(35 47.5 42)" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
+          {/* Fluffy white belly */}
+          <ellipse cx="32" cy="46" rx="9.2" ry="10.2" fill="#FFFFFF" />
+          {/* Cozy red knitted scarf */}
+          <path d="M20 44 Q32 49 44 44" stroke="url(#ma-red)" strokeWidth="5.2" strokeLinecap="round" fill="none" />
+          <rect x="37.5" y="45" width="5.2" height="9" rx="2" fill="url(#ma-red)" stroke={S} strokeWidth="1.6" />
+          {/* Big adorable cartoon eyes + pink rosy cheeks */}
+          <circle cx="26.5" cy="36.5" r="3.4" fill="#FFFFFF" />
+          <circle cx="37.5" cy="36.5" r="3.4" fill="#FFFFFF" />
+          <circle cx="27" cy="36.8" r="1.9" fill={S} />
+          <circle cx="37" cy="36.8" r="1.9" fill={S} />
+          <circle cx="27.6" cy="35.8" r="0.8" fill="#FFFFFF" />
+          <circle cx="37.6" cy="35.8" r="0.8" fill="#FFFFFF" />
+          <ellipse cx="22.5" cy="40.5" rx="2.3" ry="1.4" fill="#FF9EB5" opacity="0.8" />
+          <ellipse cx="41.5" cy="40.5" rx="2.3" ry="1.4" fill="#FF9EB5" opacity="0.8" />
+          {/* Plump sunny orange beak */}
+          <polygon points="27.5,38.8 36.5,38.8 32,45.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Tiny snowflake sparkle left */}
+          <path d="M12 12 L13.2 14.8 L16 16 L13.2 17.2 L12 20 L10.8 17.2 L8 16 L10.8 14.8 Z" fill="#FFFFFF" stroke="#4AA8CC" strokeWidth="1" />
         </g>
       );
   }
