@@ -1,4 +1,4 @@
-import { Coins, Gem, Plus, RotateCcw, Volume2, VolumeX, Zap } from 'lucide-react';
+import { Coins, Gem, Plus, RotateCcw, Star, Volume2, VolumeX, Zap } from 'lucide-react';
 import { ENERGY_RECHARGE_MS, getXpNeededForLevel } from '../game/catalog';
 
 interface HudBarProps {
@@ -6,12 +6,14 @@ interface HudBarProps {
   xp: number;
   coins: number;
   gems: number;
+  stars: number;
   energy: number;
   maxEnergy: number;
   lastEnergyAt: number;
   now: number;
   muted: boolean;
   onOpenEnergy: () => void;
+  onOpenTown: () => void;
   onToggleMute: () => void;
   onOpenReset: () => void;
 }
@@ -28,12 +30,14 @@ export function HudBar({
   xp,
   coins,
   gems,
+  stars,
   energy,
   maxEnergy,
   lastEnergyAt,
   now,
   muted,
   onOpenEnergy,
+  onOpenTown,
   onToggleMute,
   onOpenReset,
 }: HudBarProps) {
@@ -45,35 +49,48 @@ export function HudBar({
     : 0;
 
   return (
-    <header className="w-full max-w-[468px] mx-auto flex items-center justify-between gap-2 px-1 py-1.5">
+    <header className="w-full max-w-[468px] mx-auto flex items-center justify-between gap-1.5 px-1 py-1.5">
       {/* Level shield + tiny XP bar */}
-      <div className="flex items-center gap-1.5 shrink-0" title={`Рівень ${level} · ${xp}/${xpNeeded} XP`}>
-        <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-b from-[#459CE0] to-[#266FA8] text-white font-display font-extrabold text-sm tabular-nums shadow-[0_3px_0_#1A4E78,inset_0_1px_0_rgba(255,255,255,0.45)] border border-[#1E5C8C]">
+      <div className="flex items-center gap-1 shrink-0" title={`Рівень ${level} · ${xp}/${xpNeeded} XP`}>
+        <div className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-b from-[#459CE0] to-[#266FA8] text-white font-display font-extrabold text-sm tabular-nums shadow-[0_3px_0_#1A4E78,inset_0_1px_0_rgba(255,255,255,0.45)] border border-[#1E5C8C]">
           {level}
         </div>
-        <div className="hidden xs:flex sm:flex flex-col w-11">
+        <div className="hidden sm:flex flex-col w-9">
           <div className="h-2 rounded-full bg-[#3D2D22]/25 overflow-hidden p-[1px]">
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#5BB8F7] to-[#2C7BB6] transition-all duration-300"
               style={{ width: `${xpPct}%` }}
             />
           </div>
-          <span className="text-[9px] font-extrabold text-[#4E3D30] tabular-nums leading-tight mt-0.5 text-center">
+          <span className="text-[8px] font-extrabold text-[#4E3D30] tabular-nums leading-tight mt-0.5 text-center">
             {xp}/{xpNeeded}
           </span>
         </div>
       </div>
 
       {/* Classic recessed game resource counters */}
-      <div className="flex items-center gap-1.5 sm:gap-2 tabular-nums">
+      <div className="flex items-center gap-1 sm:gap-1.5 tabular-nums">
+        {/* Stars */}
+        <button
+          type="button"
+          onClick={onOpenTown}
+          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#E6C574] shadow-[0_2px_0_#C7A049] hover:bg-[#FFF8E3] transition-colors cursor-pointer shrink-0"
+          title="Зірки пригоди — відкрити Глави"
+        >
+          <Star className="w-3.5 h-3.5 text-[#D9822B] fill-[#F5B727] shrink-0" />
+          <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
+            {stars}
+          </span>
+        </button>
+
         {/* Energy */}
         <button
           type="button"
           onClick={onOpenEnergy}
-          className="relative flex items-center gap-1 h-8 pl-2 pr-1.5 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:brightness-[0.98] transition-all cursor-pointer shrink-0"
+          className="relative flex items-center gap-1 h-8 pl-1.5 pr-1 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] hover:brightness-[0.98] transition-all cursor-pointer shrink-0"
           title="Поповнити енергію"
         >
-          <Zap className="w-4 h-4 text-[#D9822B] fill-[#F9C42D] shrink-0" />
+          <Zap className="w-3.5 h-3.5 text-[#D9822B] fill-[#F9C42D] shrink-0" />
           <div className="flex flex-col items-start leading-none">
             <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
               {energy}
@@ -91,10 +108,10 @@ export function HudBar({
 
         {/* Coins */}
         <div
-          className="flex items-center gap-1 h-8 px-2.5 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
+          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
           title="Монети"
         >
-          <Coins className="w-4 h-4 text-[#D9822B] shrink-0" />
+          <Coins className="w-3.5 h-3.5 text-[#D9822B] shrink-0" />
           <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
             {coins}
           </span>
@@ -102,10 +119,10 @@ export function HudBar({
 
         {/* Gems */}
         <div
-          className="flex items-center gap-1 h-8 px-2.5 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
+          className="flex items-center gap-0.5 h-8 px-2 rounded-full bg-[#FFFDF8] border-2 border-[#DECDB2] shadow-[0_2px_0_#C7B394] shrink-0"
           title="Кристали"
         >
-          <Gem className="w-4 h-4 text-[#2C7BB6] shrink-0" />
+          <Gem className="w-3.5 h-3.5 text-[#2C7BB6] shrink-0" />
           <span className="text-xs font-extrabold text-[#3D2D22] whitespace-nowrap">
             {gems}
           </span>

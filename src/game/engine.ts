@@ -1,14 +1,27 @@
 import {
   BOARD_COLS,
   BOARD_SIZE,
+  BUBBLE_DURATION_MS,
   CITIZENS,
   ENERGY_RECHARGE_MS,
   GENERATORS,
   INITIAL_TOWN_TASKS,
   MAX_ENERGY,
+  createDailyQuests,
   getItemDef,
+  getMaxLevel,
+  getTodayKey,
 } from './catalog';
-import { BoardItem, GeneratorId, ItemCategory, Order, OrderRequirement, SaveState } from './types';
+import {
+  BoardItem,
+  DailyQuestMetric,
+  GeneratorId,
+  ItemCategory,
+  Order,
+  OrderRequirement,
+  ParcelItem,
+  SaveState,
+} from './types';
 
 export const SAVE_KEY = 'maisternya_zlyttya_v1';
 
@@ -49,6 +62,70 @@ export function createBonus(chainId: 'coin' | 'energy' | 'xp', level: number): B
     chainId,
     level,
   };
+}
+
+export function createBubble(
+  chainId: ItemCategory,
+  level: number,
+  now = Date.now()
+): BoardItem {
+  const gemCost = Math.max(2, Math.min(10, level * 2 - 2));
+  return {
+    id: createUid('bub'),
+    kind: 'item',
+    chainId,
+    level,
+    isBubble: true,
+    bubbleExpiresAt: now + BUBBLE_DURATION_MS,
+    bubbleGemCost: gemCost,
+    anim: 'spawn',
+  };
+}
+
+export function createParcel(label: string, item: Omit<BoardItem, 'id' | 'anim'>): ParcelItem {
+  return {
+    id: createUid('prc'),
+    label,
+    item,
+  };
+}
+
+export function incrementDailyProgress(
+  state: SaveState,
+  metric: DailyQuestMetric,
+  delta = 1
+): SaveState['dailyQuests'] {
+  return state.dailyQuests.map((q) => {
+    if (q.metric !== metric || q.claimed) return q;
+    return { ...q, progress: Math.min(q.target, q.progress + delta) };
+  });
+}
+
+export function findHintPair(board: (BoardItem | null)[]): [number, number] | null {
+  const byKey = new Map<string, number[]>();
+  for (let i = 0; i < board.length; i += 1) {
+    const cell = board[i];
+    if (!cell || cell.kind === 'generator' || cell.isBubble) continue;
+    if (cell.level >= getMaxLevel(cell.chainId)) continue;
+    const key = `${cell.kind}:${cell.chainId}:${cell.level}`;
+    const list = byKey.get(key) ?? [];
+    list.push(i);
+    byKey.set(key, list);
+  }
+  // Prefer pairs where at least one is unlocked and the other unlocks a cobwebbed cell
+  let fallback: [number, number] | null = null;
+  for (const list of byKey.values()) {
+    if (list.length < 2) continue;
+    const unlocked = list.filter((idx) => !board[idx]?.locked);
+    const locked = list.filter((idx) => board[idx]?.locked);
+    if (unlocked.length >= 1 && locked.length >= 1) {
+      return [unlocked[0], locked[0]];
+    }
+    if (unlocked.length >= 2 && !fallback) {
+      fallback = [unlocked[0], unlocked[1]];
+    }
+  }
+  return fallback;
 }
 
 export function discoveryKey(chainId: string, level: number): string {
@@ -120,6 +197,7 @@ export function generateOrder(
     rewardXp += Math.round(req.level * 6 + 6);
   }
   const rewardGems = requirements.length > 1 || primaryLevel >= 5 ? 1 : 0;
+  const rewardStars = requirements.length > 1 || primaryLevel >= 4 ? 2 : 1;
 
   const citizenId = CITIZEN_BY_CAT[primaryCat];
   const citizen = CITIZENS[citizenId];
@@ -138,6 +216,7 @@ export function generateOrder(
     rewardCoins,
     rewardXp,
     rewardGems,
+    rewardStars,
   };
 }
 
@@ -202,6 +281,7 @@ export function createInitialState(): SaveState {
       rewardCoins: 24,
       rewardXp: 20,
       rewardGems: 1,
+      rewardStars: 1,
     },
     {
       id: createUid('ord'),
@@ -211,6 +291,7 @@ export function createInitialState(): SaveState {
       rewardCoins: 26,
       rewardXp: 22,
       rewardGems: 0,
+      rewardStars: 1,
     },
     {
       id: createUid('ord'),
@@ -220,6 +301,7 @@ export function createInitialState(): SaveState {
       rewardCoins: 28,
       rewardXp: 24,
       rewardGems: 0,
+      rewardStars: 1,
     },
     {
       id: createUid('ord'),
@@ -229,6 +311,7 @@ export function createInitialState(): SaveState {
       rewardCoins: 26,
       rewardXp: 22,
       rewardGems: 1,
+      rewardStars: 1,
     },
   ];
 
@@ -253,13 +336,17 @@ export function createInitialState(): SaveState {
   ];
 
   return {
-    version: 2,
+    version: 3,
     board,
     storage: Array(6).fill(null),
     storageCapacity: 6,
+    parcels: [
+      createParcel('Подарунок новачка', { kind: 'bonus', chainId: 'energy', level: 2 }),
+    ],
     orders,
-    coins: 30,
-    gems: 8,
+    coins: 35,
+    gems: 12,
+    stars: 1,
     energy: MAX_ENERGY,
     maxEnergy: MAX_ENERGY,
     lastEnergyAt: Date.now(),
@@ -267,9 +354,16 @@ export function createInitialState(): SaveState {
     level: 1,
     discovered,
     claimedDiscoveries: [],
+    claimedStickers: [],
     townTasks: INITIAL_TOWN_TASKS.map((t) => ({ ...t })),
     completedOrdersCount: 0,
     totalMergesCount: 0,
+    totalSpawnsCount: 0,
+    totalEnergySpent: 0,
+    unlockedWebsCount: 0,
+    dailyDate: getTodayKey(),
+    dailyQuests: createDailyQuests(),
+    dailyFreeEnergyClaimed: false,
     muted: false,
   };
 }
@@ -296,7 +390,7 @@ export function findNearestEmptyCell(board: (BoardItem | null)[], originIdx: num
 export function getBoardItemCounts(board: (BoardItem | null)[]): Map<string, number> {
   const counts = new Map<string, number>();
   for (const cell of board) {
-    if (!cell || cell.kind !== 'item' || cell.locked) continue;
+    if (!cell || cell.kind !== 'item' || cell.locked || cell.isBubble) continue;
     const key = discoveryKey(cell.chainId, cell.level);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
@@ -345,8 +439,22 @@ export function applyOfflineRegen(state: SaveState, now = Date.now()): SaveState
     lastEnergyAt = now;
   }
 
+  let boardChanged = false;
   const board = state.board.map((cell) => {
-    if (!cell || cell.kind !== 'generator' || cell.locked) return cell;
+    if (!cell) return cell;
+    // Pop expired bubbles into a bonus coin automatically!
+    if (cell.isBubble && cell.bubbleExpiresAt && now >= cell.bubbleExpiresAt) {
+      boardChanged = true;
+      return {
+        id: createUid('bon'),
+        kind: 'bonus' as const,
+        chainId: 'coin' as const,
+        level: Math.min(3, Math.max(1, Math.floor(cell.level / 2))),
+        anim: 'spawn' as const,
+      };
+    }
+
+    if (cell.kind !== 'generator' || cell.locked) return cell;
     const genId = getGeneratorIdForItem(cell);
     if (!genId) return cell;
     const def = GENERATORS[genId];
@@ -361,16 +469,37 @@ export function applyOfflineRegen(state: SaveState, now = Date.now()): SaveState
     }
 
     if (charges !== cell.charges || rechargeAt !== cell.rechargeAt) {
+      boardChanged = true;
       return { ...cell, charges, rechargeAt };
     }
     return cell;
   });
+
+  // Check if daily calendar day rolled over
+  const today = getTodayKey(new Date(now));
+  const dailyReset = state.dailyDate !== today;
+
+  if (
+    !boardChanged &&
+    !dailyReset &&
+    energy === state.energy &&
+    lastEnergyAt === state.lastEnergyAt
+  ) {
+    return state;
+  }
 
   return {
     ...state,
     energy,
     lastEnergyAt,
     board,
+    ...(dailyReset
+      ? {
+          dailyDate: today,
+          dailyQuests: createDailyQuests(),
+          dailyFreeEnergyClaimed: false,
+        }
+      : {}),
   };
 }
 
@@ -416,18 +545,49 @@ export function loadSavedState(): SaveState | null {
       }
     }
 
+    // Ensure all orders have rewardStars
+    orders = orders.map((o) => ({
+      ...o,
+      rewardStars: o.rewardStars ?? (o.requirements.length > 1 ? 2 : 1),
+    }));
+
     // Keep 4 orders filled on the taller layout
     const unlockedCats = getUnlockedCategories(board, parsed.level ?? 1);
     while (orders.length < 4) {
       orders.push(generateOrder(unlockedCats, parsed.level ?? 1, orders.map((o) => o.id)));
     }
 
+    // Upgrade townTasks to Playducky Star-based 2-chapter structure while preserving completed flags
+    const savedCompletedMap = new Map(
+      (parsed.townTasks ?? []).map((t) => [t.id, t.completed])
+    );
+    const townTasks = INITIAL_TOWN_TASKS.map((def) => ({
+      ...def,
+      completed: savedCompletedMap.get(def.id) ?? false,
+    }));
+
+    const today = getTodayKey();
+    const isSameDay = parsed.dailyDate === today;
+
     const cleaned: SaveState = {
       ...parsed,
-      version: 2,
+      version: 3,
       board,
       orders,
       discovered,
+      parcels: Array.isArray(parsed.parcels) ? parsed.parcels : [],
+      stars: typeof parsed.stars === 'number' ? parsed.stars : Math.max(1, (parsed.completedOrdersCount ?? 0)),
+      claimedStickers: Array.isArray(parsed.claimedStickers) ? parsed.claimedStickers : [],
+      townTasks,
+      totalSpawnsCount: parsed.totalSpawnsCount ?? 0,
+      totalEnergySpent: parsed.totalEnergySpent ?? 0,
+      unlockedWebsCount: parsed.unlockedWebsCount ?? 0,
+      dailyDate: today,
+      dailyQuests:
+        isSameDay && Array.isArray(parsed.dailyQuests) && parsed.dailyQuests.length > 0
+          ? parsed.dailyQuests
+          : createDailyQuests(),
+      dailyFreeEnergyClaimed: isSameDay ? Boolean(parsed.dailyFreeEnergyClaimed) : false,
     };
     return applyOfflineRegen(cleaned);
   } catch {

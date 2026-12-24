@@ -1,5 +1,23 @@
-import { Archive, BookOpen, ChevronRight, Coins, Home, Info, Lock, Zap } from 'lucide-react';
-import { CHAINS, GENERATORS, getItemDef, getMaxLevel } from '../game/catalog';
+import {
+  Archive,
+  BookOpen,
+  CalendarCheck,
+  ChevronRight,
+  Coins,
+  Gem,
+  Info,
+  Lock,
+  Sparkles,
+  Star,
+  Zap,
+} from 'lucide-react';
+import {
+  CHAINS,
+  GENERATOR_RECHARGE_GEM_COST,
+  GENERATORS,
+  getItemDef,
+  getMaxLevel,
+} from '../game/catalog';
 import { getGeneratorIdForItem } from '../game/engine';
 import { BoardItem, GeneratorId } from '../game/types';
 import { ItemArtwork } from './ItemArtwork';
@@ -7,38 +25,50 @@ import { ItemArtwork } from './ItemArtwork';
 interface InspectorBarProps {
   selectedItem: BoardItem | null;
   playerLevel: number;
+  gems: number;
   storageCount: number;
   storageCapacity: number;
   storageHasSpace: boolean;
   unclaimedDiscoveriesCount: number;
+  claimableDailyCount: number;
   hasAffordableTownTask: boolean;
   onGenerate: () => void;
+  onRechargeGenerator: () => void;
   onCollect: () => void;
   onSell: () => void;
   onStore: () => void;
+  onUnlockBubble: () => void;
+  onPopBubble: () => void;
   onOpenInfo: () => void;
   onFocusGenerator: (chainId: BoardItem['chainId']) => void;
   onOpenStorage: () => void;
   onOpenCollection: () => void;
+  onOpenDaily: () => void;
   onOpenTown: () => void;
 }
 
 export function InspectorBar({
   selectedItem,
   playerLevel,
+  gems,
   storageCount,
   storageCapacity,
   storageHasSpace,
   unclaimedDiscoveriesCount,
+  claimableDailyCount,
   hasAffordableTownTask,
   onGenerate,
+  onRechargeGenerator,
   onCollect,
   onSell,
   onStore,
+  onUnlockBubble,
+  onPopBubble,
   onOpenInfo,
   onFocusGenerator,
   onOpenStorage,
   onOpenCollection,
+  onOpenDaily,
   onOpenTown,
 }: InspectorBarProps) {
   let leftContent = (
@@ -86,6 +116,17 @@ export function InspectorBar({
               <span className="w-8 h-8 rounded-lg bg-[#EFE6D6] text-[#7D6A58] flex items-center justify-center shrink-0">
                 <Lock className="w-3.5 h-3.5" />
               </span>
+            ) : (selectedItem.charges ?? 0) <= 0 ? (
+              <button
+                type="button"
+                disabled={gems < GENERATOR_RECHARGE_GEM_COST}
+                onClick={onRechargeGenerator}
+                className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#2C7BB6] hover:bg-[#236698] disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#1A4E78] transition-colors shrink-0 cursor-pointer tabular-nums whitespace-nowrap"
+                title="Миттєво зарядити генератор"
+              >
+                <Gem className="w-3 h-3" />
+                {GENERATOR_RECHARGE_GEM_COST}
+              </button>
             ) : (
               <button
                 type="button"
@@ -157,14 +198,37 @@ export function InspectorBar({
                 <Info className="w-3.5 h-3.5 text-[#2C7BB6] shrink-0" />
               </div>
               <div className="text-[10px] font-semibold text-[#8A7562] tabular-nums truncate">
-                Рів. {selectedItem.level}/{maxLv}
-                {sourceGen ? ` · ${sourceGen.name}` : ''}
+                {selectedItem.isBubble
+                  ? `Бульбашка · Копія рів. ${selectedItem.level}`
+                  : `Рів. ${selectedItem.level}/${maxLv}${sourceGen ? ` · ${sourceGen.name}` : ''}`}
               </div>
             </div>
           </button>
 
           {!selectedItem.locked &&
-            (selectedItem.kind === 'bonus' ? (
+            (selectedItem.isBubble ? (
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={onPopBubble}
+                  className="px-2 py-1.5 rounded-xl bg-[#EDF5FA] hover:bg-[#DCEBF5] border border-[#BBD8EA] text-[#2B6482] text-[10px] font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+                  title="Луснути бульбашку за монетку"
+                >
+                  Луснути
+                </button>
+                <button
+                  type="button"
+                  disabled={gems < (selectedItem.bubbleGemCost ?? 2)}
+                  onClick={onUnlockBubble}
+                  className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#2C7BB6] hover:bg-[#236698] disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#1A4E78] transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                  title="Отримати копію предмета миттєво"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <Gem className="w-2.5 h-2.5" />
+                  {selectedItem.bubbleGemCost ?? 2}
+                </button>
+              </div>
+            ) : selectedItem.kind === 'bonus' ? (
               <button
                 type="button"
                 onClick={onCollect}
@@ -256,31 +320,47 @@ export function InspectorBar({
         <div className="flex items-center justify-between gap-2 min-h-[46px]">
           <div className="flex-1 min-w-0">{leftContent}</div>
 
-          <div className="flex items-center gap-1.5 pl-2 border-l border-[#E8DEC9] shrink-0">
+          <div className="flex items-center gap-1 pl-1.5 border-l border-[#E8DEC9] shrink-0">
             <button
               type="button"
               onClick={onOpenStorage}
-              className="relative w-10 h-10 rounded-xl bg-gradient-to-b from-[#FAF3E6] to-[#EDE2CF] border border-[#D4C3A7] shadow-[0_2px_0_#C1AD8E] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#6E4F3A] transition-all cursor-pointer"
+              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#FAF3E6] to-[#EDE2CF] border border-[#D4C3A7] shadow-[0_2px_0_#C1AD8E] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#6E4F3A] transition-all cursor-pointer"
               aria-label="Комора"
               title={`Комора (${storageCount}/${storageCapacity})`}
             >
-              <Archive className="w-4 h-4" />
-              <span className="text-[8px] font-extrabold tabular-nums leading-none mt-0.5">
+              <Archive className="w-3.5 h-3.5" />
+              <span className="text-[7px] font-extrabold tabular-nums leading-none mt-0.5">
                 {storageCount}/{storageCapacity}
               </span>
             </button>
 
             <button
               type="button"
-              onClick={onOpenCollection}
-              className="relative w-10 h-10 rounded-xl bg-gradient-to-b from-[#EBF7F0] to-[#D4EDE0] border border-[#A5D4BA] shadow-[0_2px_0_#7FB899] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1B7A4B] transition-all cursor-pointer"
-              aria-label="Колекція"
-              title="Книга колекції"
+              onClick={onOpenDaily}
+              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#EEF6FC] to-[#D8EAF8] border border-[#A5CBE8] shadow-[0_2px_0_#7EB0D6] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1F5E8E] transition-all cursor-pointer"
+              aria-label="Щоденні виклики"
+              title="Щоденні виклики"
             >
-              <BookOpen className="w-4 h-4" />
-              <span className="text-[8px] font-extrabold leading-none mt-0.5">Книга</span>
+              <CalendarCheck className="w-3.5 h-3.5" />
+              <span className="text-[7px] font-extrabold leading-none mt-0.5">Дня</span>
+              {claimableDailyCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white tabular-nums">
+                  {claimableDailyCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenCollection}
+              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#EBF7F0] to-[#D4EDE0] border border-[#A5D4BA] shadow-[0_2px_0_#7FB899] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1B7A4B] transition-all cursor-pointer"
+              aria-label="Книга та наклейки"
+              title="Книга колекції та альбом наклейок"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span className="text-[7px] font-extrabold leading-none mt-0.5">Книга</span>
               {unclaimedDiscoveriesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#20A362] text-white text-[9px] font-extrabold flex items-center justify-center ring-1.5 ring-white tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white tabular-nums">
                   {unclaimedDiscoveriesCount}
                 </span>
               )}
@@ -289,14 +369,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenTown}
-              className="relative w-10 h-10 rounded-xl bg-gradient-to-b from-[#FFF6E3] to-[#F7E5BF] border border-[#E3C58A] shadow-[0_2px_0_#CAA462] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#8F5919] transition-all cursor-pointer"
-              aria-label="Затишна площа"
-              title="Затишна площа"
+              className="relative w-9 h-10 rounded-xl bg-gradient-to-b from-[#FFF6E3] to-[#F7E5BF] border border-[#E3C58A] shadow-[0_2px_0_#CAA462] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#8F5919] transition-all cursor-pointer"
+              aria-label="Глави пригоди"
+              title="Глави пригоди та відновлення площі"
             >
-              <Home className="w-4 h-4" />
-              <span className="text-[8px] font-extrabold leading-none mt-0.5">Площа</span>
+              <Star className="w-3.5 h-3.5 fill-[#F5B727]" />
+              <span className="text-[7px] font-extrabold leading-none mt-0.5">Глави</span>
               {hasAffordableTownTask && (
-                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#E04E4E] ring-2 ring-white" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#E04E4E] ring-2 ring-white" />
               )}
             </button>
           </div>

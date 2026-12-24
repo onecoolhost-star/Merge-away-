@@ -11,6 +11,7 @@ interface MergeBoardProps {
   neededKeys: Set<string>;
   particles: BurstParticle[];
   floaters: FloatingFeedback[];
+  hintPair: [number, number] | null;
   now: number;
   onSelectCell: (index: number) => void;
   onActivateCell: (index: number) => void;
@@ -35,23 +36,76 @@ function CobwebOverlay() {
       className="absolute inset-0 w-full h-full pointer-events-none z-10"
       aria-hidden="true"
     >
+      {/* Cool deep stone shroud for unmistakable locked vs open contrast */}
+      <rect
+        x="0.5"
+        y="0.5"
+        width="63"
+        height="63"
+        rx="10"
+        fill="#4A443E"
+        fillOpacity="0.46"
+      />
+      {/* Frosted corner cobweb strands + subtle diagonal cross */}
+      <g stroke="#F4EFE6" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.88">
+        <path d="M0 0 L24 24 M64 0 L40 24 M0 64 L24 40 M64 64 L40 40" strokeOpacity="0.72" />
+        <path d="M16 0 Q15 15 0 16" />
+        <path d="M26 0 Q22 22 0 26" strokeOpacity="0.6" />
+        <path d="M48 0 Q49 15 64 16" />
+        <path d="M38 0 Q42 22 64 26" strokeOpacity="0.6" />
+        <path d="M0 48 Q15 49 16 64" />
+        <path d="M64 48 Q49 49 48 64" />
+      </g>
+      {/* Dark recessed perimeter rim */}
       <rect
         x="1"
         y="1"
         width="62"
         height="62"
         rx="10"
-        fill="#E9E2D4"
-        fillOpacity="0.52"
+        fill="none"
+        stroke="#3B342E"
+        strokeWidth="2"
+        strokeOpacity="0.6"
       />
-      <g stroke="#B8AC97" strokeWidth="1.2" fill="none" opacity="0.9">
-        <path d="M0 0 L64 64 M64 0 L0 64 M32 0 V64 M0 32 H64" opacity="0.5" />
-        <path d="M18 0 Q20 18 0 20" />
-        <path d="M46 0 Q44 18 64 20" />
-        <path d="M0 46 Q18 44 20 64" />
-        <path d="M64 46 Q46 44 44 64" />
-        <circle cx="32" cy="32" r="14" opacity="0.45" />
-      </g>
+    </svg>
+  );
+}
+
+function BubbleOverlay() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="ma-bubble-grad" cx="35%" cy="30%" r="68%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+          <stop offset="55%" stopColor="#9BE2FA" stopOpacity="0.22" />
+          <stop offset="85%" stopColor="#E6B2FF" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#4BB8E8" stopOpacity="0.58" />
+        </radialGradient>
+      </defs>
+      <circle
+        cx="32"
+        cy="32"
+        r="27"
+        fill="url(#ma-bubble-grad)"
+        stroke="#FFFFFF"
+        strokeOpacity="0.88"
+        strokeWidth="2"
+      />
+      <ellipse
+        cx="21"
+        cy="19"
+        rx="7.5"
+        ry="4"
+        transform="rotate(-32 21 19)"
+        fill="#FFFFFF"
+        fillOpacity="0.72"
+      />
+      <circle cx="44" cy="43" r="2.6" fill="#FFFFFF" fillOpacity="0.52" />
     </svg>
   );
 }
@@ -62,6 +116,7 @@ export function MergeBoard({
   neededKeys,
   particles,
   floaters,
+  hintPair,
   now,
   onSelectCell,
   onActivateCell,
@@ -98,8 +153,8 @@ export function MergeBoard({
       return;
     }
 
-    // Always allow selecting locked items, but don't drag them
-    if (item.locked) {
+    // Always allow selecting locked or bubble items, but don't drag them
+    if (item.locked || item.isBubble) {
       onSelectCell(index);
       return;
     }
@@ -165,6 +220,7 @@ export function MergeBoard({
     const source = board[drag.fromIndex];
     const target = board[targetIndex];
     if (!source || !target) return false;
+    if (source.isBubble || target.isBubble) return false;
     if (source.kind === 'generator' || target.kind === 'generator') return false;
     return (
       source.kind === target.kind &&
@@ -182,7 +238,7 @@ export function MergeBoard({
       <div className="rounded-[20px] bg-gradient-to-b from-[#8A6243] to-[#63432C] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(47,38,31,0.28),0_4px_0_#4C3321,inset_0_1.5px_0_rgba(255,235,205,0.32)]">
         <div
           ref={gridRef}
-          className="relative grid grid-cols-7 grid-rows-9 gap-1 rounded-[13px] bg-[#D9CBB3] p-1.5 touch-none shadow-[inset_0_2px_4px_rgba(61,45,34,0.22)]"
+          className="relative grid grid-cols-7 grid-rows-9 gap-1 rounded-[13px] bg-[#6E563F] p-1.5 touch-none shadow-[inset_0_3px_6px_rgba(38,26,18,0.45)]"
           role="grid"
           aria-label="Ігрова дошка злиття 7 на 9"
         >
@@ -198,8 +254,20 @@ export function MergeBoard({
             const isOrderNeeded =
               item &&
               !item.locked &&
+              !item.isBubble &&
               item.kind === 'item' &&
               neededKeys.has(discoveryKey(item.chainId, item.level));
+
+            const isHinted =
+              Boolean(item) &&
+              !drag?.active &&
+              hintPair !== null &&
+              (hintPair[0] === idx || hintPair[1] === idx);
+
+            const bubbleSec =
+              item?.isBubble && item.bubbleExpiresAt
+                ? Math.max(0, Math.ceil((item.bubbleExpiresAt - now) / 1000))
+                : 0;
 
             const genId = item ? getGeneratorIdForItem(item) : null;
             const genDef = genId ? GENERATORS[genId] : null;
@@ -224,40 +292,62 @@ export function MergeBoard({
                   onPointerUp={handlePointerUp}
                   onPointerCancel={() => setDrag(null)}
                   className={`relative w-full h-full rounded-[10px] sm:rounded-[12px] flex items-center justify-center transition-transform duration-150 overflow-hidden cursor-pointer ${
-                    isEven ? 'bg-[#F7F1E6]' : 'bg-[#EFE6D6]'
-                  } ${
-                    isSelected
-                      ? 'ring-2 ring-[#1B8A5A] bg-[#F0FAF4] z-10'
-                      : isMergeTarget && isDragOver
-                        ? 'ring-3 ring-[#1B8A5A] bg-[#DFF5E9] scale-105 z-10'
-                        : isMergeTarget
-                          ? 'ring-2 ring-[#1B8A5A]/55'
+                    isMergeTarget && isDragOver
+                      ? 'ring-3 ring-[#10B981] bg-[#CCF5DF] scale-105 z-10'
+                      : item?.locked
+                        ? 'bg-[#8F877D]'
+                        : isSelected
+                          ? 'ring-2.5 ring-[#16A360] bg-[#EAFBF2] z-10'
                           : isDragOver
-                            ? 'ring-2 ring-[#C98944] bg-[#FBF2E3]'
-                            : 'hover:brightness-[0.98]'
+                            ? 'ring-2 ring-[#E09B3D] bg-[#FFF4DC]'
+                            : isHinted
+                              ? 'ring-2.5 ring-[#F5B727] bg-[#FFF6DA]'
+                              : item?.isBubble
+                                ? 'bg-[#E2F5FD] ring-1 ring-[#78C7E8]'
+                                : item?.kind === 'generator'
+                                  ? 'bg-gradient-to-b from-[#FFF9E8] to-[#F5E1B8] ring-1.5 ring-[#CFA055]'
+                                  : isEven
+                                    ? 'bg-[#FFFDF7] hover:brightness-[0.98]'
+                                    : 'bg-[#F2E5CF] hover:brightness-[0.98]'
+                  } ${
+                    isMergeTarget && !(isMergeTarget && isDragOver)
+                      ? 'ring-2.5 ring-[#10B981]'
+                      : ''
                   } ${
                     item?.anim === 'shake' ? 'animate-cell-shake' : ''
                   }`}
                   style={{
-                    boxShadow: isEven
-                      ? 'inset 0 1.5px 2px rgba(77,60,42,0.08)'
-                      : 'inset 0 1.5px 2px rgba(77,60,42,0.12)',
+                    boxShadow: item?.locked
+                      ? 'inset 0 2px 5px rgba(32,26,20,0.45)'
+                      : item?.kind === 'generator'
+                        ? 'inset 0 2px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(168,120,52,0.22)'
+                        : isEven
+                          ? 'inset 0 1.5px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(130,104,76,0.12)'
+                          : 'inset 0 1.5px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(130,104,76,0.18)',
                   }}
                   aria-label={
                     item
-                      ? `${item.chainId} рівень ${item.level}${item.locked ? ' (заблоковано)' : ''}`
+                      ? `${item.chainId} рівень ${item.level}${
+                          item.locked ? ' (заблоковано)' : item.isBubble ? ' (бульбашка)' : ''
+                        }`
                       : 'Порожня клітинка'
                   }
                 >
                   {item && !isDragSource && (
                     <div
-                      className={`relative w-[86%] h-[86%] flex items-center justify-center ${
+                      className={`relative flex items-center justify-center ${
+                        item.kind === 'generator' ? 'w-[94%] h-[94%]' : 'w-[86%] h-[86%]'
+                      } ${
                         item.anim === 'spawn'
                           ? 'animate-item-spawn'
                           : item.anim === 'merge'
                             ? 'animate-item-merge'
-                            : ''
-                      } ${item.locked ? 'opacity-75 grayscale-[0.25]' : ''} ${
+                            : item.isBubble
+                              ? 'animate-bubble-float'
+                              : isHinted
+                                ? 'animate-hint-breathe'
+                                : ''
+                      } ${item.locked ? 'opacity-60 grayscale-[0.72] brightness-90' : ''} ${
                         genEmpty ? 'opacity-65' : ''
                       }`}
                     >
@@ -265,7 +355,9 @@ export function MergeBoard({
                         kind={item.kind}
                         chainId={item.chainId}
                         level={item.level}
-                        className="w-full h-full drop-shadow-[0_2px_2px_rgba(47,38,31,0.18)]"
+                        className={`drop-shadow-[0_2px_2px_rgba(47,38,31,0.18)] ${
+                          item.isBubble ? 'w-[76%] h-[76%]' : 'w-full h-full'
+                        }`}
                       />
 
                       {/* Order-ready checkmark highlight */}
@@ -299,7 +391,7 @@ export function MergeBoard({
                       )}
 
                       {/* Subtle tier number for items & bonuses */}
-                      {item.kind !== 'generator' && !item.locked && (
+                      {item.kind !== 'generator' && !item.locked && !item.isBubble && (
                         <span
                           className="absolute bottom-0 left-0 text-[9px] sm:text-[10px] font-extrabold leading-none px-1 py-0.5 rounded-md bg-[#FFFDF8]/90 text-[#4F3E30] shadow-[0_1px_1px_rgba(0,0,0,0.12)] tabular-nums"
                         >
@@ -307,6 +399,16 @@ export function MergeBoard({
                         </span>
                       )}
                     </div>
+                  )}
+
+                  {/* Bonus bubble overlay + countdown badge */}
+                  {item?.isBubble && (
+                    <>
+                      <BubbleOverlay />
+                      <span className="absolute bottom-0.5 right-0.5 z-20 px-1 py-0.5 rounded-full bg-[#2489B8] text-white text-[8px] font-extrabold leading-none shadow-sm ring-1 ring-white tabular-nums">
+                        {bubbleSec}с
+                      </span>
+                    </>
                   )}
 
                   {/* Dusty / cobwebbed locked overlay */}

@@ -32,8 +32,12 @@ export interface BoardItem {
   charges?: number;
   maxCharges?: number;
   rechargeAt?: number | null; // epoch ms when next charge restores
+  // Bubble fields (Playducky-style bonus duplicate bubble after merging)
+  isBubble?: boolean;
+  bubbleExpiresAt?: number; // epoch ms
+  bubbleGemCost?: number;
   // Transient UI animation tag
-  anim?: 'spawn' | 'merge' | 'shake';
+  anim?: 'spawn' | 'merge' | 'shake' | 'hint';
 }
 
 export interface ChainItemDef {
@@ -88,16 +92,50 @@ export interface Order {
   rewardCoins: number;
   rewardXp: number;
   rewardGems: number;
+  rewardStars: number;
 }
 
 export interface TownTask {
   id: string;
+  chapter: number; // 1 or 2
   title: string;
   description: string;
-  cost: number;
+  storyNote: string;
+  cost: number; // coins OR stars (we use stars for adventure chapters!)
+  costCurrency: 'stars' | 'coins';
   rewardGems: number;
   rewardEnergy: number;
   completed: boolean;
+}
+
+export interface ParcelItem {
+  id: string;
+  label: string;
+  item: Omit<BoardItem, 'id' | 'anim'>;
+}
+
+export type DailyQuestMetric = 'merges' | 'orders' | 'energySpent' | 'spawns';
+
+export interface DailyQuest {
+  id: string;
+  title: string;
+  metric: DailyQuestMetric;
+  target: number;
+  progress: number;
+  rewardCoins: number;
+  rewardGems: number;
+  rewardEnergy: number;
+  rewardBonusItem?: { chainId: 'coin' | 'energy' | 'xp'; level: number };
+  claimed: boolean;
+}
+
+export interface StickerDef {
+  id: string;
+  title: string;
+  description: string;
+  chainId: ChainId;
+  level: number;
+  rewardGems: number;
 }
 
 export interface FloatingFeedback {
@@ -132,16 +170,19 @@ export type ActiveModal =
   | 'reset'
   | 'levelup'
   | 'town'
+  | 'daily'
   | 'itemInfo';
 
 export interface SaveState {
   version: number;
-  board: (BoardItem | null)[]; // length 49 (7x7)
+  board: (BoardItem | null)[]; // length 63 (7x9)
   storage: (BoardItem | null)[];
   storageCapacity: number;
+  parcels: ParcelItem[]; // reward queue waiting to drop onto the board
   orders: Order[];
   coins: number;
   gems: number;
+  stars: number; // Playducky adventure stars earned from orders
   energy: number;
   maxEnergy: number;
   lastEnergyAt: number;
@@ -149,8 +190,15 @@ export interface SaveState {
   level: number;
   discovered: string[]; // keys like "bakery:1"
   claimedDiscoveries: string[];
+  claimedStickers: string[];
   townTasks: TownTask[];
   completedOrdersCount: number;
   totalMergesCount: number;
+  totalSpawnsCount: number;
+  totalEnergySpent: number;
+  unlockedWebsCount: number;
+  dailyDate: string; // YYYY-MM-DD
+  dailyQuests: DailyQuest[];
+  dailyFreeEnergyClaimed: boolean;
   muted: boolean;
 }

@@ -2,7 +2,17 @@ import bakerAvatar from '../assets/images/citizen_baker_1798126562605.jpg';
 import baristaAvatar from '../assets/images/citizen_barista_1798126562418.jpg';
 import carpenterAvatar from '../assets/images/citizen_carpenter_1798126560740.jpg';
 import gardenerAvatar from '../assets/images/citizen_gardener_1798126560542.jpg';
-import { ChainDef, ChainId, CitizenDef, GeneratorDef, GeneratorId, TownTask } from './types';
+import {
+  ChainDef,
+  ChainId,
+  CitizenDef,
+  DailyQuest,
+  GeneratorDef,
+  GeneratorId,
+  SaveState,
+  StickerDef,
+  TownTask,
+} from './types';
 
 export const BOARD_COLS = 7;
 export const BOARD_ROWS = 9;
@@ -11,6 +21,9 @@ export const BOARD_SIZE = BOARD_COLS * BOARD_ROWS;
 export const MAX_ENERGY = 100;
 export const ENERGY_RECHARGE_MS = 15_000; // +1 energy every 15s for breezy web gameplay
 export const MAX_STORAGE_CAPACITY = 12;
+export const BUBBLE_DURATION_MS = 60_000; // 60s before bubble pops into bonus coin
+export const GENERATOR_RECHARGE_GEM_COST = 2;
+export const FREE_DAILY_ENERGY = 25;
 
 export const CITIZENS: Record<CitizenDef['id'], CitizenDef> = {
   baker: {
@@ -338,79 +351,265 @@ export const CHAINS: Record<ChainId, ChainDef> = {
 };
 
 export const INITIAL_TOWN_TASKS: TownTask[] = [
+  // Глава 1: Світанок у містечку
   {
     id: 'task_awning',
+    chapter: 1,
     title: 'Навіс пекарні',
     description: 'Встановити смугастий тент від сонця над вітриною.',
-    cost: 40,
+    storyNote: 'Оксана всміхається: «Тепер круасани не боятимуться спеки!»',
+    cost: 1,
+    costCurrency: 'stars',
     rewardGems: 3,
     rewardEnergy: 20,
     completed: false,
   },
   {
     id: 'task_flowerbed',
+    chapter: 1,
     title: 'Центральна клумба',
     description: 'Висадити тюльпани й ромашки біля стежки.',
-    cost: 80,
+    storyNote: 'Дід Петро дбайливо поливає перші бутони на площі.',
+    cost: 2,
+    costCurrency: 'stars',
     rewardGems: 4,
     rewardEnergy: 25,
     completed: false,
   },
   {
     id: 'task_benches',
+    chapter: 1,
     title: 'Дерев’яні лавочки',
     description: 'Оновити місця для відпочинку у сквері.',
-    cost: 140,
+    storyNote: 'Марійка закручує останній шуруп — відпочинок готовий!',
+    cost: 2,
+    costCurrency: 'stars',
     rewardGems: 5,
     rewardEnergy: 30,
     completed: false,
   },
   {
     id: 'task_lanterns',
+    chapter: 1,
     title: 'Вечірні ліхтарі',
     description: 'Запалити тепле світло вздовж променаду.',
-    cost: 220,
+    storyNote: 'Глава 1 завершена! Містечко засяяло затишними вогниками.',
+    cost: 3,
+    costCurrency: 'stars',
+    rewardGems: 8,
+    rewardEnergy: 40,
+    completed: false,
+  },
+  // Глава 2: Велике свято
+  {
+    id: 'task_cafe_terrace',
+    chapter: 2,
+    title: 'Тераса кав’ярні',
+    description: 'Розставити круглі столики для ранкової кави.',
+    storyNote: 'Софія готує фірмовий лате для перших гостей тераси.',
+    cost: 3,
+    costCurrency: 'stars',
     rewardGems: 6,
     rewardEnergy: 35,
     completed: false,
   },
   {
-    id: 'task_cafe_terrace',
-    title: 'Тераса кав’ярні',
-    description: 'Розставити круглі столики для ранкової кави.',
-    cost: 320,
+    id: 'task_fountain',
+    chapter: 2,
+    title: 'Мармуровий фонтан',
+    description: 'Повернути прозору воду на головну площу.',
+    storyNote: 'Дзвінкі струмені води освіжають усю околицю!',
+    cost: 4,
+    costCurrency: 'stars',
     rewardGems: 8,
-    rewardEnergy: 40,
+    rewardEnergy: 45,
     completed: false,
   },
   {
-    id: 'task_fountain',
-    title: 'Мармуровий фонтан',
-    description: 'Повернути прозору воду на головну площу.',
-    cost: 480,
+    id: 'task_arch',
+    chapter: 2,
+    title: 'Квіткова арка',
+    description: 'Прикрасити вхід до саду живими гірляндами.',
+    storyNote: 'Гості вже фотографуються під квітучою аркою.',
+    cost: 4,
+    costCurrency: 'stars',
     rewardGems: 10,
     rewardEnergy: 50,
     completed: false,
   },
   {
-    id: 'task_arch',
-    title: 'Квіткова арка',
-    description: 'Прикрасити вхід до саду живими гірляндами.',
-    cost: 680,
-    rewardGems: 12,
-    rewardEnergy: 60,
-    completed: false,
-  },
-  {
     id: 'task_festival',
+    chapter: 2,
     title: 'Ярмаркова площа',
     description: 'Підготувати містечко до великого свята!',
-    cost: 950,
-    rewardGems: 20,
-    rewardEnergy: 100,
+    storyNote: 'Глава 2 завершена! Уся площа святкує вашу перемогу.',
+    cost: 5,
+    costCurrency: 'stars',
+    rewardGems: 18,
+    rewardEnergy: 90,
     completed: false,
   },
 ];
+
+export const STICKERS: StickerDef[] = [
+  {
+    id: 'stk_first_merge',
+    title: 'Перше злиття',
+    description: 'Об’єднайте будь-які 2 предмети.',
+    chainId: 'bakery',
+    level: 2,
+    rewardGems: 1,
+  },
+  {
+    id: 'stk_merge_25',
+    title: 'Майстер комбінацій',
+    description: 'Зробіть 25 злиттів на дошці.',
+    chainId: 'garden',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_orders_5',
+    title: 'Улюбленець міста',
+    description: 'Виконайте 5 замовлень містян.',
+    chainId: 'coffee',
+    level: 4,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_baker',
+    title: 'Солодкий ранок',
+    description: 'Відкрийте предмет 5-го рівня у Випічці.',
+    chainId: 'bakery',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_football',
+    title: 'Дух стадіону',
+    description: 'Відкрийте предмет 5-го рівня у Футболі.',
+    chainId: 'football',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_tech',
+    title: 'Цифровий геній',
+    description: 'Відкрийте предмет 5-го рівня у Техніці.',
+    chainId: 'tech',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_dolls',
+    title: 'Світ іграшок',
+    description: 'Відкрийте предмет 5-го рівня у Ляльках.',
+    chainId: 'dolls',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_penguins',
+    title: 'Крижаний друг',
+    description: 'Відкрийте предмет 5-го рівня у Пінгвінах.',
+    chainId: 'penguins',
+    level: 5,
+    rewardGems: 3,
+  },
+  {
+    id: 'stk_webs',
+    title: 'Весняне прибирання',
+    description: 'Звільніть 3 клітинки з павутинням.',
+    chainId: 'tools',
+    level: 6,
+    rewardGems: 2,
+  },
+  {
+    id: 'stk_chapter_1',
+    title: 'Вогники площі',
+    description: 'Завершіть Главу 1 «Світанок у містечку».',
+    chainId: 'xp',
+    level: 4,
+    rewardGems: 5,
+  },
+];
+
+export function isStickerUnlocked(stickerId: string, state: SaveState): boolean {
+  const disc = new Set(state.discovered);
+  switch (stickerId) {
+    case 'stk_first_merge':
+      return state.totalMergesCount >= 1;
+    case 'stk_merge_25':
+      return state.totalMergesCount >= 25;
+    case 'stk_orders_5':
+      return state.completedOrdersCount >= 5;
+    case 'stk_baker':
+      return disc.has('bakery:5');
+    case 'stk_football':
+      return disc.has('football:5');
+    case 'stk_tech':
+      return disc.has('tech:5');
+    case 'stk_dolls':
+      return disc.has('dolls:5');
+    case 'stk_penguins':
+      return disc.has('penguins:5');
+    case 'stk_webs':
+      return (state.unlockedWebsCount ?? 0) >= 3;
+    case 'stk_chapter_1':
+      return state.townTasks
+        .filter((t) => t.chapter === 1)
+        .every((t) => t.completed);
+    default:
+      return false;
+  }
+}
+
+export function getTodayKey(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function createDailyQuests(): DailyQuest[] {
+  return [
+    {
+      id: 'dq_merges',
+      title: 'Зроби 12 злиттів',
+      metric: 'merges',
+      target: 12,
+      progress: 0,
+      rewardCoins: 25,
+      rewardGems: 1,
+      rewardEnergy: 15,
+      claimed: false,
+    },
+    {
+      id: 'dq_spawns',
+      title: 'Використай 18 енергії',
+      metric: 'energySpent',
+      target: 18,
+      progress: 0,
+      rewardCoins: 30,
+      rewardGems: 2,
+      rewardEnergy: 20,
+      rewardBonusItem: { chainId: 'energy', level: 2 },
+      claimed: false,
+    },
+    {
+      id: 'dq_orders',
+      title: 'Виконай 3 замовлення',
+      metric: 'orders',
+      target: 3,
+      progress: 0,
+      rewardCoins: 45,
+      rewardGems: 3,
+      rewardEnergy: 25,
+      rewardBonusItem: { chainId: 'coin', level: 3 },
+      claimed: false,
+    },
+  ];
+}
 
 export function getItemDef(chainId: ChainId, level: number) {
   const chain = CHAINS[chainId];

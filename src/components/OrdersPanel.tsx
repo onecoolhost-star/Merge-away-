@@ -1,30 +1,63 @@
-import { Check, Coins, Gem } from 'lucide-react';
+import { Check, Coins, Gem, Gift, Star } from 'lucide-react';
 import { CITIZENS, getItemDef } from '../game/catalog';
 import { canFulfillOrder, discoveryKey, getBoardItemCounts } from '../game/engine';
-import { BoardItem, InfoTarget, Order } from '../game/types';
+import { BoardItem, InfoTarget, Order, ParcelItem } from '../game/types';
 import { CitizenAvatar } from './CitizenAvatar';
 import { ItemArtwork } from './ItemArtwork';
 
 interface OrdersPanelProps {
   orders: Order[];
   board: (BoardItem | null)[];
+  parcels: ParcelItem[];
   onFulfillOrder: (orderId: string) => void;
+  onClaimParcel: () => void;
   onInspectItem: (target: InfoTarget) => void;
 }
 
 export function OrdersPanel({
   orders,
   board,
+  parcels,
   onFulfillOrder,
+  onClaimParcel,
   onInspectItem,
 }: OrdersPanelProps) {
   const counts = getBoardItemCounts(board);
+  const nextParcel = parcels[0] ?? null;
 
   return (
     <section
       aria-label="Замовлення містян"
-      className="w-full max-w-[468px] mx-auto px-0.5"
+      className="w-full max-w-[468px] mx-auto px-0.5 flex flex-col gap-1.5"
     >
+      {/* Playducky-style Parcel Reward Queue */}
+      {nextParcel && (
+        <button
+          type="button"
+          onClick={onClaimParcel}
+          className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-[#FFF4D6] via-[#FFE6AE] to-[#FFF4D6] border-2 border-[#E0A93E] shadow-[0_2px_0_#C2881E] hover:brightness-[0.98] active:translate-y-[1px] transition-all cursor-pointer"
+          title="Натисніть, щоб забрати подарунок на дошку"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-7 h-7 rounded-xl bg-[#E08A24] text-white flex items-center justify-center shrink-0 shadow-xs animate-gift-wiggle">
+              <Gift className="w-4 h-4" />
+            </span>
+            <div className="text-left min-w-0">
+              <div className="font-display font-bold text-xs text-[#593A12] truncate">
+                {nextParcel.label}
+                {parcels.length > 1 ? ` (+${parcels.length - 1})` : ''}
+              </div>
+              <div className="text-[10px] font-semibold text-[#8A6124] leading-tight truncate">
+                Натисніть, щоб перенести на дошку
+              </div>
+            </div>
+          </div>
+          <span className="px-2.5 py-1 rounded-xl bg-[#20A362] text-white text-[10px] font-display font-bold whitespace-nowrap shrink-0 shadow-xs">
+            Забрати
+          </span>
+        </button>
+      )}
+
       <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
         {orders.map((order) => {
           const citizen = CITIZENS[order.citizenId];
@@ -56,7 +89,16 @@ export function OrdersPanel({
                   : 'bg-gradient-to-b from-[#FFFDF9] to-[#F7EFE2] border-[#E0D1B8] shadow-[0_3px_0_#C9B89D] hover:border-[#C7B394]'
               }`}
             >
-              {/* Top citizen avatar with tiny name tooltip */}
+              {/* Star reward corner badge */}
+              <span
+                className="absolute -top-1.5 -left-1 flex items-center gap-0.5 rounded-full bg-[#F5B727] text-[#4E310B] px-1.5 py-0.5 text-[9px] font-extrabold leading-none shadow-xs ring-1.5 ring-white tabular-nums z-10"
+                title={`Нагорода: ${order.rewardStars} зірок пригоди`}
+              >
+                <Star className="w-2.5 h-2.5 fill-current" />
+                {order.rewardStars}
+              </span>
+
+              {/* Top citizen avatar */}
               <div className="relative shrink-0">
                 <CitizenAvatar
                   citizenId={order.citizenId}

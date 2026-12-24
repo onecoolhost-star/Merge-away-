@@ -91,37 +91,73 @@ function SharedDefs() {
         <stop offset="55%" stopColor="#9D5EB8" />
         <stop offset="100%" stopColor="#6B3782" />
       </linearGradient>
+      {/* Generator-specific glossy material gradients */}
+      <linearGradient id="ma-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#FFF0A8" />
+        <stop offset="45%" stopColor="#F5BA36" />
+        <stop offset="100%" stopColor="#A9640E" />
+      </linearGradient>
+      <linearGradient id="ma-wicker" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#F2BF72" />
+        <stop offset="50%" stopColor="#CF8A3E" />
+        <stop offset="100%" stopColor="#8C5119" />
+      </linearGradient>
+      <linearGradient id="ma-copper" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#E69E73" />
+        <stop offset="45%" stopColor="#B8643A" />
+        <stop offset="100%" stopColor="#693118" />
+      </linearGradient>
+      <linearGradient id="ma-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#E6FBFF" />
+        <stop offset="50%" stopColor="#5ECAF2" />
+        <stop offset="100%" stopColor="#1E78B5" />
+      </linearGradient>
+      <linearGradient id="ma-ice-deep" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#9CE6FA" />
+        <stop offset="55%" stopColor="#43A4CC" />
+        <stop offset="100%" stopColor="#1E668A" />
+      </linearGradient>
+      <linearGradient id="ma-emerald" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#7DE8A3" />
+        <stop offset="50%" stopColor="#289E59" />
+        <stop offset="100%" stopColor="#126133" />
+      </linearGradient>
+      <radialGradient id="ma-inner-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#FFF7C2" stopOpacity="0.95" />
+        <stop offset="65%" stopColor="#FFD257" stopOpacity="0.45" />
+        <stop offset="100%" stopColor="#F5A623" stopOpacity="0" />
+      </radialGradient>
       <radialGradient id="ma-glow-bakery" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFD996" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#E39A44" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFE1A3" stopOpacity="0.9" />
+        <stop offset="100%" stopColor="#D9822B" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-garden" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#9CF0BA" stopOpacity="0.75" />
-        <stop offset="100%" stopColor="#2B8A56" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#9EF2BC" stopOpacity="0.9" />
+        <stop offset="100%" stopColor="#1F8A4F" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-tools" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#B8D4F5" stopOpacity="0.75" />
-        <stop offset="100%" stopColor="#476687" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFD3C2" stopOpacity="0.88" />
+        <stop offset="100%" stopColor="#C93B47" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-coffee" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#E6B896" stopOpacity="0.75" />
-        <stop offset="100%" stopColor="#6E4026" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#F0C7A1" stopOpacity="0.88" />
+        <stop offset="100%" stopColor="#7A4223" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-football" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#8DE8B4" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#1E7E4E" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#94EDB8" stopOpacity="0.9" />
+        <stop offset="100%" stopColor="#187846" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-tech" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#9CD9FA" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#2D6BA3" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#A6E4FF" stopOpacity="0.92" />
+        <stop offset="100%" stopColor="#1E6AA8" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-dolls" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFC2DA" stopOpacity="0.85" />
-        <stop offset="100%" stopColor="#C4537A" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFC7E0" stopOpacity="0.92" />
+        <stop offset="100%" stopColor="#BF3D71" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-penguins" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#B5F2FF" stopOpacity="0.85" />
-        <stop offset="100%" stopColor="#2A7B9B" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#C2F6FF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#1E7B9E" stopOpacity="0.0" />
       </radialGradient>
     </defs>
   );
@@ -131,12 +167,34 @@ function GroundShadow({ ry = 6, cy = 54, rx = 20 }: { rx?: number; ry?: number; 
   return <ellipse cx="32" cy={cy} rx={rx} ry={ry} fill="url(#ma-shadow)" />;
 }
 
+const PEDESTAL_COLORS: Partial<Record<ChainId, { ring: string; base: string; top: string }>> = {
+  bakery: { ring: '#9E5A1E', base: '#D98E38', top: '#FFF0C9' },
+  garden: { ring: '#1F6B40', base: '#3DA166', top: '#D9F7E4' },
+  tools: { ring: '#8F2933', base: '#CF4E58', top: '#FFE0E2' },
+  coffee: { ring: '#572D17', base: '#965A38', top: '#F5E1D0' },
+  football: { ring: '#145C36', base: '#2F945B', top: '#D5F7E3' },
+  tech: { ring: '#184A78', base: '#3483C4', top: '#D4ECFF' },
+  dolls: { ring: '#912D54', base: '#DB638F', top: '#FFE0EC' },
+  penguins: { ring: '#185A78', base: '#3BA3CC', top: '#DDF6FF' },
+};
+
 function GeneratorPedestal({ chainId }: { chainId: ChainId }) {
   const glowId = `url(#ma-glow-${chainId})`;
+  const c = PEDESTAL_COLORS[chainId] ?? { ring: '#7A542F', base: '#C99658', top: '#FFF2D6' };
   return (
     <g>
-      <circle cx="32" cy="34" r="30" fill={glowId} />
-      <ellipse cx="32" cy="54" rx="23" ry="6.5" fill="url(#ma-shadow)" />
+      <circle cx="32" cy="34" r="31" fill={glowId} />
+      {/* 3D chunky badge base */}
+      <ellipse cx="32" cy="54.5" rx="25" ry="7.2" fill={c.ring} opacity="0.5" />
+      <ellipse cx="32" cy="52" rx="23.5" ry="6.2" fill={c.base} stroke={c.ring} strokeWidth="1.4" />
+      <ellipse cx="32" cy="50.5" rx="21" ry="4.5" fill={c.top} opacity="0.65" />
+      {/* Tiny top-right star glint marking every spawner */}
+      <path
+        d="M52 9 L53.3 12.2 L56.5 13.5 L53.3 14.8 L52 18 L50.7 14.8 L47.5 13.5 L50.7 12.2 Z"
+        fill="#FFF9DB"
+        stroke="#C98A1A"
+        strokeWidth="0.9"
+      />
     </g>
   );
 }
@@ -147,109 +205,206 @@ function renderGenerator(chainId: ChainId) {
       return (
         <g>
           <GeneratorPedestal chainId="bakery" />
-          <path d="M16 32 C16 12 48 12 48 32" fill="none" stroke="url(#ma-wood)" strokeWidth="5.5" strokeLinecap="round" />
-          <path d="M16 32 C16 12 48 12 48 32" fill="none" stroke={S} strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-          {/* Baguettes peeking with golden shading */}
-          <ellipse cx="25" cy="27" rx="6.5" ry="10.5" transform="rotate(-18 25 27)" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" />
-          <path d="M21 23 L26 25 M22 28 L27 30" stroke="#8C4B12" strokeWidth="1.7" strokeLinecap="round" />
-          <ellipse cx="39" cy="27" rx="7" ry="9.5" transform="rotate(14 39 27)" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" />
-          <path d="M35 23 L40 25 M36 28 L41 30" stroke="#8C4B12" strokeWidth="1.7" strokeLinecap="round" />
-          {/* Glossy basket */}
-          <path d="M10 31 H54 L48 53 C47 55.5 45 56.5 42.5 56.5 H21.5 C19 56.5 17 55.5 16 53 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <rect x="8" y="28" width="48" height="7.5" rx="3.8" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" />
-          <path d="M15 41.5 H49 M17 49 H47 M23 36 L25 55 M32 36 V56 M41 36 L39 55" stroke="#7A4518" strokeWidth="1.7" opacity="0.65" />
-          {/* Berry gingham cloth */}
-          <path d="M20 30.5 H44 L40 40 L32 36.5 L24 40 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
-          <path d="M12 30 H32" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Curved wicker handle with dark outline & highlight */}
+          <path d="M15 31 C15 8 49 8 49 31" fill="none" stroke={S} strokeWidth="7.8" strokeLinecap="round" />
+          <path d="M15 31 C15 8 49 8 49 31" fill="none" stroke="url(#ma-wicker)" strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M18.5 23 C22 13 31 10.5 39 13" fill="none" stroke="#FFF2D1" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+          {/* Golden baguette + plump croissant peeking out */}
+          <ellipse cx="23.5" cy="26" rx="7" ry="12" transform="rotate(-22 23.5 26)" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
+          <path d="M19 22 L25 24 M20 27.5 L26 29.5" stroke="#8C4B12" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M18.5 20 C20 17.5 23 16 25 16.5" stroke="#FFF5D9" strokeWidth="1.5" strokeLinecap="round" opacity="0.75" />
+          <ellipse cx="40.5" cy="26" rx="7.5" ry="10.5" transform="rotate(16 40.5 26)" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+          <path d="M36 22.5 L42.5 24.5 M37 27.5 L43 29.5" stroke="#9C5714" strokeWidth="1.8" strokeLinecap="round" />
+          {/* Strawberry pastry peeking center */}
+          <circle cx="32" cy="25" r="6.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.8" />
+          <circle cx="32" cy="20.5" r="3.4" fill="url(#ma-red)" stroke={S} strokeWidth="1.5" />
+          {/* Braided 3D basket body */}
+          <path d="M9.5 30 H54.5 L48.5 52 C47.3 54.5 45.2 55.5 42.5 55.5 H21.5 C18.8 55.5 16.7 54.5 15.5 52 Z" fill="url(#ma-wicker)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Woven horizontal & vertical shadow lines */}
+          <path d="M12.5 37.5 H51.5 M14 43.5 H50 M16 49.5 H48" stroke="#6E3B10" strokeWidth="1.8" opacity="0.58" />
+          <path d="M21 34 L23 54 M28.5 34 L29 55 M35.5 34 L35 55 M43 34 L41 54" stroke="#F7D494" strokeWidth="1.3" opacity="0.55" />
+          {/* Thick braided basket rim */}
+          <rect x="7.5" y="27.5" width="49" height="8" rx="4" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" />
+          <path d="M13 30 H41" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Berry gingham cloth draped with white trim */}
+          <path d="M19 29 H45 L42.5 41.5 L36.5 38 L32 42 L27.5 38 L21.5 41.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
+          <path d="M23 30.5 V38.5 M32 30.5 V40 M41 30.5 V38.5" stroke="#FFFFFF" strokeWidth="2.2" opacity="0.48" />
+          {/* Brass rivets on handle sides */}
+          <circle cx="14.5" cy="31.5" r="2.2" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
+          <circle cx="49.5" cy="31.5" r="2.2" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
         </g>
       );
     case 'garden': // Садовий ящик
       return (
         <g>
           <GeneratorPedestal chainId="garden" />
-          <path d="M22 30 C14 21 17 12 25 17 C25 8 34 11 31 23" fill="url(#ma-green)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M37 30 C35 15 45 10 47 21 C52 18 52 27 42 30" fill="url(#ma-green)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-          <circle cx="29" cy="15" r="5.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
-          <circle cx="29" cy="15" r="2.1" fill="#7D4418" />
-          {/* Planter */}
-          <rect x="10" y="30" width="44" height="25" rx="4.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.4" />
-          <line x1="10" y1="38.5" x2="54" y2="38.5" stroke={S} strokeWidth="1.8" opacity="0.8" />
-          <line x1="10" y1="47" x2="54" y2="47" stroke={S} strokeWidth="1.8" opacity="0.8" />
-          <rect x="8" y="26.5" width="48" height="6.5" rx="3" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
-          <path d="M13 28.5 H38" stroke="url(#ma-gloss)" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="32" cy="43" r="6.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
-          <path d="M32 47 V40.5 M32 43 C28.5 42 28.5 38.5 32 40.5 M32 42 C35.5 41 35.5 37.5 32 39.5" stroke="#22804B" strokeWidth="2" strokeLinecap="round" fill="none" />
+          {/* Lush layered botanical leaves & blooming flowers */}
+          <path d="M17 29 C9 20 13 9 23 15 C22 7 32 9 30 23 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+          <path d="M36 29 C34 14 45 9 47 20 C54 16 54 27 42 29 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+          {/* Pink tulip left */}
+          <path d="M17.5 18.5 C16.5 25 21 27.5 24 27.5 C27 27.5 29 24.5 28.5 19 L25 21.5 L23 15 L20.5 21 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
+          {/* Golden sunflower center-top */}
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+            <ellipse key={deg} cx="35" cy="10.5" rx="2.7" ry="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.1" transform={`rotate(${deg} 35 16)`} />
+          ))}
+          <circle cx="35" cy="16" r="4.8" fill="url(#ma-coffee)" stroke={S} strokeWidth="1.7" />
+          {/* Tiny daisy right */}
+          <circle cx="46" cy="23.5" r="4.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.5" />
+          <circle cx="46" cy="23.5" r="1.8" fill="url(#ma-gold)" />
+          {/* Beveled cedar crate body */}
+          <rect x="9.5" y="29" width="45" height="25.5" rx="4.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.4" />
+          <line x1="10" y1="37.5" x2="54" y2="37.5" stroke="#4D2A12" strokeWidth="2" />
+          <line x1="10" y1="46" x2="54" y2="46" stroke="#4D2A12" strokeWidth="2" />
+          {/* Iron corner brackets with brass rivets */}
+          <rect x="9.5" y="29" width="6.5" height="25.5" rx="2.5" fill="url(#ma-slate)" opacity="0.28" />
+          <rect x="48" y="29" width="6.5" height="25.5" rx="2.5" fill="url(#ma-slate)" opacity="0.28" />
+          <circle cx="13" cy="33.5" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
+          <circle cx="51" cy="33.5" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
+          <circle cx="13" cy="50" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
+          <circle cx="51" cy="50" r="1.6" fill="url(#ma-brass)" stroke={S} strokeWidth="0.9" />
+          {/* Top thick crate lip */}
+          <rect x="7.5" y="25.5" width="49" height="7" rx="3.2" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
+          <path d="M12 27.8 H39" stroke="url(#ma-gloss)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Medallion emblem */}
+          <circle cx="32" cy="42" r="7.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <path d="M32 46.5 V39 M32 42 C28 41 28 37.5 32 39.5 M32 41 C36 40 36 36.5 32 38.5" stroke="#1E7D48" strokeWidth="2.2" strokeLinecap="round" fill="none" />
         </g>
       );
     case 'tools': // Скринька майстра
       return (
         <g>
           <GeneratorPedestal chainId="tools" />
-          <path d="M22 22 V15 C22 12 24 11 27 11 H37 C40 11 42 12 42 15 V22" fill="none" stroke="url(#ma-steel)" strokeWidth="5.5" strokeLinecap="round" />
-          <path d="M22 22 V15 C22 12 24 11 27 11 H37 C40 11 42 12 42 15 V22" fill="none" stroke={S} strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M9 29 L14 20 H50 L55 29 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <rect x="9" y="29" width="46" height="26" rx="4.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
-          <rect x="13" y="34" width="38" height="4" rx="2" fill="#FFFFFF" opacity="0.18" />
-          <rect x="26.5" y="26.5" width="11" height="11" rx="2.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
-          <rect x="30" y="30" width="4" height="4" rx="1" fill={S} />
-          <path d="M16 24 H34" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Steel handle arching up */}
+          <path d="M21 20 V12.5 C21 9.5 23.5 8.5 26.5 8.5 H37.5 C40.5 8.5 43 9.5 43 12.5 V20" fill="none" stroke={S} strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M21 20 V12.5 C21 9.5 23.5 8.5 26.5 8.5 H37.5 C40.5 8.5 43 9.5 43 12.5 V20" fill="none" stroke="url(#ma-steel)" strokeWidth="4" strokeLinecap="round" />
+          {/* Tools peeking from open glowing seam */}
+          <rect x="17" y="14" width="5.5" height="12" rx="1.5" transform="rotate(-18 19 20)" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
+          <rect x="41" y="13.5" width="5.5" height="12" rx="1.5" transform="rotate(20 43 20)" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" />
+          {/* Slanted crimson lid */}
+          <path d="M8.5 28 L14 17.5 H50 L55.5 28 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M16 20.5 H41" stroke="url(#ma-gloss)" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Heavy ribbed base box */}
+          <rect x="8.5" y="28" width="47" height="26.5" rx="4.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <rect x="12.5" y="34" width="39" height="4.2" rx="2" fill="#FFFFFF" opacity="0.22" />
+          <rect x="12.5" y="44" width="39" height="4" rx="2" fill="#59121B" opacity="0.32" />
+          {/* Brushed steel corner bumpers */}
+          <rect x="8.5" y="28" width="5.5" height="26.5" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" opacity="0.88" />
+          <rect x="50" y="28" width="5.5" height="26.5" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" opacity="0.88" />
+          {/* Chunky brass double latch */}
+          <rect x="25.5" y="25" width="13" height="12.5" rx="3" fill="url(#ma-brass)" stroke={S} strokeWidth="2.2" />
+          <rect x="29.5" y="29" width="5" height="5" rx="1.2" fill={S} />
+          <path d="M27.5 27 H36.5" stroke="#FFF9D6" strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
         </g>
       );
     case 'coffee': // Кавоварка
       return (
         <g>
           <GeneratorPedestal chainId="coffee" />
-          <rect x="13" y="12" width="38" height="42" rx="6" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.4" />
-          <rect x="17" y="16" width="30" height="11" rx="3" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
-          <circle cx="32" cy="21.5" r="4" fill="#FFFFFF" stroke={S} strokeWidth="1.7" />
-          <line x1="32" y1="21.5" x2="34.5" y2="19.5" stroke="#DE4652" strokeWidth="1.7" strokeLinecap="round" />
-          <rect x="18" y="30.5" width="28" height="19" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="1.9" />
-          <rect x="27" y="28.5" width="10" height="5" rx="1.5" fill="url(#ma-steel)" stroke={S} strokeWidth="1.6" />
-          <path d="M37 31 L52 33.5" stroke={S} strokeWidth="4.2" strokeLinecap="round" />
-          <path d="M24 39.5 H40 L37.5 49 H26.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
-          <line x1="32" y1="33.5" x2="32" y2="39" stroke="#C98A4B" strokeWidth="2.2" strokeLinecap="round" />
-          <rect x="11" y="51" width="42" height="6" rx="3" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
-          <path d="M18 14.5 H38" stroke="url(#ma-gloss)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Steam curls rising from top */}
+          <path d="M23 9 C21 6.5 24 4.5 22.5 2.5 M42 8 C44 5.5 41 3.5 42.5 1.8" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.85" />
+          {/* Copper & espresso body */}
+          <rect x="12" y="10" width="40" height="42.5" rx="6.5" fill="url(#ma-copper)" stroke={S} strokeWidth="2.4" />
+          <rect x="15" y="13.5" width="34" height="12.5" rx="3.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
+          {/* Brass pressure dial + glowing power LED */}
+          <circle cx="32" cy="19.8" r="5" fill="#FFFFFF" stroke={S} strokeWidth="1.8" />
+          <line x1="32" y1="19.8" x2="35" y2="17" stroke="#DE4652" strokeWidth="1.9" strokeLinecap="round" />
+          <circle cx="21" cy="19.8" r="2.6" fill="#2DD47E" stroke={S} strokeWidth="1.2" />
+          <circle cx="43" cy="19.8" r="2.6" fill="url(#ma-brass)" stroke={S} strokeWidth="1.2" />
+          {/* Recessed dark brew chamber */}
+          <rect x="17" y="29" width="30" height="20.5" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          {/* Chrome grouphead + portafilter handle */}
+          <rect x="26" y="27.5" width="12" height="5.5" rx="1.8" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
+          <path d="M38 30.2 L54 33" stroke={S} strokeWidth="5" strokeLinecap="round" />
+          <path d="M38 30.2 L53 32.8" stroke="#8C5129" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Pouring golden espresso stream */}
+          <line x1="30.5" y1="33" x2="30.5" y2="39" stroke="#D9984C" strokeWidth="2.1" strokeLinecap="round" />
+          <line x1="33.5" y1="33" x2="33.5" y2="39" stroke="#8F4E20" strokeWidth="1.9" strokeLinecap="round" />
+          {/* Glossy porcelain cup */}
+          <path d="M23.5 39 H40.5 L38 49 H26 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <ellipse cx="32" cy="39" rx="8.5" ry="2.4" fill="url(#ma-coffee)" stroke={S} strokeWidth="1.4" />
+          {/* Slotted chrome drip tray */}
+          <rect x="9.5" y="49.5" width="45" height="6.5" rx="3.2" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
+          <path d="M16 12 H39" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
         </g>
       );
     case 'football': // Спортивна сумка
       return (
         <g>
           <GeneratorPedestal chainId="football" />
-          <path d="M21 24 C21 13 43 13 43 24" fill="none" stroke="url(#ma-slate)" strokeWidth="5" strokeLinecap="round" />
-          <path d="M11 27 C11 22.5 15.5 20.5 20 20.5 H44 C48.5 20.5 53 22.5 53 27 V48.5 C53 52.5 49.5 55 45 55 H19 C14.5 55 11 52.5 11 48.5 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.4" />
-          <path d="M11 31 H53" stroke="url(#ma-cream)" strokeWidth="4" />
-          <circle cx="32" cy="40.5" r="10.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.2" />
-          <polygon points="32,33 36.8,36.4 35,42 29,42 27.2,36.4" fill="#2A343E" />
-          <path d="M32 33 V30 M36.8 36.4 L40 35 M35 42 L38 45.5 M29 42 L26 45.5 M27.2 36.4 L24 35" stroke="#2A343E" strokeWidth="1.6" />
-          <path d="M15 24 H33" stroke="url(#ma-gloss)" strokeWidth="2.4" strokeLinecap="round" />
+          {/* Thick padded arched duffel handles */}
+          <path d="M20 22 C20 9.5 44 9.5 44 22" fill="none" stroke={S} strokeWidth="7.2" strokeLinecap="round" />
+          <path d="M20 22 C20 9.5 44 9.5 44 22" fill="none" stroke="url(#ma-slate)" strokeWidth="4" strokeLinecap="round" />
+          {/* Grip pad at top of handle */}
+          <rect x="26.5" y="10" width="11" height="5" rx="2.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.6" />
+          {/* Plump emerald gym bag body */}
+          <path d="M9 26.5 C9 21 14 19 19 19 H45 C50 19 55 21 55 26.5 V48 C55 52.5 51 55 46 55 H18 C13 55 9 52.5 9 48 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.4" />
+          {/* Side pocket caps */}
+          <path d="M9 27 C13 27 14 31 14 37 C14 43 13 48 9 48" fill="#135931" opacity="0.45" />
+          <path d="M55 27 C51 27 50 31 50 37 C50 43 51 48 55 48" fill="#135931" opacity="0.45" />
+          {/* Varsity stripes + zipper track */}
+          <rect x="9.8" y="27.5" width="44.4" height="5.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.3" />
+          <rect x="9.8" y="30" width="44.4" height="1.6" fill="url(#ma-gold)" />
+          <path d="M19 19 V54.5 M45 19 V54.5" stroke={S} strokeWidth="2.2" opacity="0.55" />
+          {/* Glossy soccer ball emblem front-and-center */}
+          <circle cx="32" cy="40.5" r="11.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" />
+          <polygon points="32,32.5 37.5,36.4 35.4,42.8 28.6,42.8 26.5,36.4" fill="#212B36" />
+          <path d="M32 32.5 V29 M37.5 36.4 L42 35 M35.4 42.8 L39 47 M28.6 42.8 L25 47 M26.5 36.4 L22 35" stroke="#212B36" strokeWidth="1.8" />
+          <ellipse cx="27" cy="34.5" rx="3.5" ry="1.8" fill="#FFFFFF" opacity="0.72" transform="rotate(-28 27 34.5)" />
+          <path d="M15 22.5 H36" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       );
     case 'tech': // Коробка гаджетів
       return (
         <g>
           <GeneratorPedestal chainId="tech" />
-          <path d="M9 26 L18 15 H46 L55 26 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <rect x="9" y="26" width="46" height="28.5" rx="4.5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" />
-          <rect x="19" y="33" width="26" height="16.5" rx="3" fill="url(#ma-slate)" stroke={S} strokeWidth="2.1" />
-          <rect x="22" y="36" width="20" height="10.5" rx="1.8" fill="url(#ma-ice)" />
-          <path d="M25 43.5 L29.5 39 L33 42.5 L39 37.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <circle cx="14.5" cy="41.5" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <circle cx="49.5" cy="41.5" r="2.2" fill="url(#ma-green)" stroke={S} strokeWidth="1.2" />
-          <path d="M17 18 H40" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
+          {/* Signal antenna peeking from top */}
+          <line x1="44" y1="15" x2="48.5" y2="6.5" stroke={S} strokeWidth="4" strokeLinecap="round" />
+          <line x1="44" y1="15" x2="48.5" y2="6.5" stroke="url(#ma-steel)" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="48.8" cy="6.2" r="2.8" fill="#4CE8FF" stroke={S} strokeWidth="1.4" />
+          {/* Angled titanium-blue lid */}
+          <path d="M8.5 25 L16.5 13 H47.5 L55.5 25 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M17 16 H42" stroke="url(#ma-gloss)" strokeWidth="2.8" strokeLinecap="round" />
+          {/* Main beveled gadget box */}
+          <rect x="8.5" y="25" width="47" height="29.5" rx="5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" />
+          {/* Glowing cyan LED strip */}
+          <rect x="11" y="26.5" width="42" height="3.2" rx="1.6" fill="#7BF2FF" opacity="0.9" />
+          {/* Corner brushed metal bumpers */}
+          <rect x="8.5" y="25" width="5" height="29.5" rx="2" fill="url(#ma-steel)" opacity="0.45" />
+          <rect x="50.5" y="25" width="5" height="29.5" rx="2" fill="url(#ma-steel)" opacity="0.45" />
+          {/* Recessed dark bezel + glossy bright screen */}
+          <rect x="17" y="32" width="30" height="18" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.1" />
+          <rect x="19.5" y="34.5" width="25" height="13" rx="2" fill="url(#ma-screen)" />
+          <path d="M22.5 44 L27.5 39 L31.5 42.5 L38.5 36.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <circle cx="38.5" cy="36.5" r="2" fill="#FFF8B8" />
+          {/* Diagonal screen shine */}
+          <path d="M22 35.5 H31 L25 46 H20 Z" fill="#FFFFFF" opacity="0.28" />
+          {/* Power LEDs */}
+          <circle cx="13.2" cy="41.5" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="50.8" cy="41.5" r="2.2" fill="#52F29D" stroke={S} strokeWidth="1.2" />
         </g>
       );
     case 'dolls': // Скриня іграшок
       return (
         <g>
           <GeneratorPedestal chainId="dolls" />
-          <path d="M9 28 C9 17.5 18 13 32 13 C46 13 55 17.5 55 28 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
-          <rect x="9" y="28" width="46" height="26.5" rx="4.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
-          <rect x="29" y="13" width="6" height="41.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" />
-          <path d="M32 13 C24 6.5 17 12.5 23.5 16.5 C28 19 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
-          <path d="M32 13 C40 6.5 47 12.5 40.5 16.5 C36 19 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
-          <circle cx="32" cy="13" r="3.2" fill="#FFE07D" stroke={S} strokeWidth="1.7" />
-          <ellipse cx="19" cy="21" rx="6" ry="2.4" fill="url(#ma-gloss)" transform="rotate(-18 19 21)" />
+          {/* Cute pastel bunny ears peeking behind the lid! */}
+          <ellipse cx="21" cy="14" rx="3.5" ry="7.5" transform="rotate(-18 21 14)" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
+          <ellipse cx="21" cy="14.5" rx="1.6" ry="4.5" transform="rotate(-18 21 14.5)" fill="#FFA8C5" />
+          {/* Arched quilted toy chest lid */}
+          <path d="M8.5 28 C8.5 16.5 18 11.5 32 11.5 C46 11.5 55.5 16.5 55.5 28 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
+          {/* Glossy chest body */}
+          <rect x="8.5" y="28" width="47" height="26.5" rx="4.8" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
+          {/* Golden trim edges */}
+          <rect x="8.5" y="26.5" width="47" height="4.2" rx="1.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.5" />
+          {/* Wide vertical gold ribbon */}
+          <rect x="28.5" y="11.5" width="7" height="43" fill="url(#ma-brass)" stroke={S} strokeWidth="1.8" />
+          {/* Oversized satin golden bow */}
+          <path d="M32 13 C22.5 4.5 14 11.5 21.5 17 C27 20 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M32 13 C41.5 4.5 50 11.5 42.5 17 C37 20 32 13 32 13 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="32" cy="13.5" r="4" fill="#FFF0A8" stroke={S} strokeWidth="1.9" />
+          {/* Sparkling heart emblem on left */}
+          <path d="M18.5 44.5 C14.5 41.5 14.5 37 17.5 37 C18.5 37 18.5 38.2 18.5 38.2 C18.5 38.2 19 37 20 37 C23 37 22.5 41.5 18.5 44.5 Z" fill="#FFF5F9" stroke={S} strokeWidth="1.2" />
+          <ellipse cx="18" cy="20" rx="6.5" ry="2.6" fill="url(#ma-gloss)" transform="rotate(-18 18 20)" />
         </g>
       );
     case 'penguins': // Крижана брила
@@ -257,15 +412,31 @@ function renderGenerator(chainId: ChainId) {
       return (
         <g>
           <GeneratorPedestal chainId="penguins" />
-          <polygon points="9,49 14,21 27,10 42,14 54,27 55,49 38,55 20,55" fill="url(#ma-ice)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <polygon points="14,21 27,10 33,26 19,35" fill="#FFFFFF" opacity="0.6" />
-          <ellipse cx="32" cy="41.5" rx="9.5" ry="10.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.1" />
-          <ellipse cx="32" cy="44.5" rx="5.8" ry="6.8" fill="url(#ma-cream)" />
-          <circle cx="28.3" cy="38.5" r="1.9" fill="#FFFFFF" />
-          <circle cx="35.7" cy="38.5" r="1.9" fill="#FFFFFF" />
-          <circle cx="28.3" cy="38.5" r="1" fill={S} />
-          <circle cx="35.7" cy="38.5" r="1" fill={S} />
-          <polygon points="28.8,40.5 35.2,40.5 32,45" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" strokeLinejoin="round" />
+          {/* Faceted glacier crystal cluster with deep sapphire shade */}
+          <polygon points="8,49 12.5,20 26,8.5 42,12 55,25 56,49 40,55.5 19,55.5" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Left bright sunlit ice facet */}
+          <polygon points="12.5,20 26,8.5 31,26 17,36" fill="#ECFBFF" opacity="0.78" />
+          {/* Top-right crystal prism facet */}
+          <polygon points="26,8.5 42,12 46,28 31,26" fill="url(#ma-ice)" opacity="0.9" />
+          {/* Lower snow ledge */}
+          <path d="M10 47 C18 42 46 42 54 47 L40 55 H19 Z" fill="#F2FDFF" opacity="0.6" />
+          {/* Cute chubby penguin mascot peeking proudly */}
+          <ellipse cx="32" cy="40" rx="10.8" ry="12" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
+          <ellipse cx="32" cy="43.5" rx="6.6" ry="7.8" fill="url(#ma-cream)" />
+          {/* Cozy red scarf */}
+          <path d="M23.5 41.5 Q32 45 40.5 41.5" stroke="url(#ma-red)" strokeWidth="4.2" strokeLinecap="round" fill="none" />
+          <rect x="36" y="42" width="4.2" height="7" rx="1.5" fill="url(#ma-red)" stroke={S} strokeWidth="1.2" />
+          {/* Expressive glossy eyes */}
+          <circle cx="28" cy="36" r="2.4" fill="#FFFFFF" />
+          <circle cx="36" cy="36" r="2.4" fill="#FFFFFF" />
+          <circle cx="28.3" cy="36.1" r="1.25" fill={S} />
+          <circle cx="35.7" cy="36.1" r="1.25" fill={S} />
+          <circle cx="28.7" cy="35.5" r="0.55" fill="#FFFFFF" />
+          <circle cx="36.1" cy="35.5" r="0.55" fill="#FFFFFF" />
+          {/* Shiny golden beak */}
+          <polygon points="28.2,37.8 35.8,37.8 32,42.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" strokeLinejoin="round" />
+          {/* Tiny snowflake glint */}
+          <path d="M18 17 L19.2 19.5 L21.8 20.5 L19.2 21.5 L18 24 L16.8 21.5 L14.2 20.5 L16.8 19.5 Z" fill="#FFFFFF" opacity="0.92" />
         </g>
       );
   }

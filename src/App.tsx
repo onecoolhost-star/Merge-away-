@@ -1,26 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  FREE_DAILY_ENERGY,
+  GENERATOR_RECHARGE_GEM_COST,
   GENERATORS,
   MAX_STORAGE_CAPACITY,
+  STICKERS,
   getItemDef,
   getMaxLevel,
   getStorageExpandCost,
   getXpNeededForLevel,
+  isStickerUnlocked,
 } from './game/catalog';
 import {
   applyOfflineRegen,
   canFulfillOrder,
   createBonus,
+  createBubble,
   createInitialState,
   createItem,
+  createParcel,
   createUid,
   discoveryKey,
+  findHintPair,
   findNearestEmptyCell,
   generateOrder,
   getBoardItemCounts,
   getGeneratorIdForItem,
   getNeededItemKeys,
   getUnlockedCategories,
+  incrementDailyProgress,
   loadSavedState,
   persistState,
 } from './game/engine';
@@ -56,9 +64,18 @@ export default function App() {
   const [infoTarget, setInfoTarget] = useState<InfoTarget | null>(null);
   const [particles, setParticles] = useState<BurstParticle[]>([]);
   const [floaters, setFloaters] = useState<FloatingFeedback[]>([]);
+  const [hintPair, setHintPair] = useState<[number, number] | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [now, setNow] = useState<number>(() => Date.now());
   const toastTimerRef = useRef<number | null>(null);
+  const lastActionRef = useRef<number>(Date.now());
+  const stateRef = useRef<SaveState>(state);
+  stateRef.current = state;
+
+  const markActivity = useCallback(() => {
+    lastActionRef.current = Date.now();
+    setHintPair(null);
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -106,15 +123,19 @@ export default function App() {
     }
   }, [state, screen]);
 
-  // 1s ticker for energy recharge & generator cooldowns
+  // 1s ticker for energy recharge, generator cooldowns, bubble timers & idle merge hint
   useEffect(() => {
     const interval = window.setInterval(() => {
       const t = Date.now();
       setNow(t);
       setState((prev) => applyOfflineRegen(prev, t));
+      if (screen === 'PLAYING' && activeModal === 'none' && t - lastActionRef.current >= 4500) {
+        const pair = findHintPair(stateRef.current.board);
+        setHintPair(pair);
+      }
     }, 1000);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [screen, activeModal]);
 
   // Close modal on Escape
   useEffect(() => {
@@ -198,8 +219,9 @@ export default function App() {
 
   const handleActivateCell = useCallback(
     (index: number) => {
+      markActivity();
       const item = state.board[index];
-      if (!item || item.locked) return;
+      if (!item || item.locked || item.isBubble) return;
 
       if (item.kind === 'generator') {
         const genId = getGeneratorIdForItem(item);
@@ -253,6 +275,9 @@ export default function App() {
             board: nextBoard,
             energy: prev.energy - 1,
             lastEnergyAt: wasFull ? t : prev.lastEnergyAt,
+            totalSpawnsCount: (prev.totalSpawnsCount ?? 0) + 1,
+            totalEnergySpent: (prev.totalEnergySpent ?? 0) + 1,
+            dailyQuests: incrementDailyProgress(prev, 'energySpent', 1),
             discovered: addDiscovery(prev.discovered, def.chainId, spawnLevel),
           };
         });
@@ -309,10 +334,11 @@ export default function App() {
 
   const handleMoveOrMerge = useCallback(
     (fromIndex: number, toIndex: number) => {
+      markActivity();
       if (fromIndex === toIndex) return;
       const source = state.board[fromIndex];
       const target = state.board[toIndex];
-      if (!source || source.locked) return;
+      if (!source || source.locked || source.isBubble) return;
 
       // Move to empty cell
       if (!target) {
@@ -353,19 +379,27 @@ export default function App() {
 
         let bonusIndex = -1;
         let bonusItem = null as ReturnType<typeof createBonus> | null;
-        if (source.kind === 'item' && nextLevel >= 3 && Math.random() < 0.28) {
+        if (source.kind === 'item' && nextLevel >= 3) {
           const tempBoard = [...state.board];
           tempBoard[fromIndex] = null;
-          bonusIndex = findNearestEmptyCell(tempBoard, toIndex);
-          if (bonusIndex !== -1) {
+          const freeIdx = findNearestEmptyCell(tempBoard, toIndex);
+          if (freeIdx !== -1) {
             const roll = Math.random();
-            bonusItem =
-              roll < 0.45
-                ? createBonus('coin', 1)
-                : roll < 0.78
-                  ? createBonus('xp', 1)
-                  : createBonus('energy', 1);
-            bonusItem = { ...bonusItem, anim: 'spawn' };
+            if (roll < 0.16 && nextLevel <= 6) {
+              // Playducky signature floating bonus duplicate bubble!
+              bonusIndex = freeIdx;
+              bonusItem = createBubble(source.chainId as ItemCategory, nextLevel);
+            } else if (roll < 0.42) {
+              bonusIndex = freeIdx;
+              const bRoll = Math.random();
+              bonusItem =
+                bRoll < 0.45
+                  ? createBonus('coin', 1)
+                  : bRoll < 0.78
+                    ? createBonus('xp', 1)
+                    : createBonus('energy', 1);
+              bonusItem = { ...bonusItem, anim: 'spawn' };
+            }
           }
         }
 
@@ -383,13 +417,17 @@ export default function App() {
           let discovered = addDiscovery(prev.discovered, source.chainId, nextLevel);
           if (bonusIndex !== -1 && bonusItem) {
             nextBoard[bonusIndex] = bonusItem;
-            discovered = addDiscovery(discovered, bonusItem.chainId, bonusItem.level);
+            if (!bonusItem.isBubble) {
+              discovered = addDiscovery(discovered, bonusItem.chainId, bonusItem.level);
+            }
           }
           return {
             ...prev,
             board: nextBoard,
             discovered,
             totalMergesCount: prev.totalMergesCount + 1,
+            unlockedWebsCount: (prev.unlockedWebsCount ?? 0) + (wasLocked ? 1 : 0),
+            dailyQuests: incrementDailyProgress(prev, 'merges', 1),
           };
         });
         clearAnimLater(bonusIndex !== -1 ? [toIndex, bonusIndex] : [toIndex], 280);
@@ -415,7 +453,7 @@ export default function App() {
       });
       setSelectedIndex(toIndex);
     },
-    [state.board, showToast, spawnBurst, spawnFloater, triggerShake, clearAnimLater]
+    [state.board, showToast, spawnBurst, spawnFloater, triggerShake, clearAnimLater, markActivity]
   );
 
   const handleSellSelected = () => {
@@ -522,7 +560,9 @@ export default function App() {
         board: nextBoard,
         coins: prev.coins + order.rewardCoins,
         gems: prev.gems + order.rewardGems,
+        stars: (prev.stars ?? 0) + (order.rewardStars ?? 1),
         completedOrdersCount: prev.completedOrdersCount + 1,
+        dailyQuests: incrementDailyProgress(prev, 'orders', 1),
       };
 
       const xpRes = applyXpGain(withReward, order.rewardXp);
@@ -543,7 +583,8 @@ export default function App() {
     });
 
     setSelectedIndex(null);
-    showToast(`Замовлення виконано! +${order.rewardCoins} монет`);
+    markActivity();
+    showToast(`Замовлення виконано! +${order.rewardCoins} мон. · +${order.rewardStars ?? 1} ★`);
     window.setTimeout(() => {
       if (leveledUp) {
         sound.levelUp();
@@ -554,16 +595,188 @@ export default function App() {
 
   const handleCompleteTownTask = (taskId: string) => {
     const task = state.townTasks.find((t) => t.id === taskId);
-    if (!task || task.completed || state.coins < task.cost) return;
-    sound.orderComplete();
+    if (!task || task.completed || state.stars < task.cost) return;
+    sound.starGain();
+    setState((prev) => {
+      const updatedTasks = prev.townTasks.map((t) =>
+        t.id === taskId ? { ...t, completed: true } : t
+      );
+      const chapterTasks = updatedTasks.filter((t) => t.chapter === task.chapter);
+      const chapterJustCompleted = chapterTasks.every((t) => t.completed);
+      const nextParcels = chapterJustCompleted
+        ? [
+            ...prev.parcels,
+            createParcel(`Скриня Глави ${task.chapter}`, {
+              kind: 'bonus',
+              chainId: 'coin',
+              level: Math.min(5, 2 + task.chapter),
+            }),
+          ]
+        : prev.parcels;
+
+      return {
+        ...prev,
+        stars: prev.stars - task.cost,
+        gems: prev.gems + task.rewardGems,
+        energy: prev.energy + task.rewardEnergy,
+        townTasks: updatedTasks,
+        parcels: nextParcels,
+      };
+    });
+    showToast(`Відкрито: «${task.title}»!`);
+  };
+
+  const handleUnlockBubble = () => {
+    if (selectedIndex === null) return;
+    const item = state.board[selectedIndex];
+    if (!item || !item.isBubble) return;
+    const cost = item.bubbleGemCost ?? 2;
+    if (state.gems < cost) return;
+    sound.bubblePop();
+    spawnBurst(selectedIndex, 10);
+    spawnFloater(selectedIndex, 'Відкрито!', '#2C7BB6');
+    setState((prev) => {
+      const nextBoard = [...prev.board];
+      nextBoard[selectedIndex] = {
+        ...item,
+        isBubble: false,
+        bubbleExpiresAt: undefined,
+        bubbleGemCost: undefined,
+        anim: 'merge',
+      };
+      return {
+        ...prev,
+        gems: prev.gems - cost,
+        board: nextBoard,
+        discovered: addDiscovery(prev.discovered, item.chainId, item.level),
+      };
+    });
+    clearAnimLater([selectedIndex], 260);
+    markActivity();
+  };
+
+  const handlePopBubble = () => {
+    if (selectedIndex === null) return;
+    const item = state.board[selectedIndex];
+    if (!item || !item.isBubble) return;
+    sound.bubblePop();
+    spawnBurst(selectedIndex, 6);
+    const coinLevel = Math.min(3, Math.max(1, Math.floor(item.level / 2)));
+    setState((prev) => {
+      const nextBoard = [...prev.board];
+      nextBoard[selectedIndex] = { ...createBonus('coin', coinLevel), anim: 'spawn' };
+      return { ...prev, board: nextBoard };
+    });
+    clearAnimLater([selectedIndex], 260);
+    setSelectedIndex(null);
+    markActivity();
+  };
+
+  const handleRechargeGenerator = () => {
+    if (selectedIndex === null) return;
+    const item = state.board[selectedIndex];
+    if (!item || item.kind !== 'generator' || state.gems < GENERATOR_RECHARGE_GEM_COST) return;
+    const genId = getGeneratorIdForItem(item);
+    if (!genId) return;
+    const def = GENERATORS[genId];
+    sound.collectEnergy();
+    spawnBurst(selectedIndex, 8);
+    spawnFloater(selectedIndex, 'Заряджено!', '#2C7BB6');
+    setState((prev) => {
+      const nextBoard = [...prev.board];
+      nextBoard[selectedIndex] = {
+        ...item,
+        charges: def.maxCharges,
+        rechargeAt: null,
+        anim: 'merge',
+      };
+      return { ...prev, gems: prev.gems - GENERATOR_RECHARGE_GEM_COST, board: nextBoard };
+    });
+    clearAnimLater([selectedIndex], 260);
+    markActivity();
+  };
+
+  const handleClaimParcel = () => {
+    const parcel = state.parcels[0];
+    if (!parcel) return;
+    const emptyIdx = findNearestEmptyCell(state.board, 24);
+    if (emptyIdx === -1) {
+      sound.error();
+      showToast('Звільніть хоча б 1 клітинку на дошці!');
+      return;
+    }
+    sound.giftOpen();
+    spawnBurst(emptyIdx, 12);
+    spawnFloater(emptyIdx, parcel.label, '#D9822B');
+    setState((prev) => {
+      const nextBoard = [...prev.board];
+      nextBoard[emptyIdx] = {
+        ...parcel.item,
+        id: createUid('prc'),
+        anim: 'spawn',
+      };
+      return {
+        ...prev,
+        board: nextBoard,
+        parcels: prev.parcels.slice(1),
+        discovered: addDiscovery(prev.discovered, parcel.item.chainId, parcel.item.level),
+      };
+    });
+    clearAnimLater([emptyIdx], 280);
+    setSelectedIndex(emptyIdx);
+    markActivity();
+  };
+
+  const handleClaimSticker = (stickerId: string) => {
+    const def = STICKERS.find((s) => s.id === stickerId);
+    if (!def || state.claimedStickers.includes(stickerId) || !isStickerUnlocked(stickerId, state)) {
+      return;
+    }
+    sound.starGain();
     setState((prev) => ({
       ...prev,
-      coins: prev.coins - task.cost,
-      gems: prev.gems + task.rewardGems,
-      energy: prev.energy + task.rewardEnergy,
-      townTasks: prev.townTasks.map((t) => (t.id === taskId ? { ...t, completed: true } : t)),
+      gems: prev.gems + def.rewardGems,
+      claimedStickers: [...prev.claimedStickers, stickerId],
     }));
-    showToast(`Відновлено: «${task.title}»!`);
+    showToast(`Наклейка «${def.title}»! +${def.rewardGems} кристалів`);
+  };
+
+  const handleClaimDailyQuest = (questId: string) => {
+    const quest = state.dailyQuests.find((q) => q.id === questId);
+    if (!quest || quest.claimed || quest.progress < quest.target) return;
+    sound.giftOpen();
+    setState((prev) => {
+      const nextParcels = quest.rewardBonusItem
+        ? [
+            ...prev.parcels,
+            createParcel('Щоденний бонус', {
+              kind: 'bonus',
+              chainId: quest.rewardBonusItem.chainId,
+              level: quest.rewardBonusItem.level,
+            }),
+          ]
+        : prev.parcels;
+      return {
+        ...prev,
+        coins: prev.coins + quest.rewardCoins,
+        gems: prev.gems + quest.rewardGems,
+        energy: prev.energy + quest.rewardEnergy,
+        parcels: nextParcels,
+        dailyQuests: prev.dailyQuests.map((q) => (q.id === questId ? { ...q, claimed: true } : q)),
+      };
+    });
+    showToast(`Виклик виконано! +${quest.rewardCoins} мон. · +${quest.rewardGems} крист.`);
+  };
+
+  const handleClaimFreeEnergy = () => {
+    if (state.dailyFreeEnergyClaimed) return;
+    sound.collectEnergy();
+    setState((prev) => ({
+      ...prev,
+      energy: prev.energy + FREE_DAILY_ENERGY,
+      dailyFreeEnergyClaimed: true,
+    }));
+    showToast(`+${FREE_DAILY_ENERGY} безкоштовної енергії!`);
   };
 
   const handleClaimDiscovery = (chainId: ChainId, level: number) => {
@@ -634,12 +847,20 @@ export default function App() {
   const selectedItem = selectedIndex !== null ? state.board[selectedIndex] : null;
   const storageCount = state.storage.filter((s, i) => i < state.storageCapacity && s !== null).length;
   const storageHasSpace = storageCount < state.storageCapacity;
-  const unclaimedDiscoveriesCount = state.discovered.filter(
+  const unclaimedChainCount = state.discovered.filter(
     (k) => !state.claimedDiscoveries.includes(k)
+  ).length;
+  const unclaimedStickersCount = STICKERS.filter(
+    (s) => isStickerUnlocked(s.id, state) && !state.claimedStickers.includes(s.id)
+  ).length;
+  const unclaimedDiscoveriesCount = unclaimedChainCount + unclaimedStickersCount;
+
+  const claimableDailyCount = state.dailyQuests.filter(
+    (q) => q.progress >= q.target && !q.claimed
   ).length;
 
   const nextTownTask = state.townTasks.find((t) => !t.completed) ?? null;
-  const hasAffordableTownTask = Boolean(nextTownTask && state.coins >= nextTownTask.cost);
+  const hasAffordableTownTask = Boolean(nextTownTask && state.stars >= nextTownTask.cost);
 
   return (
     <div
@@ -659,6 +880,7 @@ export default function App() {
           xp={state.xp}
           coins={state.coins}
           gems={state.gems}
+          stars={state.stars}
           energy={state.energy}
           maxEnergy={state.maxEnergy}
           lastEnergyAt={state.lastEnergyAt}
@@ -667,6 +889,10 @@ export default function App() {
           onOpenEnergy={() => {
             sound.select();
             setActiveModal('energy');
+          }}
+          onOpenTown={() => {
+            sound.select();
+            setActiveModal('town');
           }}
           onToggleMute={() => {
             setState((prev) => ({ ...prev, muted: !prev.muted }));
@@ -677,11 +903,13 @@ export default function App() {
           }}
         />
 
-        {/* Compact horizontal Orders strip right above the merge board */}
+        {/* Compact horizontal Orders strip + Gift Parcel queue right above the merge board */}
         <OrdersPanel
           orders={state.orders}
           board={state.board}
+          parcels={state.parcels}
           onFulfillOrder={handleFulfillOrder}
+          onClaimParcel={handleClaimParcel}
           onInspectItem={handleInspectItem}
         />
 
@@ -693,8 +921,10 @@ export default function App() {
             neededKeys={neededKeys}
             particles={particles}
             floaters={floaters}
+            hintPair={hintPair}
             now={now}
             onSelectCell={(idx) => {
+              markActivity();
               const item = state.board[idx];
               if (item) sound.select();
               setSelectedIndex(item ? idx : null);
@@ -709,19 +939,24 @@ export default function App() {
         <InspectorBar
           selectedItem={selectedItem}
           playerLevel={state.level}
+          gems={state.gems}
           storageCount={storageCount}
           storageCapacity={state.storageCapacity}
           storageHasSpace={storageHasSpace}
           unclaimedDiscoveriesCount={unclaimedDiscoveriesCount}
+          claimableDailyCount={claimableDailyCount}
           hasAffordableTownTask={hasAffordableTownTask}
           onGenerate={() => {
             if (selectedIndex !== null) handleActivateCell(selectedIndex);
           }}
+          onRechargeGenerator={handleRechargeGenerator}
           onCollect={() => {
             if (selectedIndex !== null) handleActivateCell(selectedIndex);
           }}
           onSell={handleSellSelected}
           onStore={handleStoreSelected}
+          onUnlockBubble={handleUnlockBubble}
+          onPopBubble={handlePopBubble}
           onOpenInfo={() => {
             if (selectedItem) {
               handleInspectItem({
@@ -735,6 +970,10 @@ export default function App() {
           onOpenStorage={() => {
             sound.select();
             setActiveModal('storage');
+          }}
+          onOpenDaily={() => {
+            sound.select();
+            setActiveModal('daily');
           }}
           onOpenCollection={() => {
             sound.select();
@@ -762,15 +1001,20 @@ export default function App() {
       {/* Functional Modals */}
       <GameModals
         activeModal={activeModal}
+        gameState={state}
         storage={state.storage}
         storageCapacity={state.storageCapacity}
         coins={state.coins}
         gems={state.gems}
+        stars={state.stars}
         level={state.level}
         energy={state.energy}
         maxEnergy={state.maxEnergy}
         discovered={state.discovered}
         claimedDiscoveries={state.claimedDiscoveries}
+        claimedStickers={state.claimedStickers}
+        dailyQuests={state.dailyQuests}
+        dailyFreeEnergyClaimed={state.dailyFreeEnergyClaimed}
         townTasks={state.townTasks}
         infoTarget={infoTarget}
         board={state.board}
@@ -778,6 +1022,9 @@ export default function App() {
         onRetrieveFromStorage={handleRetrieveFromStorage}
         onExpandStorage={handleExpandStorage}
         onClaimDiscovery={handleClaimDiscovery}
+        onClaimSticker={handleClaimSticker}
+        onClaimDailyQuest={handleClaimDailyQuest}
+        onClaimFreeEnergy={handleClaimFreeEnergy}
         onBuyEnergy={handleBuyEnergy}
         onCompleteTownTask={handleCompleteTownTask}
         onChangeInfoTarget={setInfoTarget}

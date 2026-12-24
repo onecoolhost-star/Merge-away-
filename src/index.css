@@ -107,6 +107,45 @@
   }
 }
 
+@keyframes bubble-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.03);
+  }
+}
+
+@keyframes hint-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.12);
+  }
+}
+
+@keyframes gift-wiggle {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  80% {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  86% {
+    transform: rotate(6deg) scale(1.06);
+  }
+  92% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+}
+
 .animate-item-spawn {
   animation: item-spawn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -131,13 +170,28 @@
   animation: order-pulse 1.8s ease-in-out infinite;
 }
 
+.animate-bubble-float {
+  animation: bubble-float 2.2s ease-in-out infinite;
+}
+
+.animate-hint-breathe {
+  animation: hint-breathe 1.35s ease-in-out infinite;
+}
+
+.animate-gift-wiggle {
+  animation: gift-wiggle 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-item-spawn,
   .animate-item-merge,
   .animate-cell-shake,
   .animate-float-up,
   .animate-particle-burst,
-  .animate-order-pulse {
+  .animate-order-pulse,
+  .animate-bubble-float,
+  .animate-hint-breathe,
+  .animate-gift-wiggle {
     animation: none !important;
   }
 }

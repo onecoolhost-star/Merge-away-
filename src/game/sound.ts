@@ -95,4 +95,18 @@ export const sound = {
   error() {
     playTone(190, 0.14, 'sawtooth', 0.035, 0, 140);
   },
+  bubblePop() {
+    playTone(540, 0.08, 'sine', 0.075, 0, 980);
+    playTone(1120, 0.11, 'triangle', 0.045, 0.04, 1400);
+  },
+  giftOpen() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    notes.forEach((n, idx) => {
+      playTone(n, 0.22, 'sine', 0.065, idx * 0.055);
+    });
+  },
+  starGain() {
+    playTone(740, 0.1, 'triangle', 0.065, 0, 987.77);
+    playTone(1174.66, 0.18, 'sine', 0.06, 0.055);
+  },
 };
