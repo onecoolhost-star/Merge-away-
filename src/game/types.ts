@@ -6,7 +6,11 @@ export type ItemCategory =
   | 'football'
   | 'tech'
   | 'dolls'
-  | 'penguins';
+  | 'penguins'
+  | 'art'
+  | 'music'
+  | 'picnic'
+  | 'camping';
 export type BonusCategory = 'coin' | 'energy' | 'xp';
 export type ChainId = ItemCategory | BonusCategory;
 
@@ -18,9 +22,13 @@ export type GeneratorId =
   | 'gen_football'
   | 'gen_tech'
   | 'gen_dolls'
-  | 'gen_penguins';
+  | 'gen_penguins'
+  | 'gen_art'
+  | 'gen_music'
+  | 'gen_picnic'
+  | 'gen_camping';
 
-export type BoardEntityKind = 'item' | 'generator' | 'bonus';
+export type BoardEntityKind = 'item' | 'generator' | 'bonus' | 'genPart';
 
 export interface BoardItem {
   id: string;
@@ -37,7 +45,8 @@ export interface BoardItem {
   bubbleExpiresAt?: number; // epoch ms
   bubbleGemCost?: number;
   // Transient UI animation tag
-  anim?: 'spawn' | 'merge' | 'shake' | 'hint';
+  anim?: 'spawn' | 'merge' | 'shake' | 'hint' | 'press' | 'settle';
+  spawnFromIdx?: number; // source generator cell index for parabolic hop animation
 }
 
 export interface ChainItemDef {
@@ -173,6 +182,60 @@ export type ActiveModal =
   | 'daily'
   | 'itemInfo';
 
+export type BackdropId = 'workshop' | 'meadow' | 'evening' | 'winter';
+
+export interface BackdropDef {
+  id: BackdropId;
+  title: string;
+  description: string;
+  imageUrl: string;
+  unlockLabel: string;
+  bgColor: string;
+  overlayGradient: string;
+  frameGradient: string;
+  frameShadow: string;
+  gridBg: string;
+}
+
+export interface LoginRewardDef {
+  day: number;
+  label: string;
+  coins: number;
+  gems: number;
+  energy: number;
+  dice: number;
+  parcel?: { chainId: 'coin' | 'energy' | 'xp'; level: number; label: string };
+}
+
+export interface SeasonTierDef {
+  tier: number;
+  pointsNeeded: number;
+  rewardCoins: number;
+  rewardGems: number;
+  rewardEnergy: number;
+  rewardDice: number;
+  bonusItem?: { chainId: 'coin' | 'energy' | 'xp'; level: number; label: string };
+}
+
+export interface RollTileDef {
+  index: number;
+  label: string;
+  kind: 'coins' | 'gems' | 'energy' | 'stars' | 'dice' | 'parcel';
+  amount: number;
+  bgColor: string;
+  borderColor: string;
+  textColor: string;
+}
+
+export interface WheelSliceDef {
+  index: number;
+  label: string;
+  kind: 'coins' | 'gems' | 'energy' | 'stars' | 'dice' | 'parcel';
+  amount: number;
+  bgColor: string;
+  textColor: string;
+}
+
 export interface SaveState {
   version: number;
   board: (BoardItem | null)[]; // length 63 (7x9)
@@ -200,5 +263,31 @@ export interface SaveState {
   dailyDate: string; // YYYY-MM-DD
   dailyQuests: DailyQuest[];
   dailyFreeEnergyClaimed: boolean;
+  // Playducky Roll & Win mini-event
+  dice: number;
+  rollPosition: number;
+  rollLaps: number;
+  // Playducky Season Pass track
+  seasonPoints: number;
+  claimedSeasonTiers: number[];
+  // Unlockable storybook backgrounds
+  selectedBackdrop: BackdropId;
+  unlockedBackdrops: BackdropId[];
+  // Energy multiplier boost (x1 / x2)
+  energyBoost: 1 | 2;
+  // 7-day login reward calendar
+  loginStreakDay: number; // 0..7 claimed days
+  lastLoginClaimDate: string; // YYYY-MM-DD or ''
+  // Playducky bonus Piggy Bank (fills via orders & merges, cracks open free!)
+  piggyProgress: number;
+  // Daily Lucky Wheel free spin
+  lastWheelSpinDate: string; // YYYY-MM-DD or ''
+  // Order rush streak bonus
+  orderStreak: number;
+  lastOrderCompletedAt: number;
+  // Star Chest milestone in Chapters (fills with adventure stars earned!)
+  starChestProgress: number;
+  // Beginner guided tutorial (0..3 active steps, 4 reward ready, 5 completed/skipped)
+  tutorialStep: number;
   muted: boolean;
 }

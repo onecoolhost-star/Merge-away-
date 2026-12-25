@@ -2,16 +2,26 @@ import bakerAvatar from '../assets/images/citizen_baker_1798126562605.jpg';
 import baristaAvatar from '../assets/images/citizen_barista_1798126562418.jpg';
 import carpenterAvatar from '../assets/images/citizen_carpenter_1798126560740.jpg';
 import gardenerAvatar from '../assets/images/citizen_gardener_1798126560542.jpg';
+import workshopBackdrop from '../assets/images/workshop_backdrop_1798126563296.jpg';
+import meadowBackdrop from '../assets/images/backdrop_meadow_garden_1798138452616.jpg';
+import eveningBackdrop from '../assets/images/backdrop_evening_town_1798138451086.jpg';
+import winterBackdrop from '../assets/images/backdrop_winter_village_1798138453040.jpg';
 import {
+  BackdropDef,
+  BackdropId,
   ChainDef,
   ChainId,
   CitizenDef,
   DailyQuest,
   GeneratorDef,
   GeneratorId,
+  LoginRewardDef,
+  RollTileDef,
   SaveState,
+  SeasonTierDef,
   StickerDef,
   TownTask,
+  WheelSliceDef,
 } from './types';
 
 export const BOARD_COLS = 7;
@@ -19,11 +29,92 @@ export const BOARD_ROWS = 9;
 export const BOARD_SIZE = BOARD_COLS * BOARD_ROWS;
 
 export const MAX_ENERGY = 100;
-export const ENERGY_RECHARGE_MS = 15_000; // +1 energy every 15s for breezy web gameplay
+export const ENERGY_RECHARGE_MS = 45_000; // +1 energy every 45s matching Merge Away! pacing
 export const MAX_STORAGE_CAPACITY = 12;
 export const BUBBLE_DURATION_MS = 60_000; // 60s before bubble pops into bonus coin
 export const GENERATOR_RECHARGE_GEM_COST = 2;
 export const FREE_DAILY_ENERGY = 25;
+export const PIGGY_TARGET = 12;
+export const WHEEL_EXTRA_SPIN_GEM_COST = 3;
+export const ORDER_STREAK_WINDOW_MS = 120_000; // 2 min hot streak window
+export const STAR_CHEST_TARGET = 8;
+export const MAX_GEN_PART_LEVEL = 3; // Merge 1+1 -> 2, 2+2 -> 3, 3+3 -> full generator!
+export const MAX_GENERATOR_LEVEL = 5;
+
+export function getGeneratorStats(def: GeneratorDef, level = 1) {
+  const lv = Math.max(1, Math.min(MAX_GENERATOR_LEVEL, level));
+  return {
+    level: lv,
+    maxCharges: def.maxCharges + (lv - 1) * 3,
+    rechargeMs: Math.max(4_000, Math.round(def.rechargeMs * Math.pow(0.88, lv - 1))),
+    lv2Chance: Math.min(0.46, 0.14 + (lv - 1) * 0.08),
+    lv3Chance: lv >= 3 ? Math.min(0.24, (lv - 2) * 0.06) : 0,
+    upgradeCoinCost: Math.round(65 * lv + (lv - 1) * (lv - 1) * 55),
+    upgradeGemCost: 3 + lv * 2,
+  };
+}
+
+export interface GeneratorDropEntry {
+  chainId: GeneratorDef['chainId'];
+  percent: number;
+  rarity: 'primary' | 'secondary' | 'rare';
+}
+
+export const GENERATOR_DROP_POOLS: Record<
+  GeneratorId,
+  { secondary: GeneratorDef['chainId']; rare: GeneratorDef['chainId'] }
+> = {
+  gen_bakery: { secondary: 'coffee', rare: 'picnic' },
+  gen_garden: { secondary: 'picnic', rare: 'camping' },
+  gen_tools: { secondary: 'camping', rare: 'tech' },
+  gen_coffee: { secondary: 'bakery', rare: 'art' },
+  gen_football: { secondary: 'picnic', rare: 'music' },
+  gen_tech: { secondary: 'music', rare: 'tools' },
+  gen_dolls: { secondary: 'art', rare: 'penguins' },
+  gen_penguins: { secondary: 'dolls', rare: 'camping' },
+  gen_art: { secondary: 'dolls', rare: 'music' },
+  gen_music: { secondary: 'tech', rare: 'art' },
+  gen_picnic: { secondary: 'bakery', rare: 'garden' },
+  gen_camping: { secondary: 'tools', rare: 'garden' },
+};
+
+export function getGeneratorDropTable(genId: GeneratorId, genLevel = 1): GeneratorDropEntry[] {
+  const def = GENERATORS[genId];
+  const pool = GENERATOR_DROP_POOLS[genId];
+  const lv = Math.max(1, Math.min(MAX_GENERATOR_LEVEL, genLevel));
+  // Higher generator levels subtly increase cross-chain secondary & rare drop odds!
+  const secondaryPct = 18 + (lv - 1);
+  const rarePct = 6 + (lv - 1);
+  const primaryPct = 100 - secondaryPct - rarePct;
+  return [
+    { chainId: def.chainId, percent: primaryPct, rarity: 'primary' },
+    { chainId: pool.secondary, percent: secondaryPct, rarity: 'secondary' },
+    { chainId: pool.rare, percent: rarePct, rarity: 'rare' },
+  ];
+}
+
+export function rollGeneratorDrop(genId: GeneratorId, genLevel = 1): GeneratorDropEntry {
+  const table = getGeneratorDropTable(genId, genLevel);
+  const roll = Math.random() * 100;
+  let acc = 0;
+  for (const entry of table) {
+    acc += entry.percent;
+    if (roll < acc) return entry;
+  }
+  return table[0];
+}
+
+export function getSecondarySourcesForChain(
+  chainId: GeneratorDef['chainId']
+): { genId: GeneratorId; percent: number; rarity: 'secondary' | 'rare' }[] {
+  const results: { genId: GeneratorId; percent: number; rarity: 'secondary' | 'rare' }[] = [];
+  for (const genId of Object.keys(GENERATOR_DROP_POOLS) as GeneratorId[]) {
+    const pool = GENERATOR_DROP_POOLS[genId];
+    if (pool.secondary === chainId) results.push({ genId, percent: 18, rarity: 'secondary' });
+    else if (pool.rare === chainId) results.push({ genId, percent: 6, rarity: 'rare' });
+  }
+  return results;
+}
 
 export const CITIZENS: Record<CitizenDef['id'], CitizenDef> = {
   baker: {
@@ -86,8 +177,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Кошик пекаря',
     chainId: 'bakery',
     description: 'Створює борошно й тісто для солодкої випічки.',
-    maxCharges: 12,
-    rechargeMs: 9_000,
+    maxCharges: 10,
+    rechargeMs: 12_000,
     accent: '#C96F28',
     bgTint: '#FBF0E4',
     unlockLevel: 1,
@@ -97,22 +188,22 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Садовий ящик',
     chainId: 'garden',
     description: 'Дарує насіння та паростки для садових квітів.',
-    maxCharges: 12,
-    rechargeMs: 9_000,
+    maxCharges: 10,
+    rechargeMs: 12_000,
     accent: '#2B8259',
     bgTint: '#E9F5EE',
-    unlockLevel: 1,
+    unlockLevel: 2,
   },
   gen_tools: {
     id: 'gen_tools',
     name: 'Скринька майстра',
     chainId: 'tools',
     description: 'Видає цвяхи та шурупи для ремонту містечка.',
-    maxCharges: 12,
-    rechargeMs: 10_000,
+    maxCharges: 10,
+    rechargeMs: 13_000,
     accent: '#4C6482',
     bgTint: '#EBF0F6',
-    unlockLevel: 2,
+    unlockLevel: 4,
   },
   gen_coffee: {
     id: 'gen_coffee',
@@ -120,54 +211,98 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     chainId: 'coffee',
     description: 'Зерна та еспресо для затишної кав’ярні.',
     maxCharges: 10,
-    rechargeMs: 11_000,
+    rechargeMs: 14_000,
     accent: '#7A4B32',
     bgTint: '#F4EBE5',
-    unlockLevel: 3,
+    unlockLevel: 6,
   },
   gen_football: {
     id: 'gen_football',
     name: 'Спортивна сумка',
     chainId: 'football',
     description: 'Видає футбольне екіпірування та кубки.',
-    maxCharges: 12,
-    rechargeMs: 9_000,
+    maxCharges: 10,
+    rechargeMs: 13_000,
     accent: '#1E7E4E',
     bgTint: '#E6F5EC',
-    unlockLevel: 4,
+    unlockLevel: 8,
   },
   gen_tech: {
     id: 'gen_tech',
     name: 'Коробка гаджетів',
     chainId: 'tech',
     description: 'Збирає аксесуари та комп’ютерну техніку.',
-    maxCharges: 12,
-    rechargeMs: 10_000,
+    maxCharges: 10,
+    rechargeMs: 14_000,
     accent: '#2D6BA3',
     bgTint: '#E8F2FA',
-    unlockLevel: 5,
+    unlockLevel: 10,
   },
   gen_dolls: {
     id: 'gen_dolls',
     name: 'Скриня іграшок',
     chainId: 'dolls',
     description: 'Створює милі дитячі ляльки та аксесуари.',
-    maxCharges: 12,
-    rechargeMs: 9_500,
+    maxCharges: 10,
+    rechargeMs: 13_500,
     accent: '#C4537A',
     bgTint: '#FBEBF1',
-    unlockLevel: 6,
+    unlockLevel: 12,
   },
   gen_penguins: {
     id: 'gen_penguins',
     name: 'Крижана брила',
     chainId: 'penguins',
     description: 'Приховує крижинки, яйця та веселих пінгвінів.',
-    maxCharges: 12,
-    rechargeMs: 9_500,
+    maxCharges: 10,
+    rechargeMs: 13_500,
     accent: '#2A7B9B',
     bgTint: '#E6F4F9',
-    unlockLevel: 7,
+    unlockLevel: 14,
+  },
+  gen_art: {
+    id: 'gen_art',
+    name: 'Мольберт художника',
+    chainId: 'art',
+    description: 'Дарує олівці, фарби та полотна для шедеврів.',
+    maxCharges: 10,
+    rechargeMs: 14_000,
+    accent: '#9D4EDD',
+    bgTint: '#F5ECFC',
+    unlockLevel: 16,
+  },
+  gen_music: {
+    id: 'gen_music',
+    name: 'Музична скринька',
+    chainId: 'music',
+    description: 'Створює ноти та дзвінкі інструменти для свята.',
+    maxCharges: 10,
+    rechargeMs: 14_500,
+    accent: '#E05A47',
+    bgTint: '#FDF0ED',
+    unlockLevel: 18,
+  },
+  gen_picnic: {
+    id: 'gen_picnic',
+    name: 'Кошик для пікніка',
+    chainId: 'picnic',
+    description: 'Спокусливі ягоди та соковиті фрукти для всієї родини.',
+    maxCharges: 10,
+    rechargeMs: 13_500,
+    accent: '#E87B1E',
+    bgTint: '#FFF3E6',
+    unlockLevel: 20,
+  },
+  gen_camping: {
+    id: 'gen_camping',
+    name: 'Рюкзак туриста',
+    chainId: 'camping',
+    description: 'Спорядження для пригод, походів і мандрівок.',
+    maxCharges: 10,
+    rechargeMs: 15_000,
+    accent: '#2E7D6B',
+    bgTint: '#E8F5F1',
+    unlockLevel: 22,
   },
 };
 
@@ -306,6 +441,74 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Пінгвін-капітан', sellValue: 30 },
       { level: 7, name: 'Королівський пінгвін', sellValue: 55 },
       { level: 8, name: 'Сім’я пінгвінів', sellValue: 110 },
+    ],
+  },
+  art: {
+    id: 'art',
+    title: 'Мистецтво та творчість',
+    kind: 'item',
+    accent: '#9D4EDD',
+    bgTint: '#F5ECFC',
+    items: [
+      { level: 1, name: 'Олівець', sellValue: 1 },
+      { level: 2, name: 'Пензлик', sellValue: 2 },
+      { level: 3, name: 'Акварель', sellValue: 5 },
+      { level: 4, name: 'Ескіз', sellValue: 9 },
+      { level: 5, name: 'Палітра', sellValue: 17 },
+      { level: 6, name: 'Картина', sellValue: 32 },
+      { level: 7, name: 'Статуетка', sellValue: 58 },
+      { level: 8, name: 'Шедевр', sellValue: 115 },
+    ],
+  },
+  music: {
+    id: 'music',
+    title: 'Музика та свято',
+    kind: 'item',
+    accent: '#E05A47',
+    bgTint: '#FDF0ED',
+    items: [
+      { level: 1, name: 'Нота', sellValue: 1 },
+      { level: 2, name: 'Маракас', sellValue: 3 },
+      { level: 3, name: 'Тамбурин', sellValue: 5 },
+      { level: 4, name: 'Флейта', sellValue: 10 },
+      { level: 5, name: 'Гітара', sellValue: 18 },
+      { level: 6, name: 'Скрипка', sellValue: 34 },
+      { level: 7, name: 'Барабан', sellValue: 62 },
+      { level: 8, name: 'Золотий саксофон', sellValue: 120 },
+    ],
+  },
+  picnic: {
+    id: 'picnic',
+    title: 'Свіжі фрукти',
+    kind: 'item',
+    accent: '#E87B1E',
+    bgTint: '#FFF3E6',
+    items: [
+      { level: 1, name: 'Ягідка', sellValue: 1 },
+      { level: 2, name: 'Вишенька', sellValue: 3 },
+      { level: 3, name: 'Яблуко', sellValue: 5 },
+      { level: 4, name: 'Апельсин', sellValue: 10 },
+      { level: 5, name: 'Полуниця', sellValue: 19 },
+      { level: 6, name: 'Виноград', sellValue: 35 },
+      { level: 7, name: 'Ананас', sellValue: 64 },
+      { level: 8, name: 'Фруктовий кошик', sellValue: 125 },
+    ],
+  },
+  camping: {
+    id: 'camping',
+    title: 'Походи та природа',
+    kind: 'item',
+    accent: '#2E7D6B',
+    bgTint: '#E8F5F1',
+    items: [
+      { level: 1, name: 'Сірники', sellValue: 1 },
+      { level: 2, name: 'Компас', sellValue: 3 },
+      { level: 3, name: 'Ліхтарик', sellValue: 6 },
+      { level: 4, name: 'Термос', sellValue: 11 },
+      { level: 5, name: 'Вогнище', sellValue: 20 },
+      { level: 6, name: 'Намет', sellValue: 36 },
+      { level: 7, name: 'Мапа скарбів', sellValue: 66 },
+      { level: 8, name: 'Зірка мандрівника', sellValue: 130 },
     ],
   },
   coin: {
@@ -620,10 +823,199 @@ export function getMaxLevel(chainId: ChainId): number {
   return CHAINS[chainId].items.length;
 }
 
+export function getGenPartName(chainId: ChainId, level: number): string {
+  const genKey = `gen_${chainId}` as GeneratorId;
+  const genName = genKey in GENERATORS ? GENERATORS[genKey].name : 'Генератор';
+  if (level <= 1) return `Деталь: ${genName}`;
+  if (level === 2) return `Каркас: ${genName}`;
+  return `Майже готовий: ${genName}`;
+}
+
+export function getGenPartSellValue(level: number): number {
+  return level * 5;
+}
+
 export function getXpNeededForLevel(level: number): number {
-  return Math.round(30 + (level - 1) * 18 + (level - 1) * (level - 1) * 5);
+  if (level <= 1) return 30;
+  return Math.round(30 + (level - 1) * 38 + (level - 1) * (level - 1) * 18);
 }
 
 export function getStorageExpandCost(currentCapacity: number): number {
   return 45 + (currentCapacity - 6) * 35;
 }
+
+export const BACKDROPS: BackdropDef[] = [
+  {
+    id: 'workshop',
+    title: 'Затишна майстерня',
+    description: 'Теплий ранковий куточок із пекарнею та садом.',
+    imageUrl: workshopBackdrop,
+    unlockLabel: 'Відкрито з самого початку',
+    bgColor: '#DCE6D9',
+    overlayGradient:
+      'linear-gradient(180deg, rgba(244,248,240,0.42) 0%, rgba(220,234,216,0.58) 100%)',
+    frameGradient: 'linear-gradient(180deg, #8A6243 0%, #63432C 100%)',
+    frameShadow: '0 10px 24px rgba(47,38,31,0.26), 0 3px 0 #4C3321, inset 0 1.5px 0 rgba(255,235,205,0.32)',
+    gridBg: '#6E563F',
+  },
+  {
+    id: 'meadow',
+    title: 'Квітучий луг',
+    description: 'Сонячна стежка серед пастельних тюльпанів і хмаринок.',
+    imageUrl: meadowBackdrop,
+    unlockLabel: 'Досягніть 2-го рівня або виконайте 1 завдання глави',
+    bgColor: '#DDF0DE',
+    overlayGradient:
+      'linear-gradient(180deg, rgba(247,252,244,0.34) 0%, rgba(214,238,214,0.52) 100%)',
+    frameGradient: 'linear-gradient(180deg, #9C7245 0%, #73502D 100%)',
+    frameShadow: '0 10px 24px rgba(46,56,36,0.24), 0 3px 0 #593D21, inset 0 1.5px 0 rgba(255,244,214,0.38)',
+    gridBg: '#7A5E3E',
+  },
+  {
+    id: 'evening',
+    title: 'Вечірня набережна',
+    description: 'Золотий захід сонця, гірлянди ліхтариків і морський бриз.',
+    imageUrl: eveningBackdrop,
+    unlockLabel: 'Досягніть 4-го рівня або завершіть Главу 1',
+    bgColor: '#F3DFDC',
+    overlayGradient:
+      'linear-gradient(180deg, rgba(255,238,232,0.32) 0%, rgba(242,216,214,0.50) 100%)',
+    frameGradient: 'linear-gradient(180deg, #945B59 0%, #6B3C3D 100%)',
+    frameShadow: '0 10px 24px rgba(68,36,42,0.28), 0 3px 0 #4F292B, inset 0 1.5px 0 rgba(255,222,220,0.32)',
+    gridBg: '#6F4849',
+  },
+  {
+    id: 'winter',
+    title: 'Зимове село',
+    description: 'М’який лавандовий вечір, засніжені ялинки та світло іглу.',
+    imageUrl: winterBackdrop,
+    unlockLabel: 'Досягніть 6-го рівня або відкрийте 3 наклейки',
+    bgColor: '#DFECF8',
+    overlayGradient:
+      'linear-gradient(180deg, rgba(238,246,255,0.30) 0%, rgba(218,228,248,0.48) 100%)',
+    frameGradient: 'linear-gradient(180deg, #6A7EA3 0%, #485B7E 100%)',
+    frameShadow: '0 10px 24px rgba(36,49,74,0.28), 0 3px 0 #344461, inset 0 1.5px 0 rgba(232,243,255,0.4)',
+    gridBg: '#506180',
+  },
+];
+
+export const LOGIN_REWARDS: LoginRewardDef[] = [
+  { day: 1, label: '+20 ен.', coins: 0, gems: 0, energy: 20, dice: 0 },
+  { day: 2, label: '+30 мон.', coins: 30, gems: 0, energy: 0, dice: 0 },
+  { day: 3, label: '+3 крист.', coins: 0, gems: 3, energy: 0, dice: 0 },
+  { day: 4, label: '+1 кубик', coins: 0, gems: 0, energy: 10, dice: 1 },
+  { day: 5, label: '+40 ен.', coins: 0, gems: 0, energy: 40, dice: 0 },
+  { day: 6, label: '+5 крист.', coins: 20, gems: 5, energy: 0, dice: 0 },
+  {
+    day: 7,
+    label: 'Скриня!',
+    coins: 50,
+    gems: 8,
+    energy: 35,
+    dice: 2,
+    parcel: { chainId: 'coin', level: 4, label: 'Подарунок 7-го дня' },
+  },
+];
+
+export function getBackdropDef(id: BackdropId): BackdropDef {
+  return BACKDROPS.find((b) => b.id === id) ?? BACKDROPS[0];
+}
+
+export function isBackdropUnlocked(id: BackdropId, state: SaveState): boolean {
+  if (id === 'workshop') return true;
+  if (state.unlockedBackdrops?.includes(id)) return true;
+  switch (id) {
+    case 'meadow':
+      return state.level >= 2 || state.townTasks.some((t) => t.completed);
+    case 'evening':
+      return (
+        state.level >= 4 ||
+        state.townTasks.filter((t) => t.chapter === 1).every((t) => t.completed)
+      );
+    case 'winter':
+      return state.level >= 6 || (state.claimedStickers?.length ?? 0) >= 3;
+    default:
+      return false;
+  }
+}
+
+export const SEASON_TIERS: SeasonTierDef[] = [
+  { tier: 1, pointsNeeded: 10, rewardCoins: 20, rewardGems: 1, rewardEnergy: 15, rewardDice: 1 },
+  { tier: 2, pointsNeeded: 25, rewardCoins: 30, rewardGems: 2, rewardEnergy: 20, rewardDice: 1 },
+  {
+    tier: 3,
+    pointsNeeded: 45,
+    rewardCoins: 40,
+    rewardGems: 2,
+    rewardEnergy: 25,
+    rewardDice: 1,
+    bonusItem: { chainId: 'energy', level: 2, label: 'Сезонна енергія' },
+  },
+  { tier: 4, pointsNeeded: 70, rewardCoins: 55, rewardGems: 3, rewardEnergy: 25, rewardDice: 2 },
+  {
+    tier: 5,
+    pointsNeeded: 100,
+    rewardCoins: 70,
+    rewardGems: 4,
+    rewardEnergy: 30,
+    rewardDice: 2,
+    bonusItem: { chainId: 'coin', level: 3, label: 'Сезонне золото' },
+  },
+  { tier: 6, pointsNeeded: 135, rewardCoins: 85, rewardGems: 4, rewardEnergy: 35, rewardDice: 2 },
+  {
+    tier: 7,
+    pointsNeeded: 175,
+    rewardCoins: 100,
+    rewardGems: 5,
+    rewardEnergy: 40,
+    rewardDice: 2,
+    bonusItem: { chainId: 'xp', level: 3, label: 'Зоряний сувій' },
+  },
+  { tier: 8, pointsNeeded: 220, rewardCoins: 120, rewardGems: 6, rewardEnergy: 45, rewardDice: 3 },
+  {
+    tier: 9,
+    pointsNeeded: 270,
+    rewardCoins: 150,
+    rewardGems: 8,
+    rewardEnergy: 55,
+    rewardDice: 3,
+    bonusItem: { chainId: 'energy', level: 3, label: 'Батарея сезону' },
+  },
+  {
+    tier: 10,
+    pointsNeeded: 330,
+    rewardCoins: 220,
+    rewardGems: 14,
+    rewardEnergy: 80,
+    rewardDice: 4,
+    bonusItem: { chainId: 'coin', level: 4, label: 'Головна скриня' },
+  },
+];
+
+// 12-tile circular Roll & Win mini-event board inspired by Playducky's Merge Away!
+export const ROLL_TILES: RollTileDef[] = [
+  { index: 0, label: '+1 ★', kind: 'stars', amount: 1, bgColor: '#FFF5D6', borderColor: '#E8B647', textColor: '#8C5811' },
+  { index: 1, label: '+15', kind: 'coins', amount: 15, bgColor: '#FDF3E1', borderColor: '#DDA452', textColor: '#8E5718' },
+  { index: 2, label: '+15', kind: 'energy', amount: 15, bgColor: '#FFF9DA', borderColor: '#E8BE2F', textColor: '#8A6305' },
+  { index: 3, label: '+2', kind: 'gems', amount: 2, bgColor: '#FCE8F2', borderColor: '#EB6AA7', textColor: '#A61C5E' },
+  { index: 4, label: '+25', kind: 'coins', amount: 25, bgColor: '#FDF3E1', borderColor: '#DDA452', textColor: '#8E5718' },
+  { index: 5, label: '+1 🎲', kind: 'dice', amount: 1, bgColor: '#EFEAFD', borderColor: '#A085E8', textColor: '#4E3194' },
+  { index: 6, label: 'Бонус', kind: 'parcel', amount: 1, bgColor: '#E6F7EE', borderColor: '#36B376', textColor: '#176E44' },
+  { index: 7, label: '+20', kind: 'energy', amount: 20, bgColor: '#FFF9DA', borderColor: '#E8BE2F', textColor: '#8A6305' },
+  { index: 8, label: '+3', kind: 'gems', amount: 3, bgColor: '#FCE8F2', borderColor: '#EB6AA7', textColor: '#A61C5E' },
+  { index: 9, label: '+35', kind: 'coins', amount: 35, bgColor: '#FDF3E1', borderColor: '#DDA452', textColor: '#8E5718' },
+  { index: 10, label: '+2 ★', kind: 'stars', amount: 2, bgColor: '#FFF5D6', borderColor: '#E8B647', textColor: '#8C5811' },
+  { index: 11, label: '+25', kind: 'energy', amount: 25, bgColor: '#FFF9DA', borderColor: '#E8BE2F', textColor: '#8A6305' },
+];
+
+// 8-slice Lucky Wheel mini-event inspired by Playducky's Merge Away!
+export const WHEEL_SLICES: WheelSliceDef[] = [
+  { index: 0, label: '+3 крист.', kind: 'gems', amount: 3, bgColor: '#FCE1EE', textColor: '#9D174D' },
+  { index: 1, label: '+25 мон.', kind: 'coins', amount: 25, bgColor: '#FFF1CC', textColor: '#8C5811' },
+  { index: 2, label: '+35 ен.', kind: 'energy', amount: 35, bgColor: '#FEF6C7', textColor: '#855805' },
+  { index: 3, label: '+2 🎲', kind: 'dice', amount: 2, bgColor: '#EBE4FD', textColor: '#5B21B6' },
+  { index: 4, label: 'Скринька', kind: 'parcel', amount: 1, bgColor: '#DDF5E8', textColor: '#176E44' },
+  { index: 5, label: '+2 ★', kind: 'stars', amount: 2, bgColor: '#FFEAB8', textColor: '#8E5718' },
+  { index: 6, label: '+1 крист.', kind: 'gems', amount: 1, bgColor: '#FDE8F3', textColor: '#9D174D' },
+  { index: 7, label: '+45 мон.', kind: 'coins', amount: 45, bgColor: '#FCE9C4', textColor: '#8C5811' },
+];

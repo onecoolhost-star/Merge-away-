@@ -109,4 +109,16 @@ export const sound = {
     playTone(740, 0.1, 'triangle', 0.065, 0, 987.77);
     playTone(1174.66, 0.18, 'sine', 0.06, 0.055);
   },
+  diceRoll() {
+    playTone(420, 0.05, 'triangle', 0.06, 0);
+    playTone(510, 0.05, 'triangle', 0.06, 0.06);
+    playTone(620, 0.06, 'triangle', 0.065, 0.12);
+    playTone(780, 0.12, 'sine', 0.075, 0.19, 980);
+  },
+  wheelSpin() {
+    const ticks = [0, 0.08, 0.17, 0.27, 0.39, 0.54, 0.72, 0.94, 1.2, 1.52, 1.9, 2.35];
+    ticks.forEach((delay, i) => {
+      playTone(480 + (i % 4) * 70, 0.04, 'triangle', 0.04, delay, 320);
+    });
+  },
 };

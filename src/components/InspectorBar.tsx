@@ -1,7 +1,8 @@
 import {
   Archive,
+  ArrowUp,
   BookOpen,
-  CalendarCheck,
+  Check,
   ChevronRight,
   Coins,
   Gem,
@@ -9,14 +10,22 @@ import {
   Lock,
   Sparkles,
   Star,
+  Undo2,
   Zap,
 } from 'lucide-react';
 import {
   CHAINS,
   GENERATOR_RECHARGE_GEM_COST,
   GENERATORS,
+  MAX_GEN_PART_LEVEL,
+  MAX_GENERATOR_LEVEL,
+  getGenPartName,
+  getGenPartSellValue,
+  getGeneratorDropTable,
+  getGeneratorStats,
   getItemDef,
   getMaxLevel,
+  getXpNeededForLevel,
 } from '../game/catalog';
 import { getGeneratorIdForItem } from '../game/engine';
 import { BoardItem, GeneratorId } from '../game/types';
@@ -25,6 +34,9 @@ import { ItemArtwork } from './ItemArtwork';
 interface InspectorBarProps {
   selectedItem: BoardItem | null;
   playerLevel: number;
+  playerXp?: number;
+  energyBoost: 1 | 2;
+  coins?: number;
   gems: number;
   storageCount: number;
   storageCapacity: number;
@@ -32,7 +44,10 @@ interface InspectorBarProps {
   unclaimedDiscoveriesCount: number;
   claimableDailyCount: number;
   hasAffordableTownTask: boolean;
+  undoSellLabel?: string | null;
+  onUndoSell?: () => void;
   onGenerate: () => void;
+  onUpgradeGenerator?: () => void;
   onRechargeGenerator: () => void;
   onCollect: () => void;
   onSell: () => void;
@@ -41,6 +56,8 @@ interface InspectorBarProps {
   onPopBubble: () => void;
   onOpenInfo: () => void;
   onFocusGenerator: (chainId: BoardItem['chainId']) => void;
+  canQuickSubmit?: boolean;
+  onQuickSubmit?: () => void;
   onOpenStorage: () => void;
   onOpenCollection: () => void;
   onOpenDaily: () => void;
@@ -50,6 +67,9 @@ interface InspectorBarProps {
 export function InspectorBar({
   selectedItem,
   playerLevel,
+  playerXp = 0,
+  energyBoost,
+  coins = 0,
   gems,
   storageCount,
   storageCapacity,
@@ -57,7 +77,10 @@ export function InspectorBar({
   unclaimedDiscoveriesCount,
   claimableDailyCount,
   hasAffordableTownTask,
+  undoSellLabel,
+  onUndoSell,
   onGenerate,
+  onUpgradeGenerator,
   onRechargeGenerator,
   onCollect,
   onSell,
@@ -66,15 +89,78 @@ export function InspectorBar({
   onPopBubble,
   onOpenInfo,
   onFocusGenerator,
+  canQuickSubmit = false,
+  onQuickSubmit,
   onOpenStorage,
   onOpenCollection,
   onOpenDaily,
   onOpenTown,
 }: InspectorBarProps) {
-  let leftContent = (
-    <div className="flex items-center gap-2 min-w-0 text-xs text-[#736252]">
-      <span className="font-semibold leading-tight">
-        Натисніть предмет, щоб побачити його ланцюжок і генератор
+  const nextGenDef =
+    Object.values(GENERATORS)
+      .filter((g) => g.unlockLevel > playerLevel)
+      .sort((a, b) => a.unlockLevel - b.unlockLevel)[0] ?? null;
+  const xpNeeded = getXpNeededForLevel(playerLevel);
+  const xpPct = Math.min(100, Math.round((playerXp / xpNeeded) * 100));
+
+  let leftContent = undoSellLabel && onUndoSell ? (
+    <div className="flex items-center justify-between gap-1.5 min-w-0 text-xs text-[#736252]">
+      <span className="font-semibold leading-tight truncate">
+        Продано: {undoSellLabel}
+      </span>
+      <button
+        type="button"
+        onClick={onUndoSell}
+        className="flex items-center gap-1 px-2 py-1 rounded-xl bg-gradient-to-b from-[#FFE6AE] to-[#F5C968] hover:brightness-98 border border-[#D49A2A] shadow-[0_2px_0_#A67312] text-[#4E310B] text-[10px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap"
+        title="Повернути проданий предмет на дошку"
+      >
+        <Undo2 className="w-3 h-3" />
+        Скасувати
+      </button>
+    </div>
+  ) : nextGenDef ? (
+    <button
+      type="button"
+      onClick={onOpenCollection}
+      className="flex items-center gap-2 min-w-0 w-full text-left rounded-xl hover:bg-[#EFE2CC]/60 px-0.5 py-0.5 transition-colors cursor-pointer"
+      title={`Відкриється на рівні ${nextGenDef.unlockLevel}`}
+    >
+      <div
+        className="w-8 h-8 rounded-lg border border-[#D8C4A4] flex items-center justify-center shrink-0 p-0.5"
+        style={{ backgroundColor: nextGenDef.bgTint }}
+      >
+        <ItemArtwork
+          kind="generator"
+          chainId={nextGenDef.chainId}
+          level={1}
+          className="grayscale opacity-65"
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold text-[#5B412C] leading-tight">
+          <span className="truncate">Далі: {nextGenDef.name}</span>
+          <span className="text-[#8A6D4E] shrink-0 tabular-nums">
+            Рів. {nextGenDef.unlockLevel}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 mt-1">
+          <div className="h-1.5 flex-1 rounded-full bg-[#DFCEB2] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#5CC4FF] to-[#2072CC] transition-all duration-300"
+              style={{ width: `${xpPct}%` }}
+            />
+          </div>
+          <span className="text-[8px] font-extrabold text-[#755A40] tabular-nums shrink-0">
+            {playerXp}/{xpNeeded} XP
+          </span>
+        </div>
+      </div>
+    </button>
+  ) : (
+    <div className="flex items-center gap-1.5 min-w-0 text-xs text-[#6E5132]">
+      <Sparkles className="w-3.5 h-3.5 text-[#D9822B] shrink-0" />
+      <span className="font-bold leading-tight truncate">
+        Усі 12 генераторів відкрито! Тисніть предмет для ланцюжка
       </span>
     </div>
   );
@@ -89,16 +175,24 @@ export function InspectorBar({
       if (def) {
         const isLocked = Boolean(selectedItem.locked);
         const chain = CHAINS[def.chainId];
+        const stats = getGeneratorStats(def, selectedItem.level);
+        const canUpgrade = !isLocked && selectedItem.level < MAX_GENERATOR_LEVEL;
+        const canAffordUpgrade = canUpgrade && coins >= stats.upgradeCoinCost;
         leftContent = (
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
             <button
               type="button"
               onClick={onOpenInfo}
               className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-xl hover:bg-[#F5ECE0] p-0.5 transition-colors cursor-pointer"
               title="Показати всі предмети цього генератора"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#F4EDE0] flex items-center justify-center shrink-0 p-0.5">
+              <div className="relative w-8 h-8 rounded-lg bg-[#F4EDE0] flex items-center justify-center shrink-0 p-0.5">
                 <ItemArtwork kind="generator" chainId={selectedItem.chainId} level={1} />
+                {!isLocked && (
+                  <span className="absolute -bottom-0.5 -right-0.5 px-1 rounded-full bg-gradient-to-b from-[#FFE066] to-[#D97706] text-[#4A2E07] text-[7px] font-extrabold leading-tight ring-1 ring-white tabular-nums">
+                    ★{selectedItem.level}
+                  </span>
+                )}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1">
@@ -107,8 +201,10 @@ export function InspectorBar({
                   </span>
                   <Info className="w-3.5 h-3.5 text-[#2C7BB6] shrink-0" />
                 </div>
-                <div className="text-[10px] font-semibold text-[#8A7562] truncate">
-                  {isLocked ? `Відкриється на рів. ${def.unlockLevel}` : `Створює: ${chain.title}`}
+                <div className="text-[10px] font-semibold text-[#8A7562] truncate tabular-nums">
+                  {isLocked
+                    ? `Відкриється на рів. ${def.unlockLevel}`
+                    : `Рів. ${selectedItem.level}/${MAX_GENERATOR_LEVEL} · ⚡${stats.maxCharges} · ${Math.round(stats.rechargeMs / 1000)}с`}
                 </div>
               </div>
             </button>
@@ -116,36 +212,83 @@ export function InspectorBar({
               <span className="w-8 h-8 rounded-lg bg-[#EFE6D6] text-[#7D6A58] flex items-center justify-center shrink-0">
                 <Lock className="w-3.5 h-3.5" />
               </span>
-            ) : (selectedItem.charges ?? 0) <= 0 ? (
-              <button
-                type="button"
-                disabled={gems < GENERATOR_RECHARGE_GEM_COST}
-                onClick={onRechargeGenerator}
-                className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#2C7BB6] hover:bg-[#236698] disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#1A4E78] transition-colors shrink-0 cursor-pointer tabular-nums whitespace-nowrap"
-                title="Миттєво зарядити генератор"
-              >
-                <Gem className="w-3 h-3" />
-                {GENERATOR_RECHARGE_GEM_COST}
-              </button>
             ) : (
-              <button
-                type="button"
-                onClick={onGenerate}
-                className="flex items-center gap-0.5 px-2.5 py-1.5 rounded-xl bg-[#20A362] hover:bg-[#198952] text-white text-[11px] font-bold shadow-[0_2px_0_#156E42] transition-colors shrink-0 cursor-pointer"
-                title={`Створити предмет (-1 енергія), зараз рівень ${playerLevel}`}
-              >
-                <Zap className="w-3 h-3 fill-current" />
-                +1
-              </button>
+              <div className="flex items-center gap-1 shrink-0">
+                {canUpgrade && onUpgradeGenerator && (
+                  <button
+                    type="button"
+                    disabled={!canAffordUpgrade}
+                    onClick={onUpgradeGenerator}
+                    className={`gloss-cap flex items-center gap-0.5 px-1.5 py-1.5 rounded-xl text-[10px] font-extrabold transition-all shrink-0 cursor-pointer tabular-nums whitespace-nowrap ${
+                      canAffordUpgrade
+                        ? 'bg-gradient-to-b from-[#FFE066] to-[#E5A11A] hover:brightness-105 text-[#4A2E07] shadow-[0_2px_0_#A67312]'
+                        : 'bg-[#EDE3D2] text-[#8F7C66] opacity-70 cursor-not-allowed'
+                    }`}
+                    title={`Покращити до рів. ${selectedItem.level + 1}: +3 заряди, швидша перезарядка, вищий шанс рідкісних предметів`}
+                  >
+                    <ArrowUp className="relative z-10 w-3 h-3 stroke-[3]" />
+                    <Coins className="relative z-10 w-2.5 h-2.5" />
+                    <span className="relative z-10">{stats.upgradeCoinCost}</span>
+                  </button>
+                )}
+                {(selectedItem.charges ?? 0) <= 0 ? (
+                  <button
+                    type="button"
+                    disabled={gems < GENERATOR_RECHARGE_GEM_COST}
+                    onClick={onRechargeGenerator}
+                    className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-gradient-to-b from-[#EC4899] to-[#DB2777] hover:brightness-105 disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#9D174D] transition-all shrink-0 cursor-pointer tabular-nums whitespace-nowrap"
+                    title="Миттєво зарядити генератор"
+                  >
+                    <Gem className="w-3 h-3" />
+                    {GENERATOR_RECHARGE_GEM_COST}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onGenerate}
+                    className={`flex items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-white text-[11px] font-bold transition-all shrink-0 cursor-pointer tabular-nums ${
+                      energyBoost === 2
+                        ? 'bg-gradient-to-b from-[#A78BFA] to-[#7C3AED] hover:brightness-105 shadow-[0_2px_0_#4C1D95]'
+                        : 'bg-[#20A362] hover:bg-[#198952] shadow-[0_2px_0_#156E42]'
+                    }`}
+                    title={`Створити предмет (-${energyBoost} енергія), зараз рівень ${playerLevel}`}
+                  >
+                    <Zap className="w-3 h-3 fill-current" />
+                    {energyBoost === 2 ? '×2' : '+1'}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         );
 
+        const dropTable = genId ? getGeneratorDropTable(genId, selectedItem.level) : [];
         chainStrip = (
           <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1 border-t border-[#ECE1CE]">
-            <span className="text-[8px] font-extrabold text-[#8A7562] shrink-0 pr-0.5">
-              Дає:
-            </span>
+            {dropTable.map((entry) => {
+              const eChain = CHAINS[entry.chainId];
+              return (
+                <button
+                  key={entry.chainId}
+                  type="button"
+                  onClick={onOpenInfo}
+                  title={`${eChain.title}: шанс випадіння ${entry.percent}%`}
+                  className={`flex items-center gap-0.5 px-1 py-0.5 rounded-md border shrink-0 cursor-pointer transition-colors ${
+                    entry.rarity === 'primary'
+                      ? 'bg-[#FFF5DD] border-[#E0B85A] text-[#5B3D0A]'
+                      : entry.rarity === 'secondary'
+                        ? 'bg-[#EBF5FF] border-[#93C5FD] text-[#1E3A8A]'
+                        : 'bg-[#FDF0F7] border-[#F4A6D0] text-[#9D174D]'
+                  }`}
+                >
+                  <ItemArtwork kind="item" chainId={entry.chainId} level={1} className="w-4 h-4 shrink-0" />
+                  <span className="text-[7.5px] font-extrabold tabular-nums leading-none">
+                    {entry.percent}%
+                  </span>
+                </button>
+              );
+            })}
+            <span className="w-px h-4 bg-[#E2D5C0] shrink-0 mx-0.5" aria-hidden="true" />
             {chain.items.map((item, idx) => (
               <div key={item.level} className="flex items-center gap-0.5 shrink-0">
                 {idx > 0 && <ChevronRight className="w-2 h-2 text-[#C7B69B] shrink-0" />}
@@ -165,6 +308,108 @@ export function InspectorBar({
           </div>
         );
       }
+    } else if (selectedItem.kind === 'genPart') {
+      const genKey = `gen_${selectedItem.chainId}` as GeneratorId;
+      const def = genKey in GENERATORS ? GENERATORS[genKey] : null;
+      const partName = getGenPartName(selectedItem.chainId, selectedItem.level);
+      const sellVal = getGenPartSellValue(selectedItem.level);
+
+      leftContent = (
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={onOpenInfo}
+            className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-xl hover:bg-[#F5ECE0] p-0.5 transition-colors cursor-pointer"
+            title="Показати схему складання генератора"
+          >
+            <div className="w-8 h-8 rounded-lg bg-[#EBF5FF] border border-[#93C5FD] flex items-center justify-center shrink-0 p-0.5">
+              <ItemArtwork kind="genPart" chainId={selectedItem.chainId} level={selectedItem.level} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                <span className="font-display font-bold text-xs text-[#1E3A8A] truncate">
+                  {partName}
+                </span>
+                <Info className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+              </div>
+              <div className="text-[10px] font-semibold text-[#5A7596] truncate tabular-nums">
+                {selectedItem.level >= MAX_GEN_PART_LEVEL
+                  ? 'Злийте 2 однакові — отримаєте генератор!'
+                  : `Частина ${selectedItem.level}/${MAX_GEN_PART_LEVEL} · Злийте 2 однакові`}
+              </div>
+            </div>
+          </button>
+
+          {!selectedItem.locked && (
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={onStore}
+                disabled={!storageHasSpace}
+                className="w-8 h-8 rounded-xl bg-[#F4EDE0] hover:bg-[#E9DFCD] disabled:opacity-40 text-[#5B4B3E] flex items-center justify-center transition-colors cursor-pointer"
+                title={storageHasSpace ? 'В комору' : 'Комора заповнена'}
+              >
+                <Archive className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={onSell}
+                className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#FDF2DC] hover:bg-[#F7E5C0] border border-[#E6D0A3] text-[#8E5718] text-[11px] font-extrabold transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                title="Продати деталь за монети"
+              >
+                <Coins className="w-3 h-3" />+{sellVal}
+              </button>
+            </div>
+          )}
+        </div>
+      );
+
+      chainStrip = (
+        <div className="flex items-center gap-1 overflow-x-auto pb-0.5 pt-1 border-t border-[#D8E7F5]">
+          <span className="text-[8px] font-extrabold text-[#2563EB] shrink-0 pr-0.5">
+            Збірка:
+          </span>
+          {[1, 2, 3].map((lvl, idx) => {
+            const isCurrent = selectedItem.level === lvl;
+            return (
+              <div key={lvl} className="flex items-center gap-0.5 shrink-0">
+                {idx > 0 && <ChevronRight className="w-2.5 h-2.5 text-[#93C5FD] shrink-0" />}
+                <button
+                  type="button"
+                  onClick={onOpenInfo}
+                  className={`relative w-6 h-6 rounded-md flex items-center justify-center cursor-pointer transition-all ${
+                    isCurrent
+                      ? 'bg-[#DBEAFE] border-2 border-[#2563EB] scale-105 shadow-xs'
+                      : 'bg-[#F4F9FF] hover:bg-[#E3F0FF] border border-[#BFD8F5]'
+                  }`}
+                  title={`Частина ${lvl}/3`}
+                >
+                  <ItemArtwork kind="genPart" chainId={selectedItem.chainId} level={lvl} className="w-[88%] h-[88%]" />
+                  <span
+                    className={`absolute -bottom-0.5 -right-0.5 text-[6px] font-extrabold rounded px-0.5 leading-tight tabular-nums ${
+                      isCurrent ? 'bg-[#2563EB] text-white' : 'bg-white text-[#1E3A8A]'
+                    }`}
+                  >
+                    {lvl}
+                  </span>
+                </button>
+              </div>
+            );
+          })}
+          <ChevronRight className="w-2.5 h-2.5 text-[#EAB308] shrink-0" />
+          <button
+            type="button"
+            onClick={onOpenInfo}
+            className="relative w-7 h-6 rounded-md bg-gradient-to-b from-[#FFFBEB] to-[#FDE68A] border-2 border-[#EAB308] flex items-center justify-center cursor-pointer shrink-0 shadow-xs"
+            title={def ? `Готовий генератор: ${def.name}` : 'Готовий генератор'}
+          >
+            <ItemArtwork kind="generator" chainId={selectedItem.chainId} level={1} className="w-[92%] h-[92%]" />
+          </button>
+          <span className="text-[8px] font-extrabold text-[#9A6008] pl-0.5 shrink-0">
+            Генератор!
+          </span>
+        </div>
+      );
     } else {
       const chain = CHAINS[selectedItem.chainId];
       const itemDef = getItemDef(selectedItem.chainId, selectedItem.level);
@@ -200,7 +445,9 @@ export function InspectorBar({
               <div className="text-[10px] font-semibold text-[#8A7562] tabular-nums truncate">
                 {selectedItem.isBubble
                   ? `Бульбашка · Копія рів. ${selectedItem.level}`
-                  : `Рів. ${selectedItem.level}/${maxLv}${sourceGen ? ` · ${sourceGen.name}` : ''}`}
+                  : canQuickSubmit
+                    ? 'Готово! ×2 клік — здати замовлення'
+                    : `Рів. ${selectedItem.level}/${maxLv}${sourceGen ? ` · ${sourceGen.name}` : ''}`}
               </div>
             </div>
           </button>
@@ -220,7 +467,7 @@ export function InspectorBar({
                   type="button"
                   disabled={gems < (selectedItem.bubbleGemCost ?? 2)}
                   onClick={onUnlockBubble}
-                  className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#2C7BB6] hover:bg-[#236698] disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#1A4E78] transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                  className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-gradient-to-b from-[#EC4899] to-[#DB2777] hover:brightness-105 disabled:opacity-45 text-white text-[10px] font-bold shadow-[0_2px_0_#9D174D] transition-all cursor-pointer tabular-nums whitespace-nowrap"
                   title="Отримати копію предмета миттєво"
                 >
                   <Sparkles className="w-3 h-3" />
@@ -238,6 +485,17 @@ export function InspectorBar({
               </button>
             ) : (
               <div className="flex items-center gap-1 shrink-0">
+                {canQuickSubmit && onQuickSubmit && (
+                  <button
+                    type="button"
+                    onClick={onQuickSubmit}
+                    className="gloss-cap flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-gradient-to-b from-[#34D982] to-[#179654] hover:brightness-105 text-white text-[10px] font-extrabold shadow-[0_2px_0_#0F6B3B] transition-all cursor-pointer whitespace-nowrap"
+                    title="Здати виконане замовлення"
+                  >
+                    <Check className="relative z-10 w-3 h-3 stroke-[3]" />
+                    <span className="relative z-10">Здати</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onStore}
@@ -316,20 +574,20 @@ export function InspectorBar({
 
   return (
     <footer className="w-full mx-auto px-0.5">
-      <div className="rounded-2xl bg-[#FFFDF8]/96 border-2 border-[#DECDB2] shadow-[0_3px_0_#C7B394] px-2 py-1 flex flex-col gap-1">
+      <div className="rounded-[20px] bg-gradient-to-b from-[#FFFDF9] via-[#FAF0DF] to-[#F2DFC0] border-2 border-[#D4AD76] shadow-[0_3.5px_0_#9E7645,0_6px_12px_rgba(47,30,18,0.16),inset_0_2px_0_rgba(255,255,255,0.96)] px-2 py-1 flex flex-col gap-1">
         <div className="flex items-center justify-between gap-1.5 min-h-[38px]">
           <div className="flex-1 min-w-0">{leftContent}</div>
 
-          <div className="flex items-center gap-1 pl-1 border-l border-[#E8DEC9] shrink-0">
+          <div className="flex items-center gap-1 pl-1.5 border-l-2 border-[#DFC9A4] shrink-0">
             <button
               type="button"
               onClick={onOpenStorage}
-              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#FAF3E6] to-[#EDE2CF] border border-[#D4C3A7] shadow-[0_2px_0_#C1AD8E] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#6E4F3A] transition-all cursor-pointer"
+              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFF9EE] via-[#EFE0C5] to-[#DFC498] border-2 border-[#C49E6A] shadow-[0_2.5px_0_#8C693B,inset_0_1px_0_rgba(255,255,255,0.9)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3D24] transition-all cursor-pointer"
               aria-label="Комора"
               title={`Комора (${storageCount}/${storageCapacity})`}
             >
-              <Archive className="w-3.5 h-3.5" />
-              <span className="text-[7px] font-extrabold tabular-nums leading-none mt-0.5">
+              <Archive className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10 text-[7px] font-display font-extrabold tabular-nums leading-none mt-0.5">
                 {storageCount}/{storageCapacity}
               </span>
             </button>
@@ -337,14 +595,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenDaily}
-              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#EEF6FC] to-[#D8EAF8] border border-[#A5CBE8] shadow-[0_2px_0_#7EB0D6] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1F5E8E] transition-all cursor-pointer"
-              aria-label="Щоденні виклики"
-              title="Щоденні виклики"
+              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFECF5] via-[#F7B8DA] to-[#EA8EC0] border-2 border-[#D6589B] shadow-[0_2.5px_0_#9E2C69,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#6E0E3E] transition-all cursor-pointer"
+              aria-label="Події, сезон і кубик удачі"
+              title="Події: Щоденні виклики, Сезонний пропуск, Кубик і Колесо удачі"
             >
-              <CalendarCheck className="w-3.5 h-3.5" />
-              <span className="text-[7px] font-extrabold leading-none mt-0.5">Дня</span>
+              <Sparkles className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Події</span>
               {claimableDailyCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[14px] h-[14px] px-0.5 rounded-full bg-gradient-to-b from-[#FF4D9C] to-[#C81B68] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-xs tabular-nums">
                   {claimableDailyCount}
                 </span>
               )}
@@ -353,14 +611,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenCollection}
-              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#EBF7F0] to-[#D4EDE0] border border-[#A5D4BA] shadow-[0_2px_0_#7FB899] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#1B7A4B] transition-all cursor-pointer"
+              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#E8FCF2] via-[#B4EACD] to-[#7ED6A8] border-2 border-[#42A875] shadow-[0_2.5px_0_#24734B,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#0E4F2F] transition-all cursor-pointer"
               aria-label="Книга та наклейки"
-              title="Книга колекції та альбом наклейок"
+              title="Книга колекції, наклейки та генератори"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span className="text-[7px] font-extrabold leading-none mt-0.5">Книга</span>
+              <BookOpen className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Книга</span>
               {unclaimedDiscoveriesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[14px] h-[14px] px-0.5 rounded-full bg-[#20A362] text-white text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[14px] h-[14px] px-0.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#158F4F] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-xs tabular-nums">
                   {unclaimedDiscoveriesCount}
                 </span>
               )}
@@ -369,14 +627,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenTown}
-              className="relative w-8 h-9 rounded-lg bg-gradient-to-b from-[#FFF6E3] to-[#F7E5BF] border border-[#E3C58A] shadow-[0_2px_0_#CAA462] hover:brightness-[0.98] flex flex-col items-center justify-center text-[#8F5919] transition-all cursor-pointer"
+              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFF7DA] via-[#FAD985] to-[#F2C04B] border-2 border-[#D4941E] shadow-[0_2.5px_0_#9A650A,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3604] transition-all cursor-pointer"
               aria-label="Глави пригоди"
-              title="Глави пригоди та відновлення площі"
+              title="Глави пригоди, Зіркова скриня та фони"
             >
-              <Star className="w-3.5 h-3.5 fill-[#F5B727]" />
-              <span className="text-[7px] font-extrabold leading-none mt-0.5">Глави</span>
+              <Star className="relative z-10 w-3.5 h-3.5 fill-white text-[#A86908] drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]" />
+              <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Глави</span>
               {hasAffordableTownTask && (
-                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#E04E4E] ring-1.5 ring-white" />
+                <span className="absolute -top-1 -right-1 z-20 w-2.5 h-2.5 rounded-full bg-[#E04E4E] ring-1.5 ring-white shadow-xs" />
               )}
             </button>
           </div>

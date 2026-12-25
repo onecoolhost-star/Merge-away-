@@ -1,5 +1,5 @@
 import { Check, Coins, Gem, Gift, Star } from 'lucide-react';
-import { CITIZENS, getItemDef } from '../game/catalog';
+import { CITIZENS, STAR_CHEST_TARGET, getItemDef } from '../game/catalog';
 import { canFulfillOrder, discoveryKey, getBoardItemCounts } from '../game/engine';
 import { BoardItem, InfoTarget, Order, ParcelItem } from '../game/types';
 import { CitizenAvatar } from './CitizenAvatar';
@@ -9,21 +9,30 @@ interface OrdersPanelProps {
   orders: Order[];
   board: (BoardItem | null)[];
   parcels: ParcelItem[];
+  highlightReadyOrder?: boolean;
+  starChestProgress?: number;
+  onOpenTown?: () => void;
   onFulfillOrder: (orderId: string) => void;
   onClaimParcel: () => void;
   onInspectItem: (target: InfoTarget) => void;
+  onFindGenerator?: (chainId: BoardItem['chainId']) => void;
 }
 
 export function OrdersPanel({
   orders,
   board,
   parcels,
+  highlightReadyOrder = false,
+  starChestProgress = 0,
+  onOpenTown,
   onFulfillOrder,
   onClaimParcel,
   onInspectItem,
+  onFindGenerator,
 }: OrdersPanelProps) {
   const counts = getBoardItemCounts(board);
   const nextParcel = parcels[0] ?? null;
+  const firstReadyIdx = orders.findIndex((o) => canFulfillOrder(o, counts));
 
   return (
     <section
@@ -35,11 +44,11 @@ export function OrdersPanel({
         <button
           type="button"
           onClick={onClaimParcel}
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#FFF4D6] via-[#FFE6AE] to-[#FFF4D6] border-2 border-[#E0A93E] shadow-[0_2px_0_#C2881E] hover:brightness-[0.98] active:translate-y-[1px] transition-all cursor-pointer"
+          className="gloss-cap w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#FFF6D6] via-[#FFE19C] to-[#FFF6D6] border-2 border-[#E0A324] shadow-[0_2px_0_#B37D10] hover:brightness-[1.02] active:translate-y-[1px] transition-all cursor-pointer"
           title="Натисніть, щоб забрати подарунок на дошку"
         >
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="w-6 h-6 rounded-lg bg-[#E08A24] text-white flex items-center justify-center shrink-0 shadow-xs animate-gift-wiggle">
+          <div className="relative z-10 flex items-center gap-1.5 min-w-0">
+            <span className="w-6 h-6 rounded-lg bg-gradient-to-b from-[#F59E0B] to-[#D97706] text-white flex items-center justify-center shrink-0 shadow-xs animate-gift-wiggle">
               <Gift className="w-3.5 h-3.5" />
             </span>
             <div className="text-left min-w-0 flex items-center gap-1.5">
@@ -49,18 +58,84 @@ export function OrdersPanel({
               </span>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded-lg bg-[#20A362] text-white text-[10px] font-display font-bold whitespace-nowrap shrink-0 shadow-xs">
+          <span className="relative z-10 px-2.5 py-0.5 rounded-lg bg-gradient-to-b from-[#34D982] to-[#179654] text-white text-[10px] font-display font-bold whitespace-nowrap shrink-0 shadow-[0_1.5px_0_#0F6B3B]">
             Забрати
           </span>
         </button>
       )}
 
-      <div className="grid grid-cols-4 gap-1.5">
-        {orders.map((order) => {
+      {/* Compact Playducky Star Chest milestone ribbon right above the awning */}
+      {onOpenTown && (() => {
+        const chestReady = starChestProgress >= STAR_CHEST_TARGET;
+        const chestPct = Math.min(100, Math.round((starChestProgress / STAR_CHEST_TARGET) * 100));
+        return (
+          <button
+            type="button"
+            onClick={onOpenTown}
+            className={`group flex items-center gap-1.5 px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
+              chestReady
+                ? 'bg-gradient-to-r from-[#FFF6D6] via-[#FFE28A] to-[#FFF6D6] border-[#DF9F20] shadow-[0_1.5px_0_#A87212] animate-order-pulse'
+                : 'bg-[#3F2715]/48 hover:bg-[#3F2715]/62 border-[#FFF3D9]/35'
+            }`}
+            title="Зіркова скриня: виконуйте замовлення та збирайте зірки!"
+          >
+            <Star
+              className={`w-3 h-3 shrink-0 ${
+                chestReady
+                  ? 'text-[#B86E08] fill-[#FBC225] animate-gift-wiggle'
+                  : 'text-[#FFE066] fill-[#F5B727]'
+              }`}
+            />
+            <div className="flex-1 h-1.5 rounded-full bg-black/28 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  chestReady
+                    ? 'bg-gradient-to-r from-[#34D982] to-[#16A360]'
+                    : 'bg-gradient-to-r from-[#FFE066] to-[#F59E0B]'
+                }`}
+                style={{ width: `${chestPct}%` }}
+              />
+            </div>
+            <span
+              className={`text-[8.5px] font-display font-extrabold tabular-nums leading-none shrink-0 ${
+                chestReady ? 'text-[#5C3604]' : 'text-[#FFF7E2]'
+              }`}
+            >
+              {chestReady ? 'Скриня!' : `${Math.min(starChestProgress, STAR_CHEST_TARGET)}/${STAR_CHEST_TARGET}`}
+            </span>
+          </button>
+        );
+      })()}
+
+      <div
+        className="relative grid grid-cols-4 gap-1.5 p-[5px] rounded-[20px] border-2 border-[#FFF3D9]/65 shadow-[inset_0_2px_5px_rgba(47,30,18,0.28),0_2px_0_rgba(255,255,255,0.45)]"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(90deg, rgba(255,250,236,0.22) 0px, rgba(255,250,236,0.22) 16px, rgba(91,58,32,0.16) 16px, rgba(91,58,32,0.16) 32px), linear-gradient(180deg, rgba(138,90,53,0.46) 0%, rgba(91,58,32,0.48) 100%)',
+        }}
+      >
+        {orders.map((order, orderIdx) => {
           const citizen = CITIZENS[order.citizenId];
           const ready = canFulfillOrder(order, counts);
+          const isTutOrder = highlightReadyOrder && ready && orderIdx === firstReadyIdx;
+          const satisfiedCount = order.requirements.filter(
+            (r) => (counts.get(discoveryKey(r.chainId, r.level)) ?? 0) >= r.count
+          ).length;
+          const partiallyReady = !ready && satisfiedCount > 0;
+          const isHighValue = !ready && order.rewardStars >= 3;
           const isDual = order.requirements.length > 1;
           const firstReq = order.requirements[0];
+
+          const progressRatio =
+            order.requirements.length > 0
+              ? order.requirements.reduce((sum, r) => {
+                  const have = counts.get(discoveryKey(r.chainId, r.level)) ?? 0;
+                  return sum + Math.min(1, have / r.count);
+                }, 0) / order.requirements.length
+              : 0;
+          const nextMissingReq = order.requirements.find(
+            (r) => (counts.get(discoveryKey(r.chainId, r.level)) ?? 0) < r.count
+          );
 
           return (
             <button
@@ -69,6 +144,8 @@ export function OrdersPanel({
               onClick={() => {
                 if (ready) {
                   onFulfillOrder(order.id);
+                } else if (nextMissingReq && onFindGenerator) {
+                  onFindGenerator(nextMissingReq.chainId);
                 } else if (firstReq) {
                   onInspectItem({
                     kind: 'item',
@@ -80,37 +157,94 @@ export function OrdersPanel({
               title={`${citizen.name}: ${order.requirements
                 .map((r) => `${getItemDef(r.chainId, r.level).name} (рів. ${r.level})${r.count > 1 ? ` ×${r.count}` : ''}`)
                 .join(' + ')}`}
-              className={`relative rounded-[14px] pt-1.5 pb-1 px-1 flex flex-col items-center justify-between border-2 transition-all duration-150 min-h-[84px] cursor-pointer ${
-                ready
-                  ? 'bg-gradient-to-b from-[#F4FCF7] to-[#E2F6EA] border-[#20A362] shadow-[0_2px_0_#177A49] hover:brightness-[0.98] active:translate-y-[1px] animate-order-pulse'
-                  : 'bg-gradient-to-b from-[#FFFDF9] to-[#F7EFE2] border-[#E0D1B8] shadow-[0_2px_0_#C9B89D] hover:border-[#C7B394]'
+              className={`relative overflow-hidden rounded-[16px] pt-1.5 pb-1 px-1 flex flex-col items-center justify-between border-2 transition-all duration-150 min-h-[84px] cursor-pointer ${
+                isTutOrder
+                  ? 'bg-gradient-to-b from-[#FFFDF2] via-[#E5F9EE] to-[#CEF0DD] border-[#F59E0B] ring-3 ring-[#FFE066] shadow-[0_3px_0_#117543,0_0_16px_rgba(245,158,11,0.5)] z-20 animate-order-pulse'
+                  : ready
+                    ? 'bg-gradient-to-b from-[#F5FFF9] via-[#E5F9EE] to-[#C8EED8] border-[#1BA862] shadow-[0_2.5px_0_#117543,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:brightness-[1.02] active:translate-y-[1px] animate-order-pulse'
+                    : isHighValue
+                      ? 'bg-gradient-to-b from-[#FFFDF2] via-[#FFF6D6] to-[#FAE29C] border-[#E0A324] shadow-[0_2.5px_0_#B37D10,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:brightness-[1.02]'
+                      : partiallyReady
+                        ? 'bg-gradient-to-b from-[#F9FFFC] to-[#E2F5EB] border-[#52BE87] shadow-[0_2.5px_0_#348D60,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:border-[#37B575]'
+                        : 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFBF2] to-[#F1E2CA] border-[#D4B488] shadow-[0_2.5px_0_#A68459,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:border-[#BA9766]'
               }`}
             >
+              {/* Glossy diagonal shimmer sweep on ready orders */}
+              {ready && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/65 to-transparent animate-order-shine"
+                />
+              )}
+              {isTutOrder && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0.5 right-0.5 z-20 w-4 h-4 rounded-full bg-gradient-to-b from-[#FFE066] to-[#F59E0B] text-[#4A2E07] text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white animate-tut-bounce"
+                >
+                  ▼
+                </span>
+              )}
+
+              {/* Citizen signature top awning trim */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-[4px] opacity-90"
+                style={{
+                  background: ready
+                    ? 'linear-gradient(90deg, #34D982 0%, #169653 100%)'
+                    : `linear-gradient(90deg, ${citizen.fallbackColor} 0%, ${citizen.fallbackColor}cc 100%)`,
+                }}
+              />
+
               {/* Star reward corner badge */}
               <span
-                className="absolute -top-1.5 -left-1 flex items-center gap-0.5 rounded-full bg-[#F5B727] text-[#4E310B] px-1 py-0.5 text-[8px] font-extrabold leading-none shadow-xs ring-1 ring-white tabular-nums z-10"
+                className="gloss-cap absolute top-1 left-0.5 flex items-center gap-0.5 rounded-full bg-gradient-to-b from-[#FFE470] to-[#E59E16] text-[#4A2E07] px-1 py-0.5 text-[8px] font-extrabold leading-none shadow-xs ring-1 ring-white tabular-nums z-10"
                 title={`Нагорода: ${order.rewardStars} зірок пригоди`}
               >
                 <Star className="w-2 h-2 fill-current" />
                 {order.rewardStars}
               </span>
 
-              {/* Top citizen avatar */}
-              <div className="relative shrink-0">
+              {/* Signature Playducky VIP corner badge on high-value golden orders */}
+              {isHighValue && !isTutOrder && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1 right-0.5 z-10 px-1 py-0.5 rounded-full bg-gradient-to-b from-[#FF82BE] to-[#D61E76] text-white text-[6.5px] font-extrabold leading-none shadow-xs ring-1 ring-white tracking-tight"
+                >
+                  VIP
+                </span>
+              )}
+
+              {/* Top citizen avatar with vibrant glossy ring & soft ready spotlight */}
+              <div className={`relative shrink-0 ${ready ? 'animate-avatar-joy' : ''}`}>
+                {ready && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(52,217,130,0.5)_0%,rgba(52,217,130,0)_72%)]"
+                  />
+                )}
                 <CitizenAvatar
                   citizenId={order.citizenId}
                   size="sm"
-                  className={`!w-7 !h-7 ${ready ? 'ring-[#20A362]' : 'ring-white'}`}
+                  className={`relative z-[1] !w-7 !h-7 shadow-[0_2px_3px_rgba(47,30,18,0.22)] ${
+                    ready ? 'ring-[#1BA862]' : isHighValue ? 'ring-[#E8A21C]' : 'ring-white'
+                  }`}
                 />
                 {ready && (
-                  <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#20A362] text-white flex items-center justify-center shadow-xs ring-1 ring-white">
+                  <span className="absolute -top-0.5 -right-0.5 z-[2] w-3.5 h-3.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#169653] text-white flex items-center justify-center shadow-xs ring-1 ring-white">
                     <Check className="w-2 h-2 stroke-[3.5]" />
                   </span>
                 )}
               </div>
 
+              {/* Speech-bubble dashed divider + tiny centered pointer */}
+              <div aria-hidden="true" className="relative w-[84%] flex items-center justify-center my-[1.5px]">
+                <span className="w-full border-t border-dashed border-[#C7AC87]/80" />
+                <span className="absolute -top-[2.5px] w-1.5 h-1.5 rotate-45 bg-[#FFFDF8] border-t border-l border-[#C7AC87]/70" />
+              </div>
+
               {/* Requested item icon(s) */}
-              <div className="flex items-center justify-center gap-0.5 my-0.5 min-h-[30px]">
+              <div className="flex items-center justify-center gap-0.5 min-h-[30px]">
                 {order.requirements.map((req, idx) => {
                   const have = counts.get(discoveryKey(req.chainId, req.level)) ?? 0;
                   const satisfied = have >= req.count;
@@ -118,23 +252,39 @@ export function OrdersPanel({
                   return (
                     <div
                       key={idx}
-                      className={`relative flex items-center justify-center rounded-lg ${
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onInspectItem({
+                          kind: 'item',
+                          chainId: req.chainId,
+                          level: req.level,
+                        });
+                      }}
+                      className={`relative flex items-center justify-center rounded-[10px] border ${
                         isDual ? 'w-7 h-7' : 'w-8 h-8'
-                      } ${satisfied ? 'bg-[#D3F2DF]' : 'bg-[#EFE6D7]/80'}`}
-                      title={`${def.name} (рів. ${req.level})${req.count > 1 ? ` ×${req.count}` : ''}`}
+                      } ${
+                        satisfied
+                          ? 'bg-gradient-to-b from-[#E5FCEF] to-[#C2F0D6] border-[#78CFA0]'
+                          : 'bg-gradient-to-b from-[#FAF3E6] to-[#EADCC5] border-[#DFCCB0] hover:border-[#BA9766]'
+                      }`}
+                      title={`${def.name} (рів. ${req.level})${req.count > 1 ? ` ×${req.count}` : ''} — тисніть для ланцюжка`}
                     >
                       <ItemArtwork
                         kind="item"
                         chainId={req.chainId}
                         level={req.level}
-                        className="w-[88%] h-[88%]"
+                        className="w-[88%] h-[88%] drop-shadow-[0_1px_1px_rgba(47,30,18,0.2)]"
                       />
-                      <span className="absolute -bottom-0.5 -left-0.5 px-0.5 rounded bg-[#FFFDF8] text-[7px] font-extrabold text-[#4F3E30] leading-tight shadow-xs tabular-nums">
+                      <span className="absolute -bottom-0.5 -left-0.5 px-0.5 rounded-full bg-[#FFFDF8] border border-[#D4B890] text-[7px] font-extrabold text-[#4F3620] leading-tight shadow-xs tabular-nums">
                         {req.level}
                       </span>
                       {req.count > 1 && (
-                        <span className="absolute -top-1 -right-1 px-0.5 rounded bg-[#5C412E] text-white text-[7px] font-extrabold leading-tight shadow-xs tabular-nums">
-                          ×{req.count}
+                        <span
+                          className={`absolute -top-1 -right-1 px-0.5 rounded-full text-white text-[7px] font-extrabold leading-tight shadow-xs tabular-nums ring-1 ring-white ${
+                            satisfied ? 'bg-[#20A362]' : have > 0 ? 'bg-[#D9822B]' : 'bg-[#5C412E]'
+                          }`}
+                        >
+                          {have > 0 ? `${Math.min(have, req.count)}/${req.count}` : `×${req.count}`}
                         </span>
                       )}
                       {satisfied && req.count <= 1 && (
@@ -147,22 +297,33 @@ export function OrdersPanel({
                 })}
               </div>
 
-              {/* Compact reward or ready submit CTA */}
+              {/* Glossy candy-green submit CTA or cozy reward pill strip */}
               {ready ? (
-                <span className="w-full py-0.5 rounded-md bg-[#20A362] text-white text-[9px] font-display font-bold tracking-wide text-center leading-tight shadow-xs">
-                  Здати
+                <span className="gloss-cap w-full py-0.5 rounded-lg bg-gradient-to-b from-[#34D982] to-[#179654] text-white text-[9px] font-display font-extrabold tracking-wide text-center leading-tight shadow-[0_2px_0_#0F6B3B] flex items-center justify-center gap-0.5">
+                  <Check className="relative z-10 w-2.5 h-2.5 stroke-[3.5]" />
+                  <span className="relative z-10">Здати</span>
                 </span>
               ) : (
-                <div className="flex items-center justify-center gap-1 text-[9px] font-extrabold text-[#5B4B3E] tabular-nums leading-none h-[15px]">
-                  <span className="flex items-center gap-0.5">
-                    <Coins className="w-2.5 h-2.5 text-[#D9822B]" />
-                    {order.rewardCoins}
-                  </span>
-                  {order.rewardGems > 0 && (
+                <div className="w-full flex flex-col items-center gap-0.5">
+                  <div className="flex items-center justify-center gap-1 px-1.5 rounded-full bg-[#5C3D24]/8 text-[9px] font-extrabold text-[#5B412C] tabular-nums leading-none h-[15px]">
                     <span className="flex items-center gap-0.5">
-                      <Gem className="w-2.5 h-2.5 text-[#2C7BB6]" />
-                      {order.rewardGems}
+                      <Coins className="w-2.5 h-2.5 text-[#D9822B]" />
+                      {order.rewardCoins}
                     </span>
+                    {order.rewardGems > 0 && (
+                      <span className="flex items-center gap-0.5 text-[#A61C5E]">
+                        <Gem className="w-2.5 h-2.5 text-[#DB2777] fill-[#F472B6]/55" />
+                        {order.rewardGems}
+                      </span>
+                    )}
+                  </div>
+                  {partiallyReady && (
+                    <div className="w-full h-1 rounded-full bg-[#CFE5D8] overflow-hidden" aria-hidden="true">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#20A362] to-[#34D399] transition-all duration-300"
+                        style={{ width: `${Math.round(progressRatio * 100)}%` }}
+                      />
+                    </div>
                   )}
                 </div>
               )}
