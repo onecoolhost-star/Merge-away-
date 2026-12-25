@@ -19,108 +19,141 @@ function SharedDefs() {
         <stop offset="100%" stopColor="#3D2A1C" stopOpacity="0" />
       </radialGradient>
 
-      {/* Glossy top-left sheen */}
+      {/* Soft curved candy-gloss top sheen */}
       <linearGradient id="ma-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.82" />
+        <stop offset="65%" stopColor="#FFFFFF" stopOpacity="0.22" />
         <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
       </linearGradient>
 
-      {/* Rich 3D material gradients */}
+      {/* Soft inner specular highlight for medallions */}
+      <radialGradient id="ma-item-shine" cx="35%" cy="22%" r="65%">
+        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+        <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.12" />
+        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+      </radialGradient>
+
+      {/* Rich 4-stop glossy Playducky candy-enamel material gradients */}
       <linearGradient id="ma-gold" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#FFE98A" />
-        <stop offset="50%" stopColor="#F9BC2B" />
-        <stop offset="100%" stopColor="#D48413" />
+        <stop offset="0%" stopColor="#FFF6B3" />
+        <stop offset="28%" stopColor="#FFD447" />
+        <stop offset="72%" stopColor="#F09C19" />
+        <stop offset="100%" stopColor="#C46B0B" />
       </linearGradient>
       <linearGradient id="ma-crust" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#F9C97E" />
-        <stop offset="55%" stopColor="#E3973F" />
-        <stop offset="100%" stopColor="#B3651C" />
+        <stop offset="0%" stopColor="#FFE1A8" />
+        <stop offset="30%" stopColor="#F5AE52" />
+        <stop offset="75%" stopColor="#D47B24" />
+        <stop offset="100%" stopColor="#A65514" />
+      </linearGradient>
+      <linearGradient id="ma-honey" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#FFF0B8" />
+        <stop offset="32%" stopColor="#FFCA57" />
+        <stop offset="75%" stopColor="#E68A1E" />
+        <stop offset="100%" stopColor="#B8620E" />
       </linearGradient>
       <linearGradient id="ma-cream" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stopColor="#FFFFFF" />
-        <stop offset="65%" stopColor="#F7EFE0" />
-        <stop offset="100%" stopColor="#DFCFAF" />
+        <stop offset="50%" stopColor="#FFF9EC" />
+        <stop offset="85%" stopColor="#F2E2C4" />
+        <stop offset="100%" stopColor="#D8C29C" />
       </linearGradient>
       <linearGradient id="ma-pink" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#FFB8CE" />
-        <stop offset="55%" stopColor="#EE6E98" />
-        <stop offset="100%" stopColor="#C13C6B" />
+        <stop offset="0%" stopColor="#FFD6E5" />
+        <stop offset="30%" stopColor="#FF88B4" />
+        <stop offset="72%" stopColor="#E34B84" />
+        <stop offset="100%" stopColor="#B02C60" />
       </linearGradient>
       <linearGradient id="ma-red" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#FF888F" />
-        <stop offset="55%" stopColor="#DE4652" />
-        <stop offset="100%" stopColor="#A62533" />
+        <stop offset="0%" stopColor="#FFB0B5" />
+        <stop offset="28%" stopColor="#F75966" />
+        <stop offset="74%" stopColor="#D42F3E" />
+        <stop offset="100%" stopColor="#941B29" />
       </linearGradient>
       <linearGradient id="ma-green" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#86E3A0" />
-        <stop offset="55%" stopColor="#3AA862" />
-        <stop offset="100%" stopColor="#1E7341" />
+        <stop offset="0%" stopColor="#B8F7C8" />
+        <stop offset="28%" stopColor="#5CD682" />
+        <stop offset="74%" stopColor="#269E52" />
+        <stop offset="100%" stopColor="#166937" />
       </linearGradient>
       <linearGradient id="ma-blue" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#92D1FA" />
-        <stop offset="55%" stopColor="#398AD1" />
-        <stop offset="100%" stopColor="#1F5991" />
+        <stop offset="0%" stopColor="#BFE8FF" />
+        <stop offset="28%" stopColor="#54AEF2" />
+        <stop offset="74%" stopColor="#2474BF" />
+        <stop offset="100%" stopColor="#154980" />
       </linearGradient>
       <linearGradient id="ma-ice" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#ECFBFF" />
-        <stop offset="50%" stopColor="#9ADFF5" />
-        <stop offset="100%" stopColor="#4CB3D6" />
+        <stop offset="0%" stopColor="#F5FEFF" />
+        <stop offset="35%" stopColor="#B0EDFA" />
+        <stop offset="75%" stopColor="#59C4E3" />
+        <stop offset="100%" stopColor="#2B93B5" />
       </linearGradient>
       <linearGradient id="ma-wood" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#C98F5B" />
-        <stop offset="60%" stopColor="#9E6536" />
-        <stop offset="100%" stopColor="#6D401E" />
+        <stop offset="0%" stopColor="#E3A971" />
+        <stop offset="35%" stopColor="#B87A42" />
+        <stop offset="76%" stopColor="#8A5226" />
+        <stop offset="100%" stopColor="#5E3314" />
       </linearGradient>
       <linearGradient id="ma-steel" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#EDF2F7" />
-        <stop offset="50%" stopColor="#B6C3D1" />
-        <stop offset="100%" stopColor="#6D7C8E" />
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="32%" stopColor="#D6E1EB" />
+        <stop offset="70%" stopColor="#99AAB8" />
+        <stop offset="100%" stopColor="#5E6E7D" />
       </linearGradient>
       <linearGradient id="ma-slate" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#4F5D6B" />
-        <stop offset="60%" stopColor="#2E3842" />
-        <stop offset="100%" stopColor="#1A2129" />
+        <stop offset="0%" stopColor="#697987" />
+        <stop offset="38%" stopColor="#3F4B57" />
+        <stop offset="78%" stopColor="#262E38" />
+        <stop offset="100%" stopColor="#161C24" />
       </linearGradient>
       <linearGradient id="ma-coffee" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#A66A46" />
-        <stop offset="60%" stopColor="#6E3F24" />
-        <stop offset="100%" stopColor="#422211" />
+        <stop offset="0%" stopColor="#C98A61" />
+        <stop offset="30%" stopColor="#965632" />
+        <stop offset="75%" stopColor="#633219" />
+        <stop offset="100%" stopColor="#3B1A0B" />
       </linearGradient>
       <linearGradient id="ma-purple" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#D6A6F0" />
-        <stop offset="55%" stopColor="#9D5EB8" />
-        <stop offset="100%" stopColor="#6B3782" />
+        <stop offset="0%" stopColor="#EED1FF" />
+        <stop offset="30%" stopColor="#BF7BE8" />
+        <stop offset="74%" stopColor="#8B45B8" />
+        <stop offset="100%" stopColor="#5C2480" />
       </linearGradient>
       {/* Generator-specific glossy material gradients */}
       <linearGradient id="ma-brass" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFF0A8" />
-        <stop offset="45%" stopColor="#F5BA36" />
-        <stop offset="100%" stopColor="#A9640E" />
+        <stop offset="0%" stopColor="#FFF8C7" />
+        <stop offset="30%" stopColor="#FFD254" />
+        <stop offset="72%" stopColor="#DE961B" />
+        <stop offset="100%" stopColor="#9A5908" />
       </linearGradient>
       <linearGradient id="ma-wicker" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#F2BF72" />
-        <stop offset="50%" stopColor="#CF8A3E" />
-        <stop offset="100%" stopColor="#8C5119" />
+        <stop offset="0%" stopColor="#FAD593" />
+        <stop offset="34%" stopColor="#DE9B49" />
+        <stop offset="76%" stopColor="#B56E22" />
+        <stop offset="100%" stopColor="#7A4410" />
       </linearGradient>
       <linearGradient id="ma-copper" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#E69E73" />
-        <stop offset="45%" stopColor="#B8643A" />
-        <stop offset="100%" stopColor="#693118" />
+        <stop offset="0%" stopColor="#F5BD95" />
+        <stop offset="32%" stopColor="#D17B4B" />
+        <stop offset="74%" stopColor="#9C4D26" />
+        <stop offset="100%" stopColor="#5E2912" />
       </linearGradient>
       <linearGradient id="ma-screen" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#E6FBFF" />
-        <stop offset="50%" stopColor="#5ECAF2" />
-        <stop offset="100%" stopColor="#1E78B5" />
+        <stop offset="0%" stopColor="#EEFCFF" />
+        <stop offset="38%" stopColor="#7AD6F5" />
+        <stop offset="75%" stopColor="#2C96CF" />
+        <stop offset="100%" stopColor="#166094" />
       </linearGradient>
       <linearGradient id="ma-ice-deep" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#9CE6FA" />
-        <stop offset="55%" stopColor="#43A4CC" />
-        <stop offset="100%" stopColor="#1E668A" />
+        <stop offset="0%" stopColor="#B8F0FC" />
+        <stop offset="35%" stopColor="#57BFE0" />
+        <stop offset="76%" stopColor="#2782AD" />
+        <stop offset="100%" stopColor="#145373" />
       </linearGradient>
       <linearGradient id="ma-emerald" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#7DE8A3" />
-        <stop offset="50%" stopColor="#289E59" />
-        <stop offset="100%" stopColor="#126133" />
+        <stop offset="0%" stopColor="#A8F5C4" />
+        <stop offset="30%" stopColor="#3FC275" />
+        <stop offset="74%" stopColor="#1B8A4E" />
+        <stop offset="100%" stopColor="#0E5430" />
       </linearGradient>
       <radialGradient id="ma-inner-glow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor="#FFF7C2" stopOpacity="0.95" />
@@ -128,57 +161,69 @@ function SharedDefs() {
         <stop offset="100%" stopColor="#F5A623" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="ma-glow-bakery" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFE1A3" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="#D9822B" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFE6B3" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-garden" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#9EF2BC" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="#1F8A4F" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#B8F7D0" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#22C55E" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-tools" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFD3C2" stopOpacity="0.88" />
-        <stop offset="100%" stopColor="#C93B47" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFD0D4" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#EF4444" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-coffee" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#F0C7A1" stopOpacity="0.88" />
-        <stop offset="100%" stopColor="#7A4223" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#F5D9BC" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#A66238" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-football" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#94EDB8" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="#187846" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#B5F5CE" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#16A34A" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-tech" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#A6E4FF" stopOpacity="0.92" />
-        <stop offset="100%" stopColor="#1E6AA8" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#C4ECFF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-dolls" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFC7E0" stopOpacity="0.92" />
-        <stop offset="100%" stopColor="#BF3D71" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFD1E8" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#EC4899" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-penguins" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#C2F6FF" stopOpacity="0.95" />
-        <stop offset="100%" stopColor="#1E7B9E" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#C7F7FF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-art" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#E6C7FF" stopOpacity="0.94" />
-        <stop offset="100%" stopColor="#8A34CC" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#EDD1FF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#9333EA" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-music" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFD1C7" stopOpacity="0.94" />
-        <stop offset="100%" stopColor="#C94130" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFD1DF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#F43F5E" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-picnic" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#FFE1B8" stopOpacity="0.94" />
-        <stop offset="100%" stopColor="#D66914" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#FFE1C2" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#F97316" stopOpacity="0.0" />
       </radialGradient>
       <radialGradient id="ma-glow-camping" cx="50%" cy="45%" r="52%">
-        <stop offset="0%" stopColor="#B8F0E0" stopOpacity="0.94" />
-        <stop offset="100%" stopColor="#1F6959" stopOpacity="0.0" />
+        <stop offset="0%" stopColor="#C0F7ED" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#0D9488" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-coin" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#FFF5B3" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-energy" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#FFF9C4" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#EAB308" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-xp" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#CFE9FF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
       </radialGradient>
       <linearGradient id="ma-blueprint" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#EBF6FF" />
-        <stop offset="55%" stopColor="#C2E2FA" />
-        <stop offset="100%" stopColor="#89BDE8" />
+        <stop offset="0%" stopColor="#F2F9FF" />
+        <stop offset="55%" stopColor="#C2E4FC" />
+        <stop offset="100%" stopColor="#7EB9EB" />
       </linearGradient>
     </defs>
   );
@@ -188,20 +233,134 @@ function GroundShadow({ ry = 6, cy = 54, rx = 20 }: { rx?: number; ry?: number; 
   return <ellipse cx="32" cy={cy} rx={rx} ry={ry} fill="url(#ma-shadow)" />;
 }
 
-const PEDESTAL_COLORS: Partial<Record<ChainId, { ring: string; base: string; top: string }>> = {
-  bakery: { ring: '#9E5A1E', base: '#D98E38', top: '#FFF0C9' },
-  garden: { ring: '#1F6B40', base: '#3DA166', top: '#D9F7E4' },
-  tools: { ring: '#8F2933', base: '#CF4E58', top: '#FFE0E2' },
-  coffee: { ring: '#572D17', base: '#965A38', top: '#F5E1D0' },
-  football: { ring: '#145C36', base: '#2F945B', top: '#D5F7E3' },
-  tech: { ring: '#184A78', base: '#3483C4', top: '#D4ECFF' },
-  dolls: { ring: '#912D54', base: '#DB638F', top: '#FFE0EC' },
-  penguins: { ring: '#185A78', base: '#3BA3CC', top: '#DDF6FF' },
-  art: { ring: '#6A239E', base: '#A855E8', top: '#F3E3FF' },
-  music: { ring: '#9E3224', base: '#E05A47', top: '#FFE3DE' },
-  picnic: { ring: '#A6520F', base: '#E87B1E', top: '#FFEBCC' },
-  camping: { ring: '#175244', base: '#2E8C75', top: '#CCF2E8' },
+const CHAIN_STYLE: Record<
+  ChainId,
+  { accent: string; soft: string; deep: string; glow: string; sparkle: string }
+> = {
+  bakery: { accent: '#F59E0B', soft: '#FFF1CC', deep: '#9E520E', glow: '#FFE29E', sparkle: '#FFE96A' },
+  garden: { accent: '#22C55E', soft: '#D2FCE1', deep: '#145E32', glow: '#A6F5C4', sparkle: '#E0FFE8' },
+  tools: { accent: '#EF4444', soft: '#FFE0E2', deep: '#8A1D26', glow: '#FFC2C7', sparkle: '#FFE6E8' },
+  coffee: { accent: '#A66238', soft: '#F5E1CE', deep: '#4E2610', glow: '#EBC8A4', sparkle: '#FFEAC7' },
+  football: { accent: '#16A34A', soft: '#CDF7DD', deep: '#0E5A2C', glow: '#99F0B9', sparkle: '#E8FFF0' },
+  tech: { accent: '#0EA5E9', soft: '#D4F2FF', deep: '#0C4A6E', glow: '#A8E5FF', sparkle: '#E8F8FF' },
+  dolls: { accent: '#EC4899', soft: '#FFE0F0', deep: '#831843', glow: '#FFC4E2', sparkle: '#FFF0F8' },
+  penguins: { accent: '#06B6D4', soft: '#D4FAFF', deep: '#164E63', glow: '#A3F0FF', sparkle: '#F0FDFF' },
+  art: { accent: '#9333EA', soft: '#F2E0FF', deep: '#581C87', glow: '#E2BDFF', sparkle: '#FBF0FF' },
+  music: { accent: '#F43F5E', soft: '#FFE0E8', deep: '#881337', glow: '#FFC2D3', sparkle: '#FFF0F4' },
+  picnic: { accent: '#F97316', soft: '#FFEAD6', deep: '#7C2D12', glow: '#FFD1A6', sparkle: '#FFF4E0' },
+  camping: { accent: '#0D9488', soft: '#CDF7F0', deep: '#134E4A', glow: '#9BECE0', sparkle: '#E8FFFB' },
+  coin: { accent: '#F59E0B', soft: '#FFF6C2', deep: '#8C5006', glow: '#FFE785', sparkle: '#FFF9CC' },
+  energy: { accent: '#EAB308', soft: '#FFF9C9', deep: '#854D0E', glow: '#FFEF8A', sparkle: '#FFFFFF' },
+  xp: { accent: '#3B82F6', soft: '#DAEFFF', deep: '#1E3A8A', glow: '#A8D8FF', sparkle: '#F0F8FF' },
 };
+
+const PEDESTAL_COLORS: Partial<Record<ChainId, { ring: string; base: string; top: string }>> = {
+  bakery: { ring: '#9E5A1E', base: '#E89B2D', top: '#FFF3CC' },
+  garden: { ring: '#1F6B40', base: '#34AD64', top: '#D9FCE6' },
+  tools: { ring: '#8F2933', base: '#E04652', top: '#FFE0E3' },
+  coffee: { ring: '#572D17', base: '#A66238', top: '#F7E3D0' },
+  football: { ring: '#145C36', base: '#27A15B', top: '#D5FCE4' },
+  tech: { ring: '#184A78', base: '#2691D9', top: '#D6F0FF' },
+  dolls: { ring: '#912D54', base: '#E65C92', top: '#FFE0EE' },
+  penguins: { ring: '#185A78', base: '#2EA8D1', top: '#DDF9FF' },
+  art: { ring: '#6A239E', base: '#A44DE8', top: '#F4E3FF' },
+  music: { ring: '#9E3224', base: '#ED4E68', top: '#FFE3E8' },
+  picnic: { ring: '#A6520F', base: '#F07D1E', top: '#FFEDCC' },
+  camping: { ring: '#175244', base: '#209E8C', top: '#CCF7F0' },
+};
+
+function TwinkleStar({
+  x,
+  y,
+  r = 5,
+  fill = '#FFE96A',
+  stroke = S,
+}: {
+  x: number;
+  y: number;
+  r?: number;
+  fill?: string;
+  stroke?: string;
+}) {
+  const i = r * 0.34;
+  return (
+    <path
+      d={`M${x} ${y - r} L${x + i} ${y - i} L${x + r} ${y} L${x + i} ${y + i} L${x} ${y + r} L${x - i} ${y + i} L${x - r} ${y} L${x - i} ${y - i} Z`}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={Math.max(1, r * 0.24)}
+      strokeLinejoin="round"
+    />
+  );
+}
+
+function ItemStyleBackdrop({ chainId, level }: { chainId: ChainId; level: number }) {
+  const cs = CHAIN_STYLE[chainId];
+  const glowId = `url(#ma-glow-${chainId})`;
+  return (
+    <g>
+      {/* Cohesive chain-colored radial aura behind every item */}
+      <circle cx="32" cy="33" r={level >= 6 ? 31 : 28.5} fill={glowId} opacity={level >= 6 ? 0.72 : level >= 3 ? 0.56 : 0.42} />
+      {level >= 2 && (
+        <g>
+          {/* Subtle Playducky 2.5D tinted enamel cushion linking items of the same chain */}
+          <rect
+            x={level >= 6 ? 5 : 6.5}
+            y={level >= 6 ? 5.5 : 7}
+            width={level >= 6 ? 54 : 51}
+            height={level >= 6 ? 53 : 50}
+            rx={level >= 6 ? 15 : 14}
+            fill={cs.soft}
+            opacity={level >= 6 ? 0.78 : level >= 4 ? 0.62 : 0.42}
+            stroke={level >= 6 ? '#F5B82E' : cs.accent}
+            strokeWidth={level >= 6 ? 2.4 : level >= 4 ? 1.9 : 1.3}
+          />
+          {level >= 4 && (
+            <rect
+              x={level >= 6 ? 8 : 9.5}
+              y={level >= 6 ? 8.5 : 10}
+              width={level >= 6 ? 48 : 45}
+              height={level >= 6 ? 47 : 44}
+              rx={level >= 6 ? 12 : 11}
+              fill="url(#ma-item-shine)"
+              stroke={cs.accent}
+              strokeWidth={level >= 6 ? 1.4 : 0}
+              strokeOpacity="0.45"
+            />
+          )}
+        </g>
+      )}
+    </g>
+  );
+}
+
+function ItemTierSparkles({ chainId, level }: { chainId: ChainId; level: number }) {
+  if (level < 4) return null;
+  const cs = CHAIN_STYLE[chainId];
+  return (
+    <g pointerEvents="none">
+      <TwinkleStar
+        x={level >= 6 ? 53 : 52}
+        y={level >= 6 ? 11 : 12}
+        r={level >= 8 ? 5.8 : level >= 6 ? 4.8 : 3.8}
+        fill={level >= 6 ? '#FFE96A' : cs.sparkle}
+        stroke={S}
+      />
+      {level >= 6 && (
+        <TwinkleStar
+          x={11.5}
+          y={13.5}
+          r={level >= 8 ? 4.2 : 3.3}
+          fill={cs.sparkle}
+          stroke={cs.deep}
+        />
+      )}
+      {level >= 8 && (
+        <circle cx="53.5" cy="49" r="2.2" fill="#FFF7B2" stroke={cs.deep} strokeWidth="0.9" />
+      )}
+    </g>
+  );
+}
 
 function GeneratorPedestal({ chainId }: { chainId: ChainId }) {
   const glowId = `url(#ma-glow-${chainId})`;
@@ -209,19 +368,17 @@ function GeneratorPedestal({ chainId }: { chainId: ChainId }) {
   return (
     <g>
       {/* Bright soft Playducky aura */}
-      <circle cx="32" cy="33" r="32" fill={glowId} opacity="0.85" />
-      {/* Bold chunky cartoon base cushion */}
-      <ellipse cx="32" cy="56.5" rx="26.5" ry="7.2" fill={S} opacity="0.28" />
-      <ellipse cx="32" cy="54" rx="25.5" ry="6.8" fill={c.base} stroke={S} strokeWidth="2.2" />
-      <ellipse cx="32" cy="52.4" rx="21.5" ry="4.4" fill={c.top} opacity="0.72" />
-      {/* Playful golden twinkle star top-right */}
-      <path
-        d="M55 4.5 L56.8 8.8 L61 10.5 L56.8 12.2 L55 16.5 L53.2 12.2 L49 10.5 L53.2 8.8 Z"
-        fill="#FFE96A"
-        stroke={S}
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
+      <circle cx="32" cy="33" r="32" fill={glowId} opacity="0.92" />
+      {/* Bold dual-ring glossy enamel display medallion */}
+      <ellipse cx="32" cy="57.2" rx="27.2" ry="7.2" fill={S} opacity="0.32" />
+      <ellipse cx="32" cy="54.2" rx="26.2" ry="7.2" fill={c.ring} stroke={S} strokeWidth="2.3" />
+      <ellipse cx="32" cy="52.6" rx="24.2" ry="5.8" fill={c.base} stroke={c.top} strokeWidth="0.9" strokeOpacity="0.6" />
+      <ellipse cx="32" cy="51.6" rx="19.5" ry="3.8" fill={c.top} opacity="0.78" />
+      {/* Curved specular sheen on front rim */}
+      <path d="M16 55.8 Q28 58.6 42 56.2" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.55" />
+      {/* Twin playful twinkling cartoon stars */}
+      <TwinkleStar x={55} y={10.5} r={5.8} fill="#FFE96A" stroke={S} />
+      <TwinkleStar x={10} y={14} r={3.5} fill="#FFFFFF" stroke={c.ring} />
     </g>
   );
 }
@@ -665,13 +822,13 @@ function renderBakery(level: number) {
         <g>
           <GroundShadow rx={21} cy={54} />
           <circle cx="32" cy="33" r="21.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" />
-          <path d="M11.5 30.5 C11.5 17 22 12 32 12 C42 12 52.5 17 52.5 30.5 C52.5 35 49 38 46 36 C43 34 42 40 38 40 C34 40 33 36 30 38 C26 41 24 35 20 38 C16 40 11.5 36 11.5 30.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" />
-          <circle cx="32" cy="32.5" r="7" fill="#F7EFE2" stroke={S} strokeWidth="2.2" />
+          <path d="M11.5 30.5 C11.5 17 22 12 32 12 C42 12 52.5 17 52.5 30.5 C52.5 35 49 38 46 36 C43 34 42 40 38 40 C34 40 33 36 30 38 C26 41 24 35 20 38 C16 40 11.5 36 11.5 30.5 Z" fill="url(#ma-honey)" stroke={S} strokeWidth="2.2" />
+          <circle cx="32" cy="32.5" r="7" fill="#FFF7E2" stroke={S} strokeWidth="2.2" />
           <ellipse cx="22" cy="19" rx="7" ry="3" fill="url(#ma-gloss)" transform="rotate(-22 22 19)" />
-          <rect x="20" y="21" width="5.5" height="2.6" rx="1.3" transform="rotate(25 20 21)" fill="#FFE066" />
-          <rect x="36" y="19" width="5.5" height="2.6" rx="1.3" transform="rotate(-20 36 19)" fill="#7AD4B4" />
-          <rect x="42" y="27" width="5.5" height="2.6" rx="1.3" transform="rotate(35 42 27)" fill="#FFFFFF" />
-          <rect x="16" y="30" width="5.5" height="2.6" rx="1.3" transform="rotate(-30 16 30)" fill="#8FC5F5" />
+          <rect x="20" y="21" width="5.5" height="2.6" rx="1.3" transform="rotate(25 20 21)" fill="#FFF3B0" />
+          <rect x="36" y="19" width="5.5" height="2.6" rx="1.3" transform="rotate(-20 36 19)" fill="#FFFFFF" />
+          <rect x="42" y="27" width="5.5" height="2.6" rx="1.3" transform="rotate(35 42 27)" fill="#A65514" />
+          <rect x="16" y="30" width="5.5" height="2.6" rx="1.3" transform="rotate(-30 16 30)" fill="#FFF8D6" />
         </g>
       );
     case 6:
@@ -683,20 +840,21 @@ function renderBakery(level: number) {
           <line x1="32" y1="34" x2="32" y2="52" stroke="#8C531E" strokeWidth="1.7" />
           <line x1="40" y1="34" x2="38" y2="52" stroke="#8C531E" strokeWidth="1.7" />
           <path d="M12.5 33 C10.5 25.5 17 21.5 22 23.5 C22 16 30 13 35 17 C40 15 47.5 19.5 46.5 25.5 C51.5 24.5 54.5 31 50.5 35 H13.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-          <circle cx="32" cy="13.5" r="5.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.1" />
+          <path d="M19 26 Q32 32 45 26" stroke="#F59E0B" strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.65" />
+          <circle cx="32" cy="13.5" r="5.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
           <ellipse cx="30" cy="11.5" rx="2" ry="1.4" fill="#FFFFFF" opacity="0.85" />
-          <path d="M33 9 C36.5 5 41 5 42.5 7.5" stroke="#22804B" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+          <path d="M33 9 C36.5 5 41 5 42.5 7.5" stroke="#9E520E" strokeWidth="2.2" strokeLinecap="round" fill="none" />
         </g>
       );
     case 7:
       return (
         <g>
           <GroundShadow rx={23} cy={53} />
-          <ellipse cx="32" cy="49" rx="23" ry="6" fill="url(#ma-steel)" stroke={S} strokeWidth="2" />
+          <ellipse cx="32" cy="49" rx="23" ry="6" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
           <path d="M11 45 L46 25 L54 45 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-          <path d="M11 36 L47 22 L50 29 L11 42 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="1.7" />
+          <path d="M11 36 L47 22 L50 29 L11 42 Z" fill="url(#ma-honey)" stroke={S} strokeWidth="1.7" />
           <path d="M11 45 L11 31 L45 18 L50 27 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-          <circle cx="34" cy="18.5" r="6" fill="url(#ma-red)" stroke={S} strokeWidth="2.1" />
+          <circle cx="34" cy="18.5" r="6" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
           <ellipse cx="32" cy="16.5" rx="2.2" ry="1.4" fill="#FFFFFF" opacity="0.85" />
         </g>
       );
@@ -705,14 +863,14 @@ function renderBakery(level: number) {
       return (
         <g>
           <GroundShadow rx={25} cy={55} />
-          <ellipse cx="32" cy="52" rx="24.5" ry="5.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2" />
-          <rect x="10" y="34" width="44" height="17" rx="3.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.3" />
+          <ellipse cx="32" cy="52" rx="24.5" ry="5.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <rect x="10" y="34" width="44" height="17" rx="3.5" fill="url(#ma-honey)" stroke={S} strokeWidth="2.3" />
           <path d="M10 36 Q15.5 42 21 36 T32 36 T43 36 T54 36 V34 H10 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.6" />
           <rect x="16" y="21" width="32" height="14" rx="3.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
           <path d="M16 24 Q21.5 29 27 24 T38 24 T48 24 V21 H16 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.4" />
-          <circle cx="21.5" cy="19.5" r="3.6" fill="url(#ma-red)" stroke={S} strokeWidth="1.6" />
-          <circle cx="42.5" cy="19.5" r="3.6" fill="url(#ma-red)" stroke={S} strokeWidth="1.6" />
-          <rect x="29.8" y="9" width="4.4" height="12" rx="1.2" fill="url(#ma-blue)" stroke={S} strokeWidth="1.7" />
+          <circle cx="21.5" cy="19.5" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <circle cx="42.5" cy="19.5" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <rect x="29.8" y="9" width="4.4" height="12" rx="1.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
           <path d="M32 2 C35.5 5.5 35.5 10 32 10 C28.5 10 28.5 5.5 32 2 Z" fill="url(#ma-gold)" stroke="#C2740A" strokeWidth="1.3" />
         </g>
       );
@@ -747,20 +905,21 @@ function renderGarden(level: number) {
       return (
         <g>
           <GroundShadow rx={14} cy={55} />
-          <path d="M32 54 V30" stroke="#22804B" strokeWidth="4.2" strokeLinecap="round" />
-          <path d="M32 44 C21 44 18 37 22 34.5 C25.5 33 31 39 32 44 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2" />
+          <path d="M32 54 V30" stroke="#1E7341" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M32 44 C21 44 18 37 22 34.5 C25.5 33 31 39 32 44 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2" />
           <path d="M32 46 C43 46 46 39 42 36.5 C38.5 35 33 41 32 46 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2" />
-          <path d="M32 12 C22 20 21 31 32 35 C43 31 42 20 32 12 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.3" />
-          <ellipse cx="28" cy="21" rx="3" ry="5" fill="url(#ma-gloss)" transform="rotate(14 28 21)" />
+          <path d="M32 12 C22 20 21 31 32 35 C43 31 42 20 32 12 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" />
+          <circle cx="32" cy="24" r="4.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" />
+          <ellipse cx="28" cy="20" rx="2.6" ry="4.6" fill="url(#ma-gloss)" transform="rotate(14 28 20)" />
         </g>
       );
     case 4:
       return (
         <g>
           <GroundShadow rx={15} cy={55} />
-          <path d="M32 36 V54" stroke="#22804B" strokeWidth="4" strokeLinecap="round" />
+          <path d="M32 36 V54" stroke="#1E7341" strokeWidth="4" strokeLinecap="round" />
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-            <ellipse key={deg} cx="32" cy="17" rx="5" ry="9.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" transform={`rotate(${deg} 32 28)`} />
+            <ellipse key={deg} cx="32" cy="17" rx="5" ry="9.2" fill="#E8FFF0" stroke={S} strokeWidth="1.9" transform={`rotate(${deg} 32 28)`} />
           ))}
           <circle cx="32" cy="28" r="7.8" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
           <ellipse cx="29.5" cy="25.5" rx="2.8" ry="1.8" fill="#FFFFFF" opacity="0.7" />
@@ -770,10 +929,11 @@ function renderGarden(level: number) {
       return (
         <g>
           <GroundShadow rx={16} cy={55} />
-          <path d="M32 34 V54" stroke="#22804B" strokeWidth="4.2" strokeLinecap="round" />
-          <path d="M31 50 C18 46 14 34 21 29 C26.5 32.5 29 41 31 50 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
-          <path d="M33 50 C46 46 50 34 43 29 C37.5 32.5 35 41 33 50 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
-          <path d="M18.5 19.5 C17.5 32 22.5 36.5 32 36.5 C41.5 36.5 46.5 32 45.5 19.5 L38 25 L32 11 L26 25 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M32 34 V54" stroke="#1E7341" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M31 50 C18 46 14 34 21 29 C26.5 32.5 29 41 31 50 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" />
+          <path d="M33 50 C46 46 50 34 43 29 C37.5 32.5 35 41 33 50 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" />
+          <path d="M18.5 19.5 C17.5 32 22.5 36.5 32 36.5 C41.5 36.5 46.5 32 45.5 19.5 L38 25 L32 11 L26 25 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <circle cx="32" cy="27" r="4" fill="url(#ma-gold)" />
           <ellipse cx="26" cy="23" rx="2.5" ry="5" fill="url(#ma-gloss)" transform="rotate(-12 26 23)" />
         </g>
       );
@@ -781,12 +941,13 @@ function renderGarden(level: number) {
       return (
         <g>
           <GroundShadow rx={16} cy={55} />
-          <path d="M32 36 V55" stroke="#22804B" strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M32 36 V55" stroke="#1E7341" strokeWidth="4.4" strokeLinecap="round" />
+          <path d="M32 50 C20 48 16 39 22 36 C27 38 30 43 32 50 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2" />
           {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
             <ellipse key={deg} cx="32" cy="14.5" rx="4.4" ry="9.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" transform={`rotate(${deg} 32 28)`} />
           ))}
-          <circle cx="32" cy="28" r="9.8" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.2" />
-          <ellipse cx="29" cy="24.5" rx="3.2" ry="1.8" fill="#FFFFFF" opacity="0.35" />
+          <circle cx="32" cy="28" r="9.8" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
+          <ellipse cx="29" cy="24.5" rx="3.2" ry="1.8" fill="#FFFFFF" opacity="0.45" />
         </g>
       );
     case 7:
@@ -794,11 +955,12 @@ function renderGarden(level: number) {
         <g>
           <GroundShadow rx={16} cy={55} />
           <path d="M17 28 L32 54 L47 28 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-          <path d="M22.5 40 H41.5" stroke="url(#ma-red)" strokeWidth="3.5" strokeLinecap="round" />
-          <circle cx="21.5" cy="24" r="7.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.1" />
-          <circle cx="42.5" cy="24" r="7.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
-          <circle cx="32" cy="17.5" r="8.5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.1" />
-          <circle cx="32" cy="29" r="6.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <path d="M22.5 40 H41.5" stroke="url(#ma-emerald)" strokeWidth="3.8" strokeLinecap="round" />
+          <circle cx="21.5" cy="24" r="7.5" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
+          <circle cx="42.5" cy="24" r="7.5" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" />
+          <circle cx="32" cy="17.5" r="8.5" fill="#E8FFF0" stroke={S} strokeWidth="2.1" />
+          <circle cx="32" cy="17.5" r="3.4" fill="url(#ma-gold)" />
+          <circle cx="32" cy="29" r="6.2" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
         </g>
       );
     case 8:
@@ -806,14 +968,14 @@ function renderGarden(level: number) {
       return (
         <g>
           <GroundShadow rx={17} cy={55} />
-          <path d="M20 40 H44 L39.5 54 H24.5 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-          <rect x="18" y="37.5" width="28" height="5.5" rx="2.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.1" />
-          <path d="M32 37.5 C32 29 28 24 32 17" stroke="#22804B" strokeWidth="3.5" fill="none" />
-          <ellipse cx="21" cy="23" rx="8.5" ry="6.2" transform="rotate(-20 21 23)" fill="url(#ma-purple)" stroke={S} strokeWidth="2.1" />
-          <ellipse cx="43" cy="23" rx="8.5" ry="6.2" transform="rotate(20 43 23)" fill="url(#ma-purple)" stroke={S} strokeWidth="2.1" />
-          <ellipse cx="32" cy="13.5" rx="7" ry="8.5" fill="url(#ma-purple)" stroke={S} strokeWidth="2.1" />
-          <ellipse cx="26.5" cy="30" rx="5.8" ry="6.2" transform="rotate(15 26.5 30)" fill="url(#ma-purple)" stroke={S} strokeWidth="2" />
-          <ellipse cx="37.5" cy="30" rx="5.8" ry="6.2" transform="rotate(-15 37.5 30)" fill="url(#ma-purple)" stroke={S} strokeWidth="2" />
+          <path d="M20 40 H44 L39.5 54 H24.5 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <rect x="18" y="37.5" width="28" height="5.5" rx="2.5" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
+          <path d="M32 37.5 C32 29 28 24 32 17" stroke="#1E7341" strokeWidth="3.5" fill="none" />
+          <ellipse cx="21" cy="23" rx="8.5" ry="6.2" transform="rotate(-20 21 23)" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="43" cy="23" rx="8.5" ry="6.2" transform="rotate(20 43 23)" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="32" cy="13.5" rx="7" ry="8.5" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="26.5" cy="30" rx="5.8" ry="6.2" transform="rotate(15 26.5 30)" fill="#E8FFF0" stroke={S} strokeWidth="2" />
+          <ellipse cx="37.5" cy="30" rx="5.8" ry="6.2" transform="rotate(-15 37.5 30)" fill="#E8FFF0" stroke={S} strokeWidth="2" />
           <circle cx="32" cy="23" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
         </g>
       );
@@ -863,7 +1025,8 @@ function renderTools(level: number) {
         <g>
           <GroundShadow rx={19} cy={53} />
           <g transform="rotate(-38 32 31)">
-            <rect x="27.5" y="22.5" width="9" height="32" rx="4" fill="url(#ma-wood)" stroke={S} strokeWidth="2.3" />
+            <rect x="27.5" y="22.5" width="9" height="32" rx="4" fill="url(#ma-red)" stroke={S} strokeWidth="2.3" />
+            <rect x="27.5" y="42" width="9" height="12.5" rx="4" fill="url(#ma-slate)" stroke={S} strokeWidth="1.8" opacity="0.7" />
             <path d="M15 13 H43 C47 13 49 17 49 21.5 L42.5 19.5 L40.5 24 H15 Z" fill="url(#ma-steel)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
             <rect x="12" y="12" width="7.5" height="13" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.1" />
             <line x1="21" y1="16" x2="38" y2="16" stroke="#FFFFFF" strokeWidth="2" opacity="0.7" strokeLinecap="round" />
@@ -876,10 +1039,11 @@ function renderTools(level: number) {
           <GroundShadow rx={19} cy={53} />
           <g transform="rotate(-40 32 31)">
             <rect x="26.5" y="20" width="11" height="23" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
+            <rect x="27.5" y="27" width="9" height="10" rx="1.5" fill="url(#ma-red)" stroke={S} strokeWidth="1.4" />
             <path d="M21 14 C21 7.5 43 7.5 43 14 C43 20.5 37.5 24.5 32 24.5 C26.5 24.5 21 20.5 21 14 Z" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
-            <rect x="28.5" y="6.5" width="7" height="9.5" fill="#F5EFE4" />
+            <rect x="28.5" y="6.5" width="7" height="9.5" fill="#FFE0E2" />
             <circle cx="32" cy="48" r="8.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
-            <circle cx="32" cy="48" r="3.6" fill="#F5EFE4" stroke={S} strokeWidth="1.8" />
+            <circle cx="32" cy="48" r="3.6" fill="#FFE0E2" stroke={S} strokeWidth="1.8" />
           </g>
         </g>
       );
@@ -888,8 +1052,8 @@ function renderTools(level: number) {
         <g>
           <GroundShadow rx={22} cy={52} />
           <path d="M12 24 L55 13 L55 27 L49.5 25 L46.5 30.5 L41 27 L38 33 L33 30 L30 35.5 L25 32 L22 37.5 L12 37.5 Z" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M8 21.5 H21 C24.5 21.5 26.5 25 25.5 29 L22 45.5 C21 49.5 18 50.5 14 49.5 L9 48 C6 47 6 44 7 40 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <rect x="11" y="29.5" width="7" height="12.5" rx="3.2" fill="#F5EFE4" stroke={S} strokeWidth="2" />
+          <path d="M8 21.5 H21 C24.5 21.5 26.5 25 25.5 29 L22 45.5 C21 49.5 18 50.5 14 49.5 L9 48 C6 47 6 44 7 40 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <rect x="11" y="29.5" width="7" height="12.5" rx="3.2" fill="#FFE0E2" stroke={S} strokeWidth="2" />
         </g>
       );
     case 7:
@@ -898,8 +1062,8 @@ function renderTools(level: number) {
           <GroundShadow rx={20} cy={55} />
           <path d="M46 25 H57.5" stroke="url(#ma-steel)" strokeWidth="4" strokeLinecap="round" />
           <rect x="38" y="19.5" width="9.5" height="11" rx="2.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
-          <rect x="9" y="15.5" width="30" height="19" rx="6.5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" />
-          <path d="M16.5 34.5 H28 L25 49.5 H14.5 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <rect x="9" y="15.5" width="30" height="19" rx="6.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <path d="M16.5 34.5 H28 L25 49.5 H14.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
           <rect x="10.5" y="48" width="18.5" height="7.5" rx="2.8" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
           <circle cx="29" cy="25" r="3.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
           <path d="M14 20 H26" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
@@ -910,9 +1074,9 @@ function renderTools(level: number) {
       return (
         <g>
           <GroundShadow rx={23} cy={55} />
-          <rect x="9" y="16" width="46" height="36.5" rx="5.5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" />
+          <rect x="9" y="16" width="46" height="36.5" rx="5.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
           <rect x="13.5" y="20.5" width="37" height="27.5" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="1.8" opacity="0.22" />
-          <path d="M22 16 V10.5 H42 V16" fill="none" stroke="url(#ma-gold)" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M22 16 V10.5 H42 V16" fill="none" stroke="url(#ma-brass)" strokeWidth="4.5" strokeLinecap="round" />
           <path d="M22 40 L40 23" stroke="url(#ma-steel)" strokeWidth="5" strokeLinecap="round" />
           <path d="M23 24 L41 41" stroke="url(#ma-gold)" strokeWidth="5" strokeLinecap="round" />
           <circle cx="32" cy="32" r="5.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
@@ -950,18 +1114,19 @@ function renderCoffee(level: number) {
         <g>
           <GroundShadow rx={22} cy={53} />
           <ellipse cx="32" cy="50" rx="21.5" ry="5.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
-          <path d="M45 29.5 C52.5 29.5 52.5 42 44 43" fill="none" stroke="url(#ma-cream)" strokeWidth="4.5" />
-          <path d="M14.5 23.5 H49.5 C49.5 41.5 42 48.5 32 48.5 C22 48.5 14.5 41.5 14.5 23.5 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" />
+          <path d="M45 29.5 C52.5 29.5 52.5 42 44 43" fill="none" stroke="url(#ma-crust)" strokeWidth="4.5" />
+          <path d="M14.5 23.5 H49.5 C49.5 41.5 42 48.5 32 48.5 C22 48.5 14.5 41.5 14.5 23.5 Z" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.3" />
           <ellipse cx="32" cy="23.5" rx="17.5" ry="5.8" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
-          <circle cx="32" cy="23.5" r="3.4" fill="#B57B4C" opacity="0.7" />
+          <circle cx="32" cy="23.5" r="3.4" fill="#965632" opacity="0.8" />
         </g>
       );
     case 4:
       return (
         <g>
           <GroundShadow rx={21} cy={53} />
-          <path d="M46 28 C53.5 28 53.5 41 45 42" fill="none" stroke="url(#ma-crust)" strokeWidth="4.8" />
+          <path d="M46 28 C53.5 28 53.5 41 45 42" fill="none" stroke="url(#ma-coffee)" strokeWidth="4.8" />
           <path d="M13.5 21.5 H50.5 C50.5 42 43 50.5 32 50.5 C21 50.5 13.5 42 13.5 21.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.4" />
+          <path d="M15 34 H49 L46 43 H18 Z" fill="url(#ma-crust)" opacity="0.85" />
           <ellipse cx="32" cy="21.5" rx="18.5" ry="6.8" fill="url(#ma-coffee)" stroke={S} strokeWidth="2" />
           <path d="M32 25 C26.5 22 26.5 17.5 30 17.5 C31.5 17.5 32 19 32 19 C32 19 32.5 17.5 34 17.5 C37.5 17.5 37.5 22 32 25 Z" fill="#FFFFFF" />
         </g>
@@ -970,10 +1135,10 @@ function renderCoffee(level: number) {
       return (
         <g>
           <GroundShadow rx={17} cy={54} />
-          <line x1="37" y1="7" x2="32" y2="28" stroke="#22804B" strokeWidth="4.2" strokeLinecap="round" />
-          <path d="M17.5 22 H46.5 L42.5 52.5 H21.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <ellipse cx="32" cy="22" rx="14.5" ry="4.6" fill="#FFE0EA" stroke={S} strokeWidth="2" />
-          <circle cx="23.5" cy="18.5" r="5.5" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" />
+          <line x1="37" y1="7" x2="32" y2="28" stroke="#633219" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M17.5 22 H46.5 L42.5 52.5 H21.5 Z" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <ellipse cx="32" cy="22" rx="14.5" ry="4.6" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <circle cx="23.5" cy="18.5" r="5.5" fill="url(#ma-copper)" stroke={S} strokeWidth="1.9" />
           <line x1="25" y1="29" x2="27" y2="47" stroke="url(#ma-gloss)" strokeWidth="3.2" strokeLinecap="round" />
         </g>
       );
@@ -981,23 +1146,23 @@ function renderCoffee(level: number) {
       return (
         <g>
           <GroundShadow rx={17} cy={54} />
-          <line x1="38.5" y1="7.5" x2="33" y2="30" stroke="#DE4652" strokeWidth="3.8" strokeLinecap="round" />
-          <path d="M17.5 19.5 H46.5 L43 52.5 H21 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <ellipse cx="32" cy="19.5" rx="14.5" ry="4.2" fill="#FFF7CC" stroke={S} strokeWidth="2" />
-          <circle cx="44.5" cy="19" r="8" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
-          <circle cx="44.5" cy="19" r="4.8" fill="#FFF4B8" />
-          <rect x="24" y="30" width="7.5" height="7.5" rx="2" transform="rotate(15 24 30)" fill="#FFFFFF" opacity="0.72" />
+          <line x1="38.5" y1="7.5" x2="33" y2="30" stroke="#4E2610" strokeWidth="3.8" strokeLinecap="round" />
+          <path d="M17.5 19.5 H46.5 L43 52.5 H21 Z" fill="url(#ma-copper)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <ellipse cx="32" cy="19.5" rx="14.5" ry="4.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <circle cx="44.5" cy="19" r="8" fill="url(#ma-crust)" stroke={S} strokeWidth="2.1" />
+          <circle cx="44.5" cy="19" r="4.8" fill="#FFF3DC" />
+          <rect x="24" y="30" width="7.5" height="7.5" rx="2" transform="rotate(15 24 30)" fill="#FFF5E6" opacity="0.78" />
         </g>
       );
     case 7:
       return (
         <g>
           <GroundShadow rx={20} cy={54} />
-          <path d="M46 31 C53.5 31 53.5 43.5 44 43.5" fill="none" stroke="url(#ma-red)" strokeWidth="4.8" />
-          <rect x="13.5" y="25" width="35" height="27.5" rx="5.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <path d="M46 31 C53.5 31 53.5 43.5 44 43.5" fill="none" stroke="url(#ma-coffee)" strokeWidth="4.8" />
+          <rect x="13.5" y="25" width="35" height="27.5" rx="5.5" fill="url(#ma-copper)" stroke={S} strokeWidth="2.4" />
           <path d="M14.5 25 C14.5 14 24 11 32 11 C40 11 49.5 14 49.5 25 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.2" />
-          <rect x="23" y="18" width="7.5" height="6.5" rx="2" fill="#FFFFFF" stroke={S} strokeWidth="1.5" />
-          <rect x="33" y="17" width="7.5" height="6.5" rx="2" fill="#FFFFFF" stroke={S} strokeWidth="1.5" />
+          <rect x="23" y="18" width="7.5" height="6.5" rx="2" fill="#FFF8EE" stroke="#965632" strokeWidth="1.5" />
+          <rect x="33" y="17" width="7.5" height="6.5" rx="2" fill="#FFF8EE" stroke="#965632" strokeWidth="1.5" />
           <path d="M18 32 H25" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       );
@@ -1006,13 +1171,14 @@ function renderCoffee(level: number) {
       return (
         <g>
           <GroundShadow rx={16} cy={55} />
-          <ellipse cx="32" cy="52" rx="13.5" ry="3.8" fill="url(#ma-steel)" stroke={S} strokeWidth="2" />
-          <line x1="32" y1="36" x2="32" y2="51.5" stroke="url(#ma-steel)" strokeWidth="4.8" />
-          <path d="M12.5 17.5 H51.5 L32 39.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <line x1="37.5" y1="9" x2="32" y2="23" stroke="#22804B" strokeWidth="3.2" strokeLinecap="round" />
-          <circle cx="19" cy="14.5" r="5.4" fill="url(#ma-green)" stroke={S} strokeWidth="1.9" />
-          <circle cx="43.5" cy="15.5" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
-          <circle cx="32" cy="24.5" r="3.8" fill="url(#ma-purple)" stroke={S} strokeWidth="1.6" />
+          <ellipse cx="32" cy="52" rx="13.5" ry="3.8" fill="url(#ma-crust)" stroke={S} strokeWidth="2" />
+          <line x1="32" y1="36" x2="32" y2="51.5" stroke="url(#ma-brass)" strokeWidth="4.8" />
+          <path d="M12.5 17.5 H51.5 L32 39.5 Z" fill="url(#ma-coffee)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M16 17.5 H48 L41 24 H23 Z" fill="url(#ma-cream)" opacity="0.88" />
+          <line x1="37.5" y1="9" x2="32" y2="23" stroke="#633219" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="24" cy="18" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
+          <circle cx="32" cy="16.5" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
+          <circle cx="40" cy="18" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
         </g>
       );
   }
@@ -1036,9 +1202,9 @@ function renderFootball(level: number) {
       return (
         <g>
           <GroundShadow rx={16} cy={53} />
-          <path d="M21 13 C26.5 10 37.5 10 43 13 L41 46.5 C37.5 51.5 26.5 51.5 23 46.5 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M21 13 C26.5 10 37.5 10 43 13 L41 46.5 C37.5 51.5 26.5 51.5 23 46.5 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
           <path d="M25 17 H39 L37 43 C34 46 30 46 27 43 Z" fill="url(#ma-gloss)" opacity="0.6" />
-          <rect x="17.5" y="22.5" width="29" height="4.8" rx="2.4" fill="url(#ma-slate)" stroke={S} strokeWidth="1.8" />
+          <rect x="17.5" y="22.5" width="29" height="4.8" rx="2.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
           <rect x="18.5" y="36" width="27" height="4.8" rx="2.4" fill="url(#ma-slate)" stroke={S} strokeWidth="1.8" />
         </g>
       );
@@ -1046,9 +1212,9 @@ function renderFootball(level: number) {
       return (
         <g>
           <GroundShadow rx={24} cy={54} />
-          <path d="M11 23 L25 21 L33 34 L51 38 C55 39 55.5 46.5 51.5 48.5 H11 C8 48.5 8 43 9.5 38 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M11 23 L25 21 L33 34 L51 38 C55 39 55.5 46.5 51.5 48.5 H11 C8 48.5 8 43 9.5 38 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
           <path d="M22.5 31.5 L36.5 42" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" />
-          <path d="M17.5 35 L29 44" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+          <path d="M17.5 35 L29 44" stroke="#FFE96A" strokeWidth="3" strokeLinecap="round" />
           <rect x="9" y="45" width="46" height="5.2" rx="2.2" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
           <rect x="13" y="50" width="4.5" height="4" rx="1" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" />
           <rect x="26" y="50" width="4.5" height="4" rx="1" fill="url(#ma-steel)" stroke={S} strokeWidth="1.4" />
@@ -1059,7 +1225,7 @@ function renderFootball(level: number) {
       return (
         <g>
           <GroundShadow rx={20} cy={54} />
-          <path d="M22 13 L9 21.5 L14.5 32.5 L20.5 28 V52.5 H43.5 V28 L49.5 32.5 L55 21.5 L42 13 L36 17.5 C34 21 30 21 28 17.5 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M22 13 L9 21.5 L14.5 32.5 L20.5 28 V52.5 H43.5 V28 L49.5 32.5 L55 21.5 L42 13 L36 17.5 C34 21 30 21 28 17.5 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
           <path d="M28 17.5 C30 22 34 22 36 17.5" fill="none" stroke="url(#ma-gold)" strokeWidth="3.2" />
           <path d="M20.5 28 L14.5 32.5 M43.5 28 L49.5 32.5" stroke="url(#ma-gold)" strokeWidth="2.8" />
           <text x="32" y="42.5" textAnchor="middle" fontSize="19" fontWeight="800" fill="#FFFFFF" fontFamily="Rubik, sans-serif">
@@ -1160,7 +1326,7 @@ function renderTech(level: number) {
           ))}
           <rect x="12.5" y="39.5" width="7.2" height="4.8" rx="1.2" fill="url(#ma-blue)" stroke={S} strokeWidth="1.2" />
           <rect x="21.5" y="39.5" width="21" height="4.8" rx="1.2" fill="url(#ma-cream)" stroke="#6D7C8E" strokeWidth="1.2" />
-          <rect x="44.5" y="39.5" width="7.2" height="4.8" rx="1.2" fill="url(#ma-pink)" stroke={S} strokeWidth="1.2" />
+          <rect x="44.5" y="39.5" width="7.2" height="4.8" rx="1.2" fill="url(#ma-ice)" stroke={S} strokeWidth="1.2" />
         </g>
       );
     case 4:
@@ -1193,9 +1359,9 @@ function renderTech(level: number) {
           <GroundShadow rx={18} cy={56} />
           <rect x="13.5" y="8.5" width="37" height="47" rx="5.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
           <rect x="17.5" y="13.5" width="29" height="34.5" rx="2.2" fill="url(#ma-ice)" />
-          <rect x="20.5" y="17.5" width="10" height="10" rx="2.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <rect x="33.5" y="17.5" width="10" height="10" rx="2.5" fill="url(#ma-pink)" stroke={S} strokeWidth="1.2" />
-          <rect x="20.5" y="30.5" width="10" height="10" rx="2.5" fill="url(#ma-green)" stroke={S} strokeWidth="1.2" />
+          <rect x="20.5" y="17.5" width="10" height="10" rx="2.5" fill="url(#ma-blue)" stroke={S} strokeWidth="1.2" />
+          <rect x="33.5" y="17.5" width="10" height="10" rx="2.5" fill="url(#ma-screen)" stroke={S} strokeWidth="1.2" />
+          <rect x="20.5" y="30.5" width="10" height="10" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="1.2" />
           <rect x="33.5" y="30.5" width="10" height="10" rx="2.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.2" />
           <circle cx="32" cy="51.8" r="2" fill="#DCE3EB" />
         </g>
@@ -1218,7 +1384,7 @@ function renderTech(level: number) {
           <GroundShadow rx={27} cy={56} />
           <rect x="40" y="12.5" width="17.5" height="40" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.3" />
           <circle cx="48.8" cy="24" r="5.2" fill="url(#ma-ice)" stroke="#FFFFFF" strokeWidth="1.3" />
-          <circle cx="48.8" cy="39" r="5.2" fill="url(#ma-pink)" stroke="#FFFFFF" strokeWidth="1.3" />
+          <circle cx="48.8" cy="39" r="5.2" fill="url(#ma-blue)" stroke="#FFFFFF" strokeWidth="1.3" />
           <rect x="5.5" y="15.5" width="32.5" height="24.5" rx="3.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.3" />
           <rect x="8.5" y="18.5" width="26.5" height="18.5" rx="1.8" fill="#1D2D44" />
           <path d="M11.5 31.5 L18 24 L24 29 L31.5 21.5" stroke="#5CE1E6" strokeWidth="2.5" fill="none" strokeLinecap="round" />
@@ -1278,7 +1444,7 @@ function renderDolls(level: number) {
       return (
         <g>
           <GroundShadow rx={19} cy={55} />
-          <path d="M18.5 30 H45.5 L50.5 52.5 H13.5 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M18.5 30 H45.5 L50.5 52.5 H13.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
           <circle cx="32" cy="20" r="11.2" fill="#FCE0C4" stroke={S} strokeWidth="2.2" />
           <path d="M21 19 C22 9.5 42 9.5 43 19 C38 14 26 14 21 19 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="1.9" />
           <path d="M32 10 L24 4.5 L25.5 13 Z M32 10 L40 4.5 L38.5 13 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="1.7" strokeLinejoin="round" />
@@ -1320,8 +1486,8 @@ function renderDolls(level: number) {
           <GroundShadow rx={22} cy={56} />
           <polygon points="7.5,28 32,8.5 56.5,28" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
           <rect x="12.5" y="28" width="39" height="26.5" rx="2.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.4" />
-          <rect x="17.5" y="33" width="9.5" height="9.5" rx="1.8" fill="url(#ma-ice)" stroke={S} strokeWidth="1.9" />
-          <rect x="37" y="33" width="9.5" height="9.5" rx="1.8" fill="url(#ma-ice)" stroke={S} strokeWidth="1.9" />
+          <rect x="17.5" y="33" width="9.5" height="9.5" rx="1.8" fill="#FFD8E8" stroke={S} strokeWidth="1.9" />
+          <rect x="37" y="33" width="9.5" height="9.5" rx="1.8" fill="#FFD8E8" stroke={S} strokeWidth="1.9" />
           <path d="M27 54.5 V42 C27 38 37 38 37 42 V54.5 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2" />
           <circle cx="32" cy="20" r="4.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
         </g>
@@ -1331,13 +1497,13 @@ function renderDolls(level: number) {
       return (
         <g>
           <GroundShadow rx={26} cy={56} />
-          <rect x="7.5" y="12.5" width="49" height="40.5" rx="4.5" fill="url(#ma-purple)" stroke={S} strokeWidth="2.4" />
-          <rect x="12.5" y="17.5" width="39" height="28.5" rx="2.2" fill="#2A1F33" />
-          <path d="M12.5 17.5 H26 C20 28 22 38 12.5 46 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" />
-          <path d="M51.5 17.5 H38 C44 28 42 38 51.5 46 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" />
+          <rect x="7.5" y="12.5" width="49" height="40.5" rx="4.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.4" />
+          <rect x="12.5" y="17.5" width="39" height="28.5" rx="2.2" fill="#4D1A35" />
+          <path d="M12.5 17.5 H26 C20 28 22 38 12.5 46 Z" fill="#FFB0CC" stroke={S} strokeWidth="1.9" />
+          <path d="M51.5 17.5 H38 C44 28 42 38 51.5 46 Z" fill="#FFB0CC" stroke={S} strokeWidth="1.9" />
           <circle cx="32" cy="33.5" r="6.5" fill="#FCE0C4" stroke={S} strokeWidth="1.7" />
           <path d="M26.5 46 C26.5 39.5 37.5 39.5 37.5 46 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
-          <rect x="5.5" y="47" width="53" height="7.5" rx="2.8" fill="url(#ma-wood)" stroke={S} strokeWidth="2.2" />
+          <rect x="5.5" y="47" width="53" height="7.5" rx="2.8" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" />
         </g>
       );
   }
@@ -1386,8 +1552,8 @@ function renderPenguins(level: number) {
           <ellipse cx="40" cy="52" rx="6.2" ry="3.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
           <ellipse cx="32" cy="33" rx="16.5" ry="20.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
           <ellipse cx="32" cy="38.5" rx="10.8" ry="13.2" fill="url(#ma-cream)" />
-          <rect x="18.5" y="29" width="27" height="6.8" rx="3.4" fill="url(#ma-red)" stroke={S} strokeWidth="2" />
-          <path d="M36 34.5 L42.5 44.5 L36.5 45.5 L33 35.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
+          <rect x="18.5" y="29" width="27" height="6.8" rx="3.4" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2" />
+          <path d="M36 34.5 L42.5 44.5 L36.5 45.5 L33 35.5 Z" fill="url(#ma-ice)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
           <circle cx="26.5" cy="21" r="2.4" fill="#FFFFFF" />
           <circle cx="37.5" cy="21" r="2.4" fill="#FFFFFF" />
           <circle cx="26.5" cy="21" r="1.2" fill={S} />
@@ -1400,13 +1566,13 @@ function renderPenguins(level: number) {
         <g>
           <GroundShadow rx={23} cy={54} />
           <path d="M9.5 49.5 H50.5 C54.5 49.5 55.5 44.5 52.5 42.5" fill="none" stroke="url(#ma-wood)" strokeWidth="4.2" strokeLinecap="round" />
-          <rect x="11.5" y="42" width="39" height="5.5" rx="2.5" fill="url(#ma-red)" stroke={S} strokeWidth="2" />
+          <rect x="11.5" y="42" width="39" height="5.5" rx="2.5" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2" />
           <ellipse cx="30" cy="28" rx="12.5" ry="15.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.3" />
           <ellipse cx="31" cy="31.5" rx="7.8" ry="10.2" fill="url(#ma-cream)" />
           <circle cx="27" cy="20" r="2" fill="#FFFFFF" />
           <circle cx="35" cy="20" r="2" fill="#FFFFFF" />
           <polygon points="31,21 39.5,23 31,26.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M21.5 16 C25.5 8.5 36.5 8.5 38.5 16 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="1.9" />
+          <path d="M21.5 16 C25.5 8.5 36.5 8.5 38.5 16 Z" fill="url(#ma-ice)" stroke={S} strokeWidth="1.9" />
           <circle cx="30" cy="8.5" r="3.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.5" />
         </g>
       );
@@ -1419,7 +1585,7 @@ function renderPenguins(level: number) {
           <ellipse cx="32" cy="35" rx="16.5" ry="18.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
           <ellipse cx="32" cy="39" rx="10.8" ry="12.2" fill="url(#ma-cream)" />
           <path d="M17.5 19 L21 9.5 H43 L46.5 19 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
-          <rect x="16.5" y="18" width="31" height="4.8" rx="2.4" fill="url(#ma-blue)" stroke={S} strokeWidth="1.8" />
+          <rect x="16.5" y="18" width="31" height="4.8" rx="2.4" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="1.8" />
           <circle cx="32" cy="14" r="2.4" fill="url(#ma-gold)" />
           <circle cx="26.5" cy="27" r="2.1" fill="#FFFFFF" />
           <circle cx="37.5" cy="27" r="2.1" fill="#FFFFFF" />
@@ -1431,7 +1597,7 @@ function renderPenguins(level: number) {
       return (
         <g>
           <GroundShadow rx={22} cy={55} />
-          <path d="M16 25.5 L9.5 50.5 H54.5 L48 25.5 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M16 25.5 L9.5 50.5 H54.5 L48 25.5 Z" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
           <ellipse cx="32" cy="36" rx="15.5" ry="17.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
           <ellipse cx="32" cy="40" rx="10.2" ry="11.8" fill="url(#ma-cream)" />
           <path d="M21.5 20 L24 9.5 L32 15.5 L40 9.5 L42.5 20 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
@@ -1471,14 +1637,16 @@ function renderBonus(chainId: ChainId, level: number) {
     const count = Math.min(3, Math.ceil(level / 2));
     return (
       <g>
-        <GroundShadow rx={19} cy={53} />
+        <GroundShadow rx={20} cy={53} />
+        <circle cx="32" cy="32" r="25" fill="url(#ma-glow-coin)" opacity="0.82" />
         {level >= 5 ? (
           <>
-            <rect x="11.5" y="24.5" width="41" height="26.5" rx="4.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.4" />
-            <path d="M11.5 28 L16 17.5 H48 L52.5 28 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-            <rect x="26.5" y="23.5" width="11" height="10.5" rx="2.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
-            <circle cx="24" cy="20.5" r="4.5" fill="url(#ma-gold)" />
-            <circle cx="40" cy="20.5" r="4.5" fill="url(#ma-gold)" />
+            <rect x="11" y="24" width="42" height="27" rx="5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.5" />
+            <path d="M11 28 L16 17 H48 L53 28 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+            <rect x="26" y="23" width="12" height="11" rx="2.8" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+            <circle cx="23.5" cy="20" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.3" />
+            <circle cx="40.5" cy="20" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.3" />
+            <TwinkleStar x={51} y={13} r={4.5} fill="#FFF7B2" stroke={S} />
           </>
         ) : (
           Array.from({ length: count }).map((_, idx) => {
@@ -1486,9 +1654,10 @@ function renderBonus(chainId: ChainId, level: number) {
             const dy = count === 1 ? 0 : idx === 2 ? -10 : 5;
             return (
               <g key={idx} transform={`translate(${dx} ${dy})`}>
-                <circle cx="32" cy="32" r={level === 1 ? 13.5 : 16.5} fill="url(#ma-gold)" stroke={S} strokeWidth="2.3" />
-                <circle cx="32" cy="32" r={level === 1 ? 9.5 : 12} fill="#FFE066" stroke="#B87A14" strokeWidth="1.6" />
-                <path d="M32 25 V39 M28 29 C28 26 36 26 36 29 C36 32 28 32 28 35 C28 38 36 38 36 35" stroke="#8C5608" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+                <circle cx="32" cy="32" r={level === 1 ? 14 : 16.8} fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" />
+                <circle cx="32" cy="32" r={level === 1 ? 10 : 12.2} fill="#FFE566" stroke="#B8720C" strokeWidth="1.7" />
+                <path d="M22 25 C25 20 33 19 38 22" stroke="#FFFFFF" strokeWidth="2.3" strokeLinecap="round" fill="none" opacity="0.72" />
+                <path d="M32 24.5 V39.5 M28 28.8 C28 25.8 36 25.8 36 28.8 C36 31.8 28 31.8 28 34.8 C28 37.8 36 37.8 36 34.8" stroke="#8C5006" strokeWidth="2.4" fill="none" strokeLinecap="round" />
               </g>
             );
           })
@@ -1501,11 +1670,13 @@ function renderBonus(chainId: ChainId, level: number) {
     const scale = 0.8 + level * 0.08;
     return (
       <g>
-        <GroundShadow rx={16} cy={55} />
+        <GroundShadow rx={17} cy={55} />
         <g transform={`translate(32 32) scale(${scale}) translate(-32 -32)`}>
-          <circle cx="32" cy="32" r="22" fill="#FFE680" opacity={level >= 3 ? 0.55 : 0.35} />
-          <path d="M36.5 8 L15.5 35 H31 L26.5 56 L49 27 H33.5 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
-          <path d="M33.5 14 L21.5 31 H31" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" opacity="0.85" />
+          <circle cx="32" cy="32" r="24" fill="url(#ma-glow-energy)" opacity="0.95" />
+          <circle cx="32" cy="32" r="19" fill="#FFE866" opacity={level >= 3 ? 0.52 : 0.32} />
+          <path d="M36.5 7.5 L15 35 H31 L26 56.5 L49.5 26.5 H33.5 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M33.5 14 L21 31 H31" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.9" />
+          <TwinkleStar x={49} y={13} r={4} fill="#FFFFFF" stroke="#B87A08" />
         </g>
       </g>
     );
@@ -1514,11 +1685,13 @@ function renderBonus(chainId: ChainId, level: number) {
   const scale = 0.8 + level * 0.08;
   return (
     <g>
-      <GroundShadow rx={16} cy={55} />
+      <GroundShadow rx={17} cy={55} />
       <g transform={`translate(32 32) scale(${scale}) translate(-32 -32)`}>
-        <circle cx="32" cy="32" r="22" fill="#A8D8FA" opacity={level >= 3 ? 0.55 : 0.35} />
-        <path d="M32 8.5 L38.8 23.2 L54.5 25.2 L42.8 36.5 L45.8 52.5 L32 44.5 L18.2 52.5 L21.2 36.5 L9.5 25.2 L25.2 23.2 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
-        <path d="M32 16 L35.5 24.5 L24.5 27 Z" fill="#FFFFFF" opacity="0.45" />
+        <circle cx="32" cy="32" r="24" fill="url(#ma-glow-xp)" opacity="0.95" />
+        <circle cx="32" cy="32" r="18.5" fill="#7AC8FF" opacity={level >= 3 ? 0.48 : 0.28} />
+        <path d="M32 8 L39 23 L55 25 L43 36.5 L46 53 L32 44.8 L18 53 L21 36.5 L9 25 L25 23 Z" fill="url(#ma-blue)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M32 15.5 L36 24.5 L23.5 27 Z" fill="#FFFFFF" opacity="0.58" />
+        <TwinkleStar x={49} y={12} r={3.8} fill="#FFFFFF" stroke="#1E4E8C" />
       </g>
     </g>
   );
@@ -1531,11 +1704,11 @@ function renderArt(level: number) {
         <g>
           <GroundShadow rx={16} cy={54} />
           <g transform="rotate(-38 32 32)">
-            <rect x="26" y="12" width="12" height="34" rx="2" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" />
+            <rect x="26" y="12" width="12" height="34" rx="2" fill="url(#ma-purple)" stroke={S} strokeWidth="2.4" />
             <rect x="26" y="12" width="12" height="7" rx="1.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2" />
             <rect x="26" y="18" width="12" height="4" fill="url(#ma-steel)" stroke={S} strokeWidth="1.8" />
             <polygon points="26,46 38,46 32,57" fill="#FDE3B8" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-            <polygon points="30,53 34,53 32,57" fill="#4F5D6B" />
+            <polygon points="30,53 34,53 32,57" fill="#6B3782" />
           </g>
         </g>
       );
@@ -1546,8 +1719,8 @@ function renderArt(level: number) {
           <g transform="rotate(32 32 32)">
             <rect x="27" y="24" width="10" height="29" rx="5" fill="url(#ma-purple)" stroke={S} strokeWidth="2.4" />
             <rect x="26" y="19" width="12" height="7" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="2" />
-            <path d="M26 19 C24 10 32 5 38 12 C40 16 38 19 38 19 Z" fill="#F5A623" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
-            <path d="M28 11 C31 7 35 9 36 13" stroke="#FFF3A8" strokeWidth="2" fill="none" strokeLinecap="round" />
+            <path d="M26 19 C24 10 32 5 38 12 C40 16 38 19 38 19 Z" fill="#C06CF2" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M28 11 C31 7 35 9 36 13" stroke="#F5E6FF" strokeWidth="2" fill="none" strokeLinecap="round" />
           </g>
         </g>
       );
@@ -1555,16 +1728,16 @@ function renderArt(level: number) {
       return (
         <g>
           <GroundShadow rx={22} cy={53} />
-          <rect x="10" y="19" width="44" height="28" rx="6" fill="url(#ma-cream)" stroke={S} strokeWidth="2.6" />
+          <rect x="10" y="19" width="44" height="28" rx="6" fill="#F5E8FF" stroke={S} strokeWidth="2.6" />
           {[
-            ['#EE4B6A', 18, 28],
-            ['#F5A623', 28, 28],
-            ['#3AA862', 38, 28],
-            ['#398AD1', 46, 28],
-            ['#9D4EDD', 18, 39],
-            ['#FF85A1', 28, 39],
-            ['#4CC9F0', 38, 39],
-            ['#7A4223', 46, 39],
+            ['#7E22CE', 18, 28],
+            ['#9333EA', 28, 28],
+            ['#A855F7', 38, 28],
+            ['#C084FC', 46, 28],
+            ['#6B21A8', 18, 39],
+            ['#D946EF', 28, 39],
+            ['#E879F9', 38, 39],
+            ['#F0ABFC', 46, 39],
           ].map(([c, cx, cy], i) => (
             <circle key={i} cx={Number(cx)} cy={Number(cy)} r="4" fill={String(c)} stroke={S} strokeWidth="1.4" />
           ))}
@@ -1574,32 +1747,33 @@ function renderArt(level: number) {
       return (
         <g>
           <GroundShadow rx={20} cy={54} />
-          <rect x="14" y="11" width="36" height="42" rx="4" fill="url(#ma-cream)" stroke={S} strokeWidth="2.5" />
-          <path d="M20 40 Q27 25 36 33 T44 26" stroke="#756250" strokeWidth="2.3" fill="none" strokeLinecap="round" />
-          <circle cx="26" cy="21" r="4.5" fill="none" stroke="#9D4EDD" strokeWidth="2.2" />
-          <rect x="20" y="45" width="18" height="3" rx="1.5" fill="#D4C2A6" />
+          <rect x="14" y="11" width="36" height="42" rx="4" fill="#FCF7FF" stroke={S} strokeWidth="2.5" />
+          <rect x="14" y="11" width="6.5" height="42" rx="2.5" fill="url(#ma-purple)" stroke={S} strokeWidth="1.8" />
+          <path d="M24 39 Q30 25 38 33 T45 26" stroke="#7E22CE" strokeWidth="2.3" fill="none" strokeLinecap="round" />
+          <circle cx="30" cy="21" r="4.5" fill="none" stroke="#9D4EDD" strokeWidth="2.2" />
+          <rect x="24" y="45" width="18" height="3" rx="1.5" fill="#D8B4FE" />
         </g>
       );
     case 5: // Палітра
       return (
         <g>
           <GroundShadow rx={22} cy={53} />
-          <path d="M10 35 C10 18 24 12 40 16 C52 19 56 30 52 40 C48 50 34 52 24 48 C19 46 21 39 16 39 C12 39 10 38 10 35 Z" fill="#FDE4BA" stroke={S} strokeWidth="2.6" />
-          <circle cx="22" cy="25" r="4.5" fill="#EE4B6A" stroke={S} strokeWidth="1.6" />
-          <circle cx="34" cy="21" r="4.5" fill="#F9BC2B" stroke={S} strokeWidth="1.6" />
-          <circle cx="44" cy="28" r="4.5" fill="#398AD1" stroke={S} strokeWidth="1.6" />
-          <circle cx="41" cy="40" r="4.5" fill="#3AA862" stroke={S} strokeWidth="1.6" />
-          <circle cx="29" cy="42" r="4.2" fill="#9D4EDD" stroke={S} strokeWidth="1.6" />
+          <path d="M10 35 C10 18 24 12 40 16 C52 19 56 30 52 40 C48 50 34 52 24 48 C19 46 21 39 16 39 C12 39 10 38 10 35 Z" fill="#F5E8FF" stroke={S} strokeWidth="2.6" />
+          <circle cx="22" cy="25" r="4.5" fill="#9333EA" stroke={S} strokeWidth="1.6" />
+          <circle cx="34" cy="21" r="4.5" fill="#C084FC" stroke={S} strokeWidth="1.6" />
+          <circle cx="44" cy="28" r="4.5" fill="#D946EF" stroke={S} strokeWidth="1.6" />
+          <circle cx="41" cy="40" r="4.5" fill="#6B21A8" stroke={S} strokeWidth="1.6" />
+          <circle cx="29" cy="42" r="4.2" fill="#E879F9" stroke={S} strokeWidth="1.6" />
         </g>
       );
     case 6: // Картина
       return (
         <g>
           <GroundShadow rx={22} cy={54} />
-          <rect x="9" y="13" width="46" height="38" rx="4" fill="url(#ma-gold)" stroke={S} strokeWidth="2.7" />
-          <rect x="15" y="19" width="34" height="26" rx="2" fill="#BCE7FF" stroke={S} strokeWidth="1.8" />
-          <circle cx="24" cy="27" r="4.5" fill="#FFE066" />
-          <path d="M15 41 L26 28 L34 36 L40 30 L49 41 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="1.5" strokeLinejoin="round" />
+          <rect x="9" y="13" width="46" height="38" rx="4" fill="url(#ma-purple)" stroke={S} strokeWidth="2.7" />
+          <rect x="15" y="19" width="34" height="26" rx="2" fill="#F3E3FF" stroke={S} strokeWidth="1.8" />
+          <circle cx="24" cy="27" r="4.5" fill="url(#ma-gold)" />
+          <path d="M15 41 L26 28 L34 36 L40 30 L49 41 Z" fill="url(#ma-purple)" stroke={S} strokeWidth="1.5" strokeLinejoin="round" />
         </g>
       );
     case 7: // Статуетка
@@ -1645,9 +1819,9 @@ function renderMusic(level: number) {
           <GroundShadow rx={16} cy={54} />
           <g transform="rotate(-32 32 32)">
             <rect x="28.5" y="32" width="7" height="21" rx="3" fill="url(#ma-wood)" stroke={S} strokeWidth="2.2" />
-            <ellipse cx="32" cy="21" rx="12" ry="14" fill="url(#ma-gold)" stroke={S} strokeWidth="2.6" />
+            <ellipse cx="32" cy="21" rx="12" ry="14" fill="url(#ma-pink)" stroke={S} strokeWidth="2.6" />
             <path d="M21 20 H43" stroke="url(#ma-red)" strokeWidth="4.2" />
-            <path d="M22 26 H42" stroke="#3AA862" strokeWidth="3.2" />
+            <path d="M22 26 H42" stroke="url(#ma-gold)" strokeWidth="3.2" />
           </g>
         </g>
       );
@@ -1667,9 +1841,10 @@ function renderMusic(level: number) {
         <g>
           <GroundShadow rx={18} cy={54} />
           <g transform="rotate(-40 32 32)">
-            <rect x="26" y="7" width="12" height="50" rx="5" fill="url(#ma-brass)" stroke={S} strokeWidth="2.5" />
+            <rect x="26" y="7" width="12" height="50" rx="5" fill="url(#ma-red)" stroke={S} strokeWidth="2.5" />
+            <rect x="26" y="13" width="12" height="4" fill="url(#ma-gold)" />
             {[20, 28, 36, 44].map((y) => (
-              <circle key={y} cx="32" cy={y} r="2.6" fill={S} />
+              <circle key={y} cx="32" cy={y} r="2.6" fill="#FFF0F4" stroke={S} strokeWidth="0.9" />
             ))}
           </g>
         </g>
@@ -1680,9 +1855,9 @@ function renderMusic(level: number) {
           <GroundShadow rx={19} cy={55} />
           <g transform="rotate(26 32 32)">
             <rect x="29" y="6" width="6" height="24" rx="2" fill="url(#ma-wood)" stroke={S} strokeWidth="2.2" />
-            <ellipse cx="32" cy="39" rx="13.5" ry="14.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.6" />
-            <circle cx="32" cy="39" r="5" fill={S} />
-            <rect x="27" y="47" width="10" height="3.2" rx="1.2" fill="url(#ma-wood)" stroke={S} strokeWidth="1.4" />
+            <ellipse cx="32" cy="39" rx="13.5" ry="14.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.6" />
+            <circle cx="32" cy="39" r="5" fill={S} stroke="#FFE0E8" strokeWidth="1.4" />
+            <rect x="27" y="47" width="10" height="3.2" rx="1.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" />
           </g>
         </g>
       );
@@ -1692,7 +1867,7 @@ function renderMusic(level: number) {
           <GroundShadow rx={19} cy={55} />
           <g transform="rotate(-22 32 32)">
             <rect x="29.5" y="6" width="5" height="22" rx="2" fill={S} />
-            <path d="M22 28 C16 32 19 37 23 39 C17 43 17 53 32 54 C47 53 47 43 41 39 C45 37 48 32 42 28 Z" fill="url(#ma-copper)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+            <path d="M22 28 C16 32 19 37 23 39 C17 43 17 53 32 54 C47 53 47 43 41 39 C45 37 48 32 42 28 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
             <rect x="30.5" y="31" width="3" height="19" fill={S} />
           </g>
         </g>
@@ -1730,9 +1905,9 @@ function renderPicnic(level: number) {
       return (
         <g>
           <GroundShadow rx={14} cy={52} />
-          <circle cx="32" cy="35" r="14" fill="url(#ma-blue)" stroke={S} strokeWidth="2.6" />
+          <circle cx="32" cy="35" r="14" fill="url(#ma-crust)" stroke={S} strokeWidth="2.6" />
           <circle cx="27" cy="30" r="3.5" fill="#FFFFFF" opacity="0.55" />
-          <path d="M27 22 L32 27 L37 22" fill="none" stroke="#1F5991" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M27 22 L32 27 L37 22" fill="none" stroke="#9A4E0B" strokeWidth="2.4" strokeLinecap="round" />
         </g>
       );
     case 2: // Вишенька
@@ -1741,8 +1916,8 @@ function renderPicnic(level: number) {
           <GroundShadow rx={19} cy={53} />
           <path d="M22 36 Q28 14 34 11 Q39 14 44 37" fill="none" stroke="#2D7D46" strokeWidth="3.2" strokeLinecap="round" />
           <ellipse cx="40" cy="14" rx="6" ry="3.2" transform="rotate(-24 40 14)" fill="#59C96E" stroke={S} strokeWidth="1.8" />
-          <circle cx="22" cy="40" r="10.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.5" />
-          <circle cx="43" cy="41" r="10.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.5" />
+          <circle cx="22" cy="40" r="10.5" fill="url(#ma-honey)" stroke={S} strokeWidth="2.5" />
+          <circle cx="43" cy="41" r="10.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.5" />
           <circle cx="19" cy="36.5" r="2.6" fill="#FFFFFF" opacity="0.6" />
           <circle cx="40" cy="37.5" r="2.6" fill="#FFFFFF" opacity="0.6" />
         </g>
@@ -1753,7 +1928,7 @@ function renderPicnic(level: number) {
           <GroundShadow rx={18} cy={54} />
           <path d="M32 16 Q36 9 39 11" stroke={S} strokeWidth="3" strokeLinecap="round" fill="none" />
           <ellipse cx="39" cy="14" rx="6.5" ry="3.5" transform="rotate(-24 39 14)" fill="url(#ma-green)" stroke={S} strokeWidth="1.8" />
-          <path d="M32 20 C20 14 11 26 14 40 C17 51 26 54 32 50 C38 54 47 51 50 40 C53 26 44 14 32 20 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.7" />
+          <path d="M32 20 C20 14 11 26 14 40 C17 51 26 54 32 50 C38 54 47 51 50 40 C53 26 44 14 32 20 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.7" />
           <ellipse cx="23" cy="30" rx="3.8" ry="6" fill="#FFFFFF" opacity="0.45" transform="rotate(15 23 30)" />
         </g>
       );
@@ -1772,10 +1947,10 @@ function renderPicnic(level: number) {
       return (
         <g>
           <GroundShadow rx={17} cy={54} />
-          <path d="M16 24 C16 15 48 15 48 24 C48 40 36 53 32 53 C28 53 16 40 16 24 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.7" />
+          <path d="M16 24 C16 15 48 15 48 24 C48 40 36 53 32 53 C28 53 16 40 16 24 Z" fill="url(#ma-crust)" stroke={S} strokeWidth="2.7" />
           <path d="M20 19 L26 12 L32 18 L38 12 L44 19 L38 22 L32 19 L26 22 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
           {[[26,28],[38,28],[32,35],[25,40],[39,40],[32,45]].map(([x,y],i)=>(
-            <circle key={i} cx={x} cy={y} r="1.8" fill="#FFE680" />
+            <circle key={i} cx={x} cy={y} r="1.8" fill="#FFF3B8" />
           ))}
         </g>
       );
@@ -1785,7 +1960,7 @@ function renderPicnic(level: number) {
           <GroundShadow rx={18} cy={54} />
           <ellipse cx="36" cy="12" rx="7" ry="4" transform="rotate(-18 36 12)" fill="url(#ma-green)" stroke={S} strokeWidth="1.9" />
           {[[23,23],[32,22],[41,23],[27,31],[36,31],[32,39],[24,39],[40,39],[32,47]].map(([x,y],i)=>(
-            <circle key={i} cx={x} cy={y} r="7.2" fill="url(#ma-purple)" stroke={S} strokeWidth="2.1" />
+            <circle key={i} cx={x} cy={y} r="7.2" fill="url(#ma-honey)" stroke={S} strokeWidth="2.1" />
           ))}
         </g>
       );
@@ -1804,9 +1979,9 @@ function renderPicnic(level: number) {
         <g>
           <GroundShadow rx={24} cy={55} />
           <circle cx="32" cy="31" r="22" fill="#FFE8C2" opacity="0.65" />
-          <circle cx="22" cy="24" r="9.5" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <circle cx="22" cy="24" r="9.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" />
           <circle cx="42" cy="23" r="9.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" />
-          <circle cx="32" cy="19" r="9" fill="url(#ma-purple)" stroke={S} strokeWidth="2.4" />
+          <circle cx="32" cy="19" r="9" fill="url(#ma-honey)" stroke={S} strokeWidth="2.4" />
           <path d="M9 30 H55 L49 52 C48 54 45 55 42 55 H22 C19 55 16 54 15 52 Z" fill="url(#ma-wicker)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
           <rect x="7" y="27" width="50" height="7" rx="3.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.5" />
         </g>
@@ -1821,11 +1996,11 @@ function renderCamping(level: number) {
         <g>
           <GroundShadow rx={18} cy={54} />
           <rect x="17" y="24" width="30" height="27" rx="4" fill="url(#ma-cream)" stroke={S} strokeWidth="2.5" />
-          <rect x="17" y="24" width="30" height="10" rx="3" fill="url(#ma-red)" stroke={S} strokeWidth="2.2" />
+          <rect x="17" y="24" width="30" height="10" rx="3" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
           <line x1="25" y1="24" x2="25" y2="12" stroke="url(#ma-wood)" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="25" cy="11" r="4.2" fill="#DE4652" stroke={S} strokeWidth="1.8" />
+          <circle cx="25" cy="11" r="4.2" fill="url(#ma-emerald)" stroke={S} strokeWidth="1.8" />
           <line x1="38" y1="24" x2="38" y2="14" stroke="url(#ma-wood)" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="38" cy="13" r="4.2" fill="#DE4652" stroke={S} strokeWidth="1.8" />
+          <circle cx="38" cy="13" r="4.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
         </g>
       );
     case 2: // Компас
@@ -1835,8 +2010,8 @@ function renderCamping(level: number) {
           <circle cx="32" cy="10" r="4" fill="none" stroke="url(#ma-gold)" strokeWidth="3" />
           <circle cx="32" cy="34" r="19" fill="url(#ma-brass)" stroke={S} strokeWidth="2.7" />
           <circle cx="32" cy="34" r="14" fill="#FFFDF5" stroke={S} strokeWidth="1.8" />
-          <polygon points="32,22 36,34 32,46 28,34" fill="#DE4652" />
-          <polygon points="32,34 36,34 32,46 28,34" fill="#2E7D6B" />
+          <polygon points="32,22 36,34 32,46 28,34" fill="#0D9488" />
+          <polygon points="32,34 36,34 32,46 28,34" fill="#134E4A" />
           <circle cx="32" cy="34" r="2.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
         </g>
       );
@@ -1855,9 +2030,9 @@ function renderCamping(level: number) {
       return (
         <g>
           <GroundShadow rx={16} cy={55} />
-          <rect x="22" y="9" width="20" height="10" rx="3" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <rect x="22" y="9" width="20" height="10" rx="3" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" />
           <rect x="18" y="18" width="28" height="35" rx="7" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.7" />
-          <rect x="19" y="30" width="26" height="8" fill="#FFFDF5" opacity="0.88" />
+          <rect x="19" y="30" width="26" height="8" fill="#E8FFFB" opacity="0.88" />
           <ellipse cx="25" cy="36" rx="2.5" ry="11" fill="#FFFFFF" opacity="0.4" />
         </g>
       );
@@ -1907,126 +2082,145 @@ function renderCamping(level: number) {
 function renderGenPart(chainId: ChainId, level: number) {
   const isLv1 = level <= 1;
   const isLv2 = level === 2;
+  const cs = CHAIN_STYLE[chainId];
   return (
     <g>
       <GroundShadow rx={22} cy={55} />
-      {/* Background blueprint / wooden crate / gleaming golden ready-to-merge box */}
+      <circle cx="32" cy="33" r="30" fill={`url(#ma-glow-${chainId})`} opacity={isLv1 ? 0.52 : isLv2 ? 0.7 : 0.88} />
+      {/* Chain-tinted blueprint / reinforced crate / festive golden ready-to-merge chest */}
       {isLv1 ? (
-        <rect
-          x="7"
-          y="9"
-          width="50"
-          height="46"
-          rx="11"
-          fill="url(#ma-blueprint)"
-          stroke="#2E75B5"
-          strokeWidth="2.6"
-          strokeDasharray="6 3.5"
-        />
-      ) : isLv2 ? (
         <g>
           <rect
-            x="6"
-            y="8"
-            width="52"
-            height="48"
-            rx="11"
-            fill="url(#ma-crust)"
-            stroke={S}
+            x="6.5"
+            y="8.5"
+            width="51"
+            height="47"
+            rx="12"
+            fill={cs.soft}
+            stroke={cs.accent}
             strokeWidth="2.8"
+            strokeDasharray="6 3.2"
           />
-          <rect x="11" y="13" width="42" height="38" rx="7" fill="#FFF8E8" stroke="#A66B29" strokeWidth="1.8" />
-          {/* Corner brass rivets */}
-          <circle cx="12" cy="14" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <circle cx="52" cy="14" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <circle cx="12" cy="50" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
-          <circle cx="52" cy="50" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <rect x="10.5" y="12.5" width="43" height="39" rx="9" fill="url(#ma-item-shine)" />
         </g>
-      ) : (
+      ) : isLv2 ? (
         <g>
-          <circle cx="32" cy="32" r="29" fill="#FFE885" opacity="0.55" />
           <rect
             x="5.5"
             y="7.5"
             width="53"
             height="49"
             rx="12"
+            fill={cs.accent}
+            stroke={S}
+            strokeWidth="2.8"
+          />
+          <rect x="10.5" y="12.5" width="43" height="39" rx="8" fill={cs.soft} stroke={cs.deep} strokeWidth="1.9" />
+          <rect x="11.5" y="13.5" width="41" height="17" rx="6" fill="url(#ma-gloss)" opacity="0.6" />
+          {/* Corner brass rivets */}
+          <circle cx="12" cy="14" r="2.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="52" cy="14" r="2.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="12" cy="50" r="2.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="52" cy="50" r="2.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+        </g>
+      ) : (
+        <g>
+          <rect
+            x="5"
+            y="7"
+            width="54"
+            height="50"
+            rx="13"
             fill="url(#ma-gold)"
             stroke={S}
             strokeWidth="3"
           />
-          <rect x="10.5" y="12.5" width="43" height="39" rx="8" fill="#FFFDF2" stroke="#D9981C" strokeWidth="2" />
-          {/* Top festive golden ribbon bow */}
-          <path d="M32 9 C24 2 18 7 23 11 Z" fill="#EC4899" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
-          <path d="M32 9 C40 2 46 7 41 11 Z" fill="#EC4899" stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
-          <circle cx="32" cy="9" r="3" fill="#FDE047" stroke={S} strokeWidth="1.6" />
+          <rect x="10" y="12" width="44" height="40" rx="9" fill={cs.soft} stroke={cs.accent} strokeWidth="2.2" />
+          <rect x="11" y="13" width="42" height="17" rx="7" fill="url(#ma-gloss)" opacity="0.65" />
+          {/* Top festive bow matching generator chain accent */}
+          <path d="M32 9 C24 2 18 7 23 11 Z" fill={cs.accent} stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M32 9 C40 2 46 7 41 11 Z" fill={cs.accent} stroke={S} strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="32" cy="9" r="3" fill="#FFF3A8" stroke={S} strokeWidth="1.6" />
         </g>
       )}
 
       {/* Miniature preview of the generator being assembled */}
-      <g transform="translate(32 33) scale(0.62) translate(-32 -32)" opacity={isLv1 ? 0.72 : isLv2 ? 0.9 : 1}>
+      <g transform="translate(32 33.5) scale(0.62) translate(-32 -32)" opacity={isLv1 ? 0.78 : isLv2 ? 0.94 : 1}>
         {renderGenerator(chainId)}
       </g>
 
-      {/* Small stage indicator badge top-left: puzzle dots / sparks */}
+      {/* Small stage indicator badge top-right */}
       {isLv1 && (
         <g>
-          <circle cx="51" cy="14" r="6.5" fill="#2E75B5" stroke="#FFFFFF" strokeWidth="1.6" />
-          <path d="M51 11 V17 M48 14 H54" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="51" cy="14" r="6.8" fill={cs.accent} stroke="#FFFFFF" strokeWidth="1.8" />
+          <path d="M51 11 V17 M48 14 H54" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
         </g>
       )}
       {isLv2 && (
         <g>
-          <circle cx="51" cy="14" r="6.8" fill="#D9822B" stroke="#FFFFFF" strokeWidth="1.6" />
-          <path d="M48 14 H54 M51 11 V17" stroke="#FFF7D6" strokeWidth="2.1" strokeLinecap="round" />
+          <circle cx="51" cy="14" r="7" fill={cs.accent} stroke="#FFFFFF" strokeWidth="1.8" />
+          <path d="M48 14 H54 M51 11 V17" stroke="#FFF9D6" strokeWidth="2.2" strokeLinecap="round" />
         </g>
       )}
-      {!isLv1 && !isLv2 && (
-        <path
-          d="M52 7 L54 11.5 L58.5 13 L54 14.5 L52 19 L50 14.5 L45.5 13 L50 11.5 Z"
-          fill="#FFE96A"
-          stroke={S}
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-      )}
+      {!isLv1 && !isLv2 && <TwinkleStar x={52} y={13} r={6} fill="#FFE96A" stroke={S} />}
     </g>
   );
+}
+
+function renderChainItem(chainId: ChainId, level: number) {
+  switch (chainId) {
+    case 'bakery':
+      return renderBakery(level);
+    case 'garden':
+      return renderGarden(level);
+    case 'tools':
+      return renderTools(level);
+    case 'coffee':
+      return renderCoffee(level);
+    case 'football':
+      return renderFootball(level);
+    case 'tech':
+      return renderTech(level);
+    case 'dolls':
+      return renderDolls(level);
+    case 'art':
+      return renderArt(level);
+    case 'music':
+      return renderMusic(level);
+    case 'picnic':
+      return renderPicnic(level);
+    case 'camping':
+      return renderCamping(level);
+    default:
+      return renderPenguins(level);
+  }
 }
 
 export function ItemArtwork({ kind, chainId, level, className = 'w-full h-full' }: ItemArtworkProps) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <SharedDefs />
-      {kind === 'generator'
-        ? renderGenerator(chainId)
-        : kind === 'genPart'
-          ? renderGenPart(chainId, level)
-          : kind === 'bonus'
-            ? renderBonus(chainId, level)
-            : chainId === 'bakery'
-              ? renderBakery(level)
-              : chainId === 'garden'
-                ? renderGarden(level)
-                : chainId === 'tools'
-                  ? renderTools(level)
-                  : chainId === 'coffee'
-                    ? renderCoffee(level)
-                    : chainId === 'football'
-                      ? renderFootball(level)
-                      : chainId === 'tech'
-                        ? renderTech(level)
-                        : chainId === 'dolls'
-                          ? renderDolls(level)
-                          : chainId === 'art'
-                            ? renderArt(level)
-                            : chainId === 'music'
-                              ? renderMusic(level)
-                              : chainId === 'picnic'
-                                ? renderPicnic(level)
-                                : chainId === 'camping'
-                                  ? renderCamping(level)
-                                  : renderPenguins(level)}
+      {kind === 'generator' ? (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {renderGenerator(chainId)}
+        </g>
+      ) : kind === 'genPart' ? (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {renderGenPart(chainId, level)}
+        </g>
+      ) : kind === 'bonus' ? (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          {renderBonus(chainId, level)}
+        </g>
+      ) : (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <ItemStyleBackdrop chainId={chainId} level={level} />
+          <g transform={level >= 2 ? 'translate(32 32.5) scale(0.88) translate(-32 -32)' : undefined}>
+            {renderChainItem(chainId, level)}
+          </g>
+          <ItemTierSparkles chainId={chainId} level={level} />
+        </g>
+      )}
     </svg>
   );
 }
