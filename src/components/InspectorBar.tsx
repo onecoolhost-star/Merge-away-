@@ -160,7 +160,7 @@ export function InspectorBar({
     <div className="flex items-center gap-1.5 min-w-0 text-xs text-[#6E5132]">
       <Sparkles className="w-3.5 h-3.5 text-[#D9822B] shrink-0" />
       <span className="font-bold leading-tight truncate">
-        Усі 12 генераторів відкрито! Тисніть предмет для ланцюжка
+        Усі 16 генераторів відкрито! Тисніть предмет для ланцюжка
       </span>
     </div>
   );
@@ -574,7 +574,7 @@ export function InspectorBar({
 
   return (
     <footer className="w-full mx-auto px-0.5">
-      <div className="rounded-[20px] bg-gradient-to-b from-[#FFFDF9] via-[#FAF0DF] to-[#F2DFC0] border-2 border-[#D4AD76] shadow-[0_3.5px_0_#9E7645,0_6px_12px_rgba(47,30,18,0.16),inset_0_2px_0_rgba(255,255,255,0.96)] px-2 py-1 flex flex-col gap-1">
+      <div className="rounded-[20px] bg-gradient-to-b from-[#FFFDF9] via-[#FBF1DF] to-[#F0DAB6] border-2 border-[#CFA468] shadow-[0_3.5px_0_#946D3C,0_6px_14px_rgba(47,30,18,0.2),inset_0_2px_0_rgba(255,255,255,0.98),inset_0_-1.5px_0_rgba(148,109,60,0.2)] px-2 py-1 flex flex-col gap-1">
         <div className="flex items-center justify-between gap-1.5 min-h-[38px]">
           <div className="flex-1 min-w-0">{leftContent}</div>
 
@@ -634,7 +634,9 @@ export function InspectorBar({
               <Star className="relative z-10 w-3.5 h-3.5 fill-white text-[#A86908] drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]" />
               <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Глави</span>
               {hasAffordableTownTask && (
-                <span className="absolute -top-1 -right-1 z-20 w-2.5 h-2.5 rounded-full bg-[#E04E4E] ring-1.5 ring-white shadow-xs" />
+                <span className="absolute -top-1.5 -right-1.5 z-20 w-[14px] h-[14px] rounded-full bg-gradient-to-b from-[#FF5D5D] to-[#C92A2A] text-white text-[9px] font-extrabold leading-none flex items-center justify-center ring-1.5 ring-white shadow-xs">
+                  !
+                </span>
               )}
             </button>
           </div>

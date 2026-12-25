@@ -55,11 +55,11 @@ export function HudBar({
     : 0;
 
   return (
-    <header className="w-full mx-auto flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-[18px] bg-gradient-to-b from-[#FFFBF0]/82 to-[#F0DEC0]/72 backdrop-blur-[6px] border-2 border-white/70 shadow-[0_3px_0_rgba(110,72,34,0.22),0_4px_10px_rgba(47,30,18,0.14),inset_0_1.5px_0_rgba(255,255,255,0.95)]">
+    <header className="w-full mx-auto flex items-center justify-between gap-1 px-1.5 py-0.5 rounded-[20px] bg-gradient-to-b from-[#FFFCF3]/88 via-[#F8EAD0]/80 to-[#ECD5AE]/78 backdrop-blur-[8px] border-2 border-white/80 shadow-[0_3px_0_rgba(110,72,34,0.26),0_5px_12px_rgba(47,30,18,0.16),inset_0_2px_0_rgba(255,255,255,0.98)]">
       {/* Glossy Level Shield + chunky XP bar */}
       <div className="flex items-center gap-1 shrink-0" title={`Рівень ${level} · ${xp}/${xpNeeded} XP`}>
-        <div className="gloss-cap relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#6ED0FF] via-[#2B8CE0] to-[#175DA3] text-white font-display font-extrabold text-xs sm:text-sm tabular-nums shadow-[0_2.5px_0_#0F3D6B,0_3px_7px_rgba(20,55,95,0.3)] border-2 border-[#FFE38A]">
-          <span className="relative z-10 drop-shadow-[0_1.5px_0_#0F3D6B]">{level}</span>
+        <div className="gloss-cap relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#78D7FF] via-[#288AE2] to-[#135499] text-white font-display font-extrabold text-xs sm:text-sm tabular-nums shadow-[0_2.5px_0_#0D355E,0_0_8px_rgba(255,220,100,0.42)] border-2 border-[#FFE68C]">
+          <span className="relative z-10 drop-shadow-[0_1.5px_0_#0D355E]">{level}</span>
         </div>
         <div className="hidden sm:flex flex-col w-9">
           <div className="h-2 rounded-full bg-[#3D2616]/40 overflow-hidden p-[1.5px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]">

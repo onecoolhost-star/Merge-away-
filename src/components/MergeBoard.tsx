@@ -379,10 +379,19 @@ export function MergeBoard({
         <span aria-hidden="true" className="pointer-events-none absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#FFF6C2] via-[#D99F38] to-[#7D4F0C] shadow-[0_1px_1.5px_rgba(0,0,0,0.4)] ring-[0.75px] ring-[#FFE9B0]/60">
           <span className="absolute top-[1.5px] left-[2px] w-1 h-1 rounded-full bg-white/85" />
         </span>
+        {/* Inner top bevel highlight across wooden tray lip */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[2px] rounded-[18px] border border-[#FFF4D6]/35 shadow-[inset_0_2px_0_rgba(255,248,225,0.38),inset_0_-2px_0_rgba(38,20,8,0.32)] z-[1]"
+        />
         <div
           ref={gridRef}
-          className="relative grid grid-cols-7 grid-rows-9 gap-[3px] rounded-[14px] p-1 sm:p-1.5 touch-none ring-2 ring-[#FFEED0]/70 shadow-[inset_0_3.5px_8px_rgba(38,24,14,0.5),0_1px_0_rgba(255,244,218,0.4)] transition-colors duration-500"
-          style={{ backgroundColor: gridBg }}
+          className="relative z-[2] grid grid-cols-7 grid-rows-9 gap-[3px] rounded-[14px] p-1 sm:p-1.5 touch-none ring-2 ring-[#FFF1D4]/80 shadow-[inset_0_4px_10px_rgba(38,24,14,0.48),0_1px_0_rgba(255,248,228,0.5)] transition-colors duration-500 overflow-hidden"
+          style={{
+            backgroundColor: gridBg,
+            backgroundImage:
+              'radial-gradient(ellipse at 50% 0%, rgba(255,246,214,0.22) 0%, rgba(255,246,214,0) 65%)',
+          }}
           role="grid"
           aria-label="Ігрова дошка злиття 7 на 9"
         >
@@ -530,8 +539,8 @@ export function MergeBoard({
                                         : item && item.kind === 'item' && item.level >= 5
                                           ? 'bg-gradient-to-b from-[#FFFDF5] to-[#FCECC2] hover:brightness-[0.98]'
                                           : isEven
-                                            ? 'bg-gradient-to-b from-[#FFFDF7] to-[#F7E8CE] hover:brightness-[0.98]'
-                                            : 'bg-gradient-to-b from-[#F4E2C4] to-[#E6CFA8] hover:brightness-[0.98]'
+                                            ? 'bg-gradient-to-b from-[#FFFEFA] via-[#FAF0DC] to-[#F2DFBE] hover:brightness-[0.985]'
+                                            : 'bg-gradient-to-b from-[#F5E4C8] via-[#EBD3AD] to-[#DEC295] hover:brightness-[0.985]'
                   } ${
                     isTutorialTarget
                       ? 'ring-3 ring-[#F59E0B] shadow-[0_0_0_3px_rgba(255,224,102,0.85)] z-20'
@@ -543,14 +552,14 @@ export function MergeBoard({
                   }`}
                   style={{
                     boxShadow: item?.locked
-                      ? 'inset 0 2px 5px rgba(32,26,20,0.45)'
+                      ? 'inset 0 2px 6px rgba(32,26,20,0.48), inset 0 -1px 0 rgba(255,245,230,0.12)'
                       : item?.kind === 'generator'
-                        ? '0 2.5px 5px rgba(72,46,20,0.28), inset 0 2px 0 rgba(255,255,255,0.92)'
+                        ? '0 2.5px 6px rgba(72,46,20,0.3), inset 0 2px 0 rgba(255,255,255,0.95)'
                         : isReadyOrderItem
-                          ? '0 0 0 1px rgba(27,168,98,0.28), inset 0 1.5px 0 rgba(255,255,255,0.95), inset 0 -1.5px 0 rgba(17,117,67,0.18)'
+                          ? '0 0 0 1px rgba(27,168,98,0.32), inset 0 2px 0 rgba(255,255,255,0.96), inset 0 -1.5px 0 rgba(17,117,67,0.2)'
                           : isEven
-                            ? 'inset 0 1.5px 0 rgba(255,255,255,0.95), inset 0 -1.5px 0 rgba(130,104,76,0.14)'
-                            : 'inset 0 1.5px 0 rgba(255,255,255,0.7), inset 0 -1.5px 0 rgba(130,104,76,0.22)',
+                            ? 'inset 0 2px 0 rgba(255,255,255,0.96), inset 0 -1.5px 0 rgba(140,104,64,0.18)'
+                            : 'inset 0 1.5px 0 rgba(255,252,240,0.78), inset 0 -1.5px 0 rgba(122,88,52,0.24)',
                   }}
                   aria-label={
                     item
@@ -762,13 +771,17 @@ export function MergeBoard({
                               ? item.level >= MAX_GEN_PART_LEVEL
                                 ? 'bg-gradient-to-b from-[#FDE047] to-[#EAB308] border-[#A16207] text-[#422006]'
                                 : 'bg-gradient-to-b from-[#DBEAFE] to-[#93C5FD] border-[#2563EB] text-[#1E3A8A]'
-                              : item.level >= 7
-                                ? 'bg-gradient-to-b from-[#FFE57F] to-[#F5B727] border-[#B87D0E] text-[#4A2E07]'
-                                : item.level >= 5
-                                  ? 'bg-gradient-to-b from-[#FCE1EE] to-[#F5B2D3] border-[#C95C91] text-[#6E1A45]'
-                                  : item.level >= 3
-                                    ? 'bg-gradient-to-b from-[#E1F3FF] to-[#BAE1FA] border-[#5CA0D1] text-[#1A4B75]'
-                                    : 'bg-[#FFFDF8]/95 border-[#D6C2A3] text-[#4F3E30]'
+                              : item.level >= 11
+                                ? 'bg-gradient-to-b from-[#FF8FA3] via-[#E11D48] to-[#9F1239] border-[#FFE066] text-white'
+                                : item.level >= 9
+                                  ? 'bg-gradient-to-b from-[#C4B5FD] to-[#7C3AED] border-[#4C1D95] text-white'
+                                  : item.level >= 7
+                                    ? 'bg-gradient-to-b from-[#FFE57F] to-[#F5B727] border-[#B87D0E] text-[#4A2E07]'
+                                    : item.level >= 5
+                                      ? 'bg-gradient-to-b from-[#FCE1EE] to-[#F5B2D3] border-[#C95C91] text-[#6E1A45]'
+                                      : item.level >= 3
+                                        ? 'bg-gradient-to-b from-[#E1F3FF] to-[#BAE1FA] border-[#5CA0D1] text-[#1A4B75]'
+                                        : 'bg-[#FFFDF8]/95 border-[#D6C2A3] text-[#4F3E30]'
                           }`}
                         >
                           {item.kind === 'genPart' ? `Ч.${item.level}` : item.level}

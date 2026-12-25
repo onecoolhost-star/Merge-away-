@@ -10,7 +10,11 @@ export type ItemCategory =
   | 'art'
   | 'music'
   | 'picnic'
-  | 'camping';
+  | 'camping'
+  | 'marine'
+  | 'potions'
+  | 'astronomy'
+  | 'jewelry';
 export type BonusCategory = 'coin' | 'energy' | 'xp';
 export type ChainId = ItemCategory | BonusCategory;
 
@@ -26,7 +30,11 @@ export type GeneratorId =
   | 'gen_art'
   | 'gen_music'
   | 'gen_picnic'
-  | 'gen_camping';
+  | 'gen_camping'
+  | 'gen_marine'
+  | 'gen_potions'
+  | 'gen_astronomy'
+  | 'gen_jewelry';
 
 export type BoardEntityKind = 'item' | 'generator' | 'bonus' | 'genPart';
 
@@ -106,7 +114,7 @@ export interface Order {
 
 export interface TownTask {
   id: string;
-  chapter: number; // 1 or 2
+  chapter: number; // 1..4
   title: string;
   description: string;
   storyNote: string;

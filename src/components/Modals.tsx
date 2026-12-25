@@ -87,7 +87,7 @@ export function TitleOverlay({ hasSave, onStart }: TitleOverlayProps) {
         </div>
 
         <p className="relative text-xs sm:text-sm text-[#614935] mt-3 leading-relaxed max-w-[36ch] mx-auto font-semibold">
-          Зливайте 12 ланцюжків, збирайте генератори з деталей, крутіть «Колесо удачі» та відкривайте казкові локації!
+          Зливайте 16 ланцюжків (основні до 12 рівнів!), збирайте генератори з деталей, крутіть «Колесо удачі» та відкривайте казкові локації!
         </p>
 
         {/* Fanned storybook postcard strip */}
@@ -231,6 +231,10 @@ const ORDERED_CHAINS: ChainId[] = [
   'music',
   'picnic',
   'camping',
+  'marine',
+  'potions',
+  'astronomy',
+  'jewelry',
   'coin',
   'energy',
   'xp',
@@ -678,11 +682,24 @@ export function GameModals({
               const chain = CHAINS[cid];
               return (
                 <div key={cid}>
-                  <div className="flex items-baseline justify-between mb-2">
-                    <h3 className="font-display font-bold text-sm text-[#3D2D22]">
-                      {chain.title}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#8A7562] tabular-nums">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <h3 className="font-display font-bold text-sm text-[#3D2D22] truncate">
+                        {chain.title}
+                      </h3>
+                      {chain.kind === 'item' && (
+                        <span
+                          className={`text-[8.5px] font-extrabold px-1.5 py-0.5 rounded-full border shrink-0 ${
+                            chain.items.length >= 12
+                              ? 'bg-[#FEF3C7] border-[#FBBF24] text-[#92400E]'
+                              : 'bg-[#FCE7F3] border-[#F472B6] text-[#9D174D]'
+                          }`}
+                        >
+                          {chain.items.length >= 12 ? 'Основна' : 'Рідкісна'}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs font-semibold text-[#8A7562] tabular-nums shrink-0">
                       {chain.items.filter((i) => discoveredSet.has(discoveryKey(cid, i.level))).length}
                       /{chain.items.length}
                     </span>
@@ -1688,16 +1705,27 @@ export function GameModals({
               </span>
             </div>
 
-            {[1, 2].map((chapterNum) => {
+            {[1, 2, 3, 4].map((chapterNum) => {
               const chTasks = townTasks.filter((t) => t.chapter === chapterNum);
+              if (chTasks.length === 0) return null;
               const chDone = chTasks.filter((t) => t.completed).length;
               const firstIncompleteIdx = townTasks.findIndex((t) => !t.completed);
               const chapterTitle =
-                chapterNum === 1 ? 'Глава 1 · Світанок у містечку' : 'Глава 2 · Велике свято';
+                chapterNum === 1
+                  ? 'Глава 1 · Світанок у містечку'
+                  : chapterNum === 2
+                    ? 'Глава 2 · Велике свято'
+                    : chapterNum === 3
+                      ? 'Глава 3 · Морська гавань і алхімія'
+                      : 'Глава 4 · Зоряна обсерваторія';
               const postcardBg =
                 chapterNum === 1
                   ? BACKDROPS.find((b) => b.id === 'meadow')?.imageUrl
-                  : BACKDROPS.find((b) => b.id === 'evening')?.imageUrl;
+                  : chapterNum === 2
+                    ? BACKDROPS.find((b) => b.id === 'evening')?.imageUrl
+                    : chapterNum === 3
+                      ? BACKDROPS.find((b) => b.id === 'workshop')?.imageUrl
+                      : BACKDROPS.find((b) => b.id === 'winter')?.imageUrl;
 
               return (
                 <div key={chapterNum} className="flex flex-col gap-2">
@@ -2183,9 +2211,22 @@ export function GameModals({
 
               {/* Full sequence progression */}
               <div>
-                <h4 className="text-xs font-bold text-[#6C5D50] mb-2">
-                  Послідовність предметів ({chain.items.length})
-                </h4>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <h4 className="text-xs font-bold text-[#6C5D50]">
+                    Послідовність предметів ({chain.items.length})
+                  </h4>
+                  {chain.kind === 'item' && (
+                    <span
+                      className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full border ${
+                        chain.items.length >= 12
+                          ? 'bg-[#FEF3C7] border-[#FBBF24] text-[#92400E]'
+                          : 'bg-[#FCE7F3] border-[#F472B6] text-[#9D174D]'
+                      }`}
+                    >
+                      {chain.items.length >= 12 ? 'Основна · 12 рів.' : 'Рідкісна · 8 рів.'}
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-4 gap-2">
                   {chain.items.map((def, idx) => {
                     const isCurrent =

@@ -108,12 +108,23 @@ export function OrdersPanel({
       })()}
 
       <div
-        className="relative grid grid-cols-4 gap-1.5 p-[5px] rounded-[20px] border-2 border-[#FFF3D9]/65 shadow-[inset_0_2px_5px_rgba(47,30,18,0.28),0_2px_0_rgba(255,255,255,0.45)]"
+        className="relative grid grid-cols-4 gap-1.5 p-[5px] pb-[7px] rounded-[20px] border-2 border-[#FFF3D9]/75 shadow-[inset_0_2px_5px_rgba(47,30,18,0.28),0_3px_0_rgba(91,58,32,0.28),0_5px_12px_rgba(47,30,18,0.14)]"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(90deg, rgba(255,250,236,0.22) 0px, rgba(255,250,236,0.22) 16px, rgba(91,58,32,0.16) 16px, rgba(91,58,32,0.16) 32px), linear-gradient(180deg, rgba(138,90,53,0.46) 0%, rgba(91,58,32,0.48) 100%)',
+            'repeating-linear-gradient(90deg, rgba(255,250,236,0.28) 0px, rgba(255,250,236,0.28) 18px, rgba(91,58,32,0.14) 18px, rgba(91,58,32,0.14) 36px), linear-gradient(180deg, rgba(164,110,66,0.52) 0%, rgba(102,65,36,0.54) 100%)',
         }}
       >
+        {/* Playducky scalloped café awning fringe along bottom edge */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-[4px] inset-x-3 h-[6px] opacity-90"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 8px 0px, rgba(255,248,228,0.92) 0px, rgba(255,248,228,0.92) 5.5px, transparent 6px)',
+            backgroundSize: '16px 6px',
+            backgroundRepeat: 'repeat-x',
+          }}
+        />
         {orders.map((order, orderIdx) => {
           const citizen = CITIZENS[order.citizenId];
           const ready = canFulfillOrder(order, counts);
@@ -169,6 +180,11 @@ export function OrdersPanel({
                         : 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFBF2] to-[#F1E2CA] border-[#D4B488] shadow-[0_2.5px_0_#A68459,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:border-[#BA9766]'
               }`}
             >
+              {/* Subtle curved candy-gloss top sheen on every order ticket */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[4px] inset-x-1 h-4 rounded-t-[11px] bg-gradient-to-b from-white/70 to-transparent"
+              />
               {/* Glossy diagonal shimmer sweep on ready orders */}
               {ready && (
                 <span

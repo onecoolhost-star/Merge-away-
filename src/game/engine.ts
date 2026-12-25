@@ -83,7 +83,7 @@ export function createBubble(
   level: number,
   now = Date.now()
 ): BoardItem {
-  const gemCost = Math.max(2, Math.min(10, level * 2 - 2));
+  const gemCost = Math.max(2, Math.min(18, level * 2 - 2));
   return {
     id: createUid('bub'),
     kind: 'item',
@@ -188,6 +188,10 @@ const CITIZEN_BY_CAT: Record<ItemCategory, keyof typeof CITIZENS> = {
   music: 'barista',
   picnic: 'gardener',
   camping: 'carpenter',
+  marine: 'carpenter',
+  potions: 'gardener',
+  astronomy: 'barista',
+  jewelry: 'baker',
 };
 
 function randomInt(min: number, max: number): number {
@@ -200,8 +204,8 @@ export function generateOrder(
   existingIds: string[] = [],
   completedOrdersCount = 0
 ): Order {
-  // Effective difficulty ramps smoothly like Merge Away! with both level and completed orders
-  const difficulty = Math.max(1, playerLevel + Math.floor(completedOrdersCount / 5) * 0.4);
+  // Effective difficulty ramps smoothly with player level and completed orders
+  const difficulty = Math.max(1, playerLevel + Math.floor(completedOrdersCount / 5) * 0.45);
 
   const primaryCat = unlockedCategories[randomInt(0, unlockedCategories.length - 1)];
 
@@ -209,34 +213,78 @@ export function generateOrder(
   let maxTier = 3;
   let secondChance = 0;
   let secondMaxTier = 2;
+  let tripleChance = 0;
+  let tripleMaxTier = 3;
+  let pairChance = 0;
 
-  if (difficulty < 2) {
+  if (difficulty < 2.5) {
+    // Stage 1 (Lv 1–2): Gentle onboarding
     minTier = 2;
     maxTier = 3;
     secondChance = 0;
-  } else if (difficulty < 3) {
+  } else if (difficulty < 4.5) {
+    // Stage 2 (Lv 3–4): Intro dual orders
     minTier = 2;
     maxTier = 4;
-    secondChance = 0.28;
+    secondChance = 0.3;
     secondMaxTier = 3;
-  } else if (difficulty < 5) {
+  } else if (difficulty < 7) {
+    // Stage 3 (Lv 5–6): Pairs & mid-tier requests
     minTier = 3;
     maxTier = 5;
     secondChance = 0.48;
-    secondMaxTier = 3;
-  } else if (difficulty < 7) {
-    minTier = 3;
-    maxTier = 6;
-    secondChance = 0.65;
     secondMaxTier = 4;
-  } else {
+    pairChance = 0.24;
+  } else if (difficulty < 10) {
+    // Stage 4 (Lv 7–9): Solid mid-game variety
     minTier = 4;
-    maxTier = 8;
-    secondChance = 0.78;
+    maxTier = 6;
+    secondChance = 0.62;
+    secondMaxTier = 4;
+    pairChance = 0.3;
+  } else if (difficulty < 14) {
+    // Stage 5 (Lv 10–13): First triple master orders
+    minTier = 4;
+    maxTier = 7;
+    secondChance = 0.7;
     secondMaxTier = 5;
+    tripleChance = 0.25;
+    tripleMaxTier = 4;
+    pairChance = 0.32;
+  } else if (difficulty < 20) {
+    // Stage 6 (Lv 14–19): Challenging late-mid tier
+    minTier = 5;
+    maxTier = 8;
+    secondChance = 0.76;
+    secondMaxTier = 6;
+    tripleChance = 0.3;
+    tripleMaxTier = 5;
+    pairChance = 0.35;
+  } else if (difficulty < 26) {
+    // Stage 7 (Lv 20–25): High-tier mastery
+    minTier = 5;
+    maxTier = 9;
+    secondChance = 0.82;
+    secondMaxTier = 6;
+    tripleChance = 0.35;
+    tripleMaxTier = 5;
+    pairChance = 0.36;
+  } else {
+    // Stage 8 (Lv 26+): Endgame — occasional trophy Lv 11–12 orders!
+    const isTrophyOrder = Math.random() < 0.18;
+    minTier = isTrophyOrder ? 10 : 6;
+    maxTier = isTrophyOrder ? 12 : 10;
+    secondChance = isTrophyOrder ? 0.35 : 0.85;
+    secondMaxTier = isTrophyOrder ? 5 : 7;
+    tripleChance = isTrophyOrder ? 0 : 0.4;
+    tripleMaxTier = 6;
+    pairChance = 0.36;
   }
 
-  const primaryLevel = randomInt(minTier, Math.max(minTier, maxTier));
+  const primaryMax = getMaxLevel(primaryCat);
+  const clampedMin = Math.min(minTier, primaryMax);
+  const clampedMax = Math.min(maxTier, primaryMax);
+  const primaryLevel = randomInt(clampedMin, Math.max(clampedMin, clampedMax));
   const requirements: OrderRequirement[] = [
     { chainId: primaryCat, level: primaryLevel, count: 1 },
   ];
@@ -246,16 +294,40 @@ export function generateOrder(
   if (shouldAddSecond) {
     const others = unlockedCategories.filter((c) => c !== primaryCat);
     const secondCat = others[randomInt(0, others.length - 1)];
-    const secondLevel = randomInt(2, Math.max(2, Math.min(secondMaxTier, primaryLevel)));
+    const secondMax = getMaxLevel(secondCat);
+    // Keep reduced-chance 8-level chains slightly softer when picked as secondary items
+    const rareSoftCap = secondMax <= 8 ? Math.min(secondMaxTier, Math.max(2, secondMax - 1)) : secondMaxTier;
+    const secondCap = Math.min(rareSoftCap, primaryLevel, secondMax);
+    const secondLevel = randomInt(2, Math.max(2, secondCap));
     requirements.push({ chainId: secondCat, level: secondLevel, count: 1 });
   }
 
-  // On higher difficulty (level 5+), occasionally add a compact 2-item bonus challenge
+  // On higher stages (10+), occasionally issue a 3-item master order
   if (
-    difficulty >= 5 &&
+    tripleChance > 0 &&
+    unlockedCategories.length >= 3 &&
+    requirements.length === 2 &&
+    Math.random() < tripleChance
+  ) {
+    const used = new Set(requirements.map((r) => r.chainId));
+    const thirds = unlockedCategories.filter((c) => !used.has(c));
+    if (thirds.length > 0) {
+      const thirdCat = thirds[randomInt(0, thirds.length - 1)];
+      const thirdCap = Math.min(tripleMaxTier, getMaxLevel(thirdCat));
+      requirements.push({
+        chainId: thirdCat,
+        level: randomInt(3, Math.max(3, thirdCap)),
+        count: 1,
+      });
+    }
+  }
+
+  // Occasionally require a pair of a single mid-tier item for tactical variety
+  if (
+    pairChance > 0 &&
     requirements.length === 1 &&
     primaryLevel <= 5 &&
-    Math.random() < 0.3
+    Math.random() < pairChance
   ) {
     requirements[0].count = 2;
   }
@@ -264,17 +336,33 @@ export function generateOrder(
   let rewardXp = 0;
   for (const req of requirements) {
     const item = getItemDef(req.chainId, req.level);
-    rewardCoins += Math.round((item.sellValue * 2.1 + req.level * 4) * req.count);
-    rewardXp += Math.round((req.level * 6 + 6) * req.count);
+    rewardCoins += Math.round((item.sellValue * 1.85 + req.level * 3) * req.count);
+    // Mild exponential XP bonus so high-tier merges (Lv 6–12) feel genuinely rewarding
+    const xpPerItem = req.level * 6 + Math.pow(Math.max(0, req.level - 4), 1.65) * 4 + 4;
+    rewardXp += Math.round(xpPerItem * req.count);
   }
   const rewardGems =
-    primaryLevel >= 6 ? 2 : requirements.length > 1 || primaryLevel >= 4 || requirements[0].count > 1 ? 1 : 0;
+    primaryLevel >= 11
+      ? 5
+      : primaryLevel >= 9
+        ? 3
+        : requirements.length >= 3 || primaryLevel >= 7
+          ? 2
+          : requirements.length > 1 || primaryLevel >= 5 || requirements[0].count > 1
+            ? 1
+            : 0;
   const rewardStars =
-    primaryLevel >= 6 || (requirements.length > 1 && primaryLevel >= 5)
-      ? 3
-      : requirements.length > 1 || primaryLevel >= 4 || requirements[0].count > 1
-        ? 2
-        : 1;
+    primaryLevel >= 11
+      ? 6
+      : primaryLevel >= 9
+        ? 5
+        : requirements.length >= 3 || primaryLevel >= 7
+          ? 4
+          : primaryLevel >= 6 || (requirements.length > 1 && primaryLevel >= 5)
+            ? 3
+            : requirements.length > 1 || primaryLevel >= 4 || requirements[0].count > 1
+              ? 2
+              : 1;
 
   const citizenId = CITIZEN_BY_CAT[primaryCat];
   const citizen = CITIZENS[citizenId];
@@ -318,19 +406,23 @@ export function createInitialState(): SaveState {
   board[30] = createGenerator('gen_bakery', false); // Only 1 active starter generator!
   board[32] = createGenPart('garden', 1, false);    // Open part Lv 1 for Garden
   board[33] = createGenPart('garden', 1, true);     // Cobwebbed twin Lv 1 — merge during tutorial!
-  board[39] = createGenerator('gen_garden', true);  // Dusty locked Garden generator (unlocks at Lv 2!)
+  board[39] = createGenerator('gen_garden', true);  // Dusty locked Garden generator (unlocks at Lv 3!)
 
   // Row 6–8: Progressive cobwebbed frontier with blueprint previews
   board[42] = createBonus('xp', 1);
   board[44] = createItem('bakery', 4, true);
   board[46] = createItem('bakery', 3, true);
   board[48] = createItem('garden', 2, true);
-  board[50] = createGenPart('tools', 1, true);      // Lv 4 blueprint fragment
-  board[52] = createGenPart('coffee', 1, true);     // Lv 6 blueprint fragment
-  board[54] = createGenPart('football', 1, true);   // Lv 8 blueprint fragment
-  board[57] = createGenPart('tech', 1, true);       // Lv 10 blueprint fragment
-  board[59] = createGenPart('dolls', 1, true);      // Lv 12 blueprint fragment
-  board[61] = createGenPart('penguins', 1, true);   // Lv 14 blueprint fragment
+  board[50] = createGenPart('tools', 1, true);      // Lv 5 blueprint fragment
+  board[52] = createGenPart('coffee', 1, true);     // Lv 7 blueprint fragment
+  board[54] = createGenPart('football', 1, true);   // Lv 9 blueprint fragment
+  board[56] = createGenPart('marine', 1, true);     // Lv 25 blueprint fragment
+  board[57] = createGenPart('tech', 1, true);       // Lv 11 blueprint fragment
+  board[58] = createGenPart('potions', 1, true);    // Lv 27 blueprint fragment
+  board[59] = createGenPart('dolls', 1, true);      // Lv 13 blueprint fragment
+  board[60] = createGenPart('astronomy', 1, true);  // Lv 29 blueprint fragment
+  board[61] = createGenPart('penguins', 1, true);   // Lv 15 blueprint fragment
+  board[62] = createGenPart('jewelry', 1, true);    // Lv 31 blueprint fragment
 
   // Authentic Level 1 starting orders using only the unlocked Bakery generator!
   const orders: Order[] = [
@@ -382,7 +474,7 @@ export function createInitialState(): SaveState {
   ];
 
   return {
-    version: 3,
+    version: 5,
     board,
     storage: Array(6).fill(null),
     storageCapacity: 6,
@@ -390,10 +482,10 @@ export function createInitialState(): SaveState {
       createParcel('Подарунок новачка', { kind: 'bonus', chainId: 'energy', level: 2 }),
     ],
     orders,
-    coins: 20,
-    gems: 10,
+    coins: 15,
+    gems: 8,
     stars: 0,
-    energy: 80,
+    energy: 70,
     maxEnergy: MAX_ENERGY,
     lastEnergyAt: Date.now(),
     xp: 0,
@@ -698,7 +790,7 @@ export function loadSavedState(): SaveState | null {
 
     const cleaned: SaveState = {
       ...parsed,
-      version: 4,
+      version: 5,
       board,
       orders,
       discovered,

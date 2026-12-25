@@ -5,6 +5,7 @@ import {
   GENERATOR_RECHARGE_GEM_COST,
   GENERATORS,
   LOGIN_REWARDS,
+  MAX_ENERGY,
   MAX_GEN_PART_LEVEL,
   MAX_GENERATOR_LEVEL,
   MAX_STORAGE_CAPACITY,
@@ -237,6 +238,7 @@ export default function App() {
       let coins = prev.coins;
       let gems = prev.gems;
       let energy = prev.energy;
+      let maxEnergy = prev.maxEnergy;
       let board = [...prev.board];
       let parcels = [...prev.parcels];
       let discovered = [...prev.discovered];
@@ -247,9 +249,11 @@ export default function App() {
         xp -= getXpNeededForLevel(level);
         level += 1;
         leveledUp = true;
-        energy = Math.min(prev.maxEnergy + 30, energy + 35);
-        coins += level * 20;
-        gems += 3;
+        maxEnergy = Math.min(130, MAX_ENERGY + Math.floor(level / 5) * 5);
+        const energyBonus = Math.min(80, 35 + Math.floor(level / 3) * 5);
+        energy = Math.min(maxEnergy + 50, energy + energyBonus);
+        coins += Math.round(level * 28 + Math.pow(level, 1.35) * 12);
+        gems += level % 5 === 0 ? 6 : level % 3 === 0 ? 4 : 3;
 
         // Gradually unlock generators & drop starter assembly parts (harder progression!)
         let matchedUnlock = false;
@@ -348,7 +352,7 @@ export default function App() {
       }
 
       return {
-        next: { ...prev, xp, level, coins, gems, energy, board, parcels, discovered },
+        next: { ...prev, xp, level, coins, gems, energy, maxEnergy, board, parcels, discovered },
         leveledUp,
         unlockedGenIds,
       };

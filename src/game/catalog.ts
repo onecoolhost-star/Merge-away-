@@ -29,15 +29,15 @@ export const BOARD_ROWS = 9;
 export const BOARD_SIZE = BOARD_COLS * BOARD_ROWS;
 
 export const MAX_ENERGY = 100;
-export const ENERGY_RECHARGE_MS = 45_000; // +1 energy every 45s matching Merge Away! pacing
+export const ENERGY_RECHARGE_MS = 75_000; // +1 energy every 75s for a tougher, strategic pacing
 export const MAX_STORAGE_CAPACITY = 12;
 export const BUBBLE_DURATION_MS = 60_000; // 60s before bubble pops into bonus coin
-export const GENERATOR_RECHARGE_GEM_COST = 2;
-export const FREE_DAILY_ENERGY = 25;
-export const PIGGY_TARGET = 12;
-export const WHEEL_EXTRA_SPIN_GEM_COST = 3;
+export const GENERATOR_RECHARGE_GEM_COST = 3;
+export const FREE_DAILY_ENERGY = 20;
+export const PIGGY_TARGET = 16;
+export const WHEEL_EXTRA_SPIN_GEM_COST = 4;
 export const ORDER_STREAK_WINDOW_MS = 120_000; // 2 min hot streak window
-export const STAR_CHEST_TARGET = 8;
+export const STAR_CHEST_TARGET = 12;
 export const MAX_GEN_PART_LEVEL = 3; // Merge 1+1 -> 2, 2+2 -> 3, 3+3 -> full generator!
 export const MAX_GENERATOR_LEVEL = 5;
 
@@ -45,12 +45,12 @@ export function getGeneratorStats(def: GeneratorDef, level = 1) {
   const lv = Math.max(1, Math.min(MAX_GENERATOR_LEVEL, level));
   return {
     level: lv,
-    maxCharges: def.maxCharges + (lv - 1) * 3,
-    rechargeMs: Math.max(4_000, Math.round(def.rechargeMs * Math.pow(0.88, lv - 1))),
-    lv2Chance: Math.min(0.46, 0.14 + (lv - 1) * 0.08),
-    lv3Chance: lv >= 3 ? Math.min(0.24, (lv - 2) * 0.06) : 0,
-    upgradeCoinCost: Math.round(65 * lv + (lv - 1) * (lv - 1) * 55),
-    upgradeGemCost: 3 + lv * 2,
+    maxCharges: def.maxCharges + (lv - 1) * 2,
+    rechargeMs: Math.max(12_000, Math.round(def.rechargeMs * Math.pow(0.91, lv - 1))),
+    lv2Chance: Math.min(0.4, 0.1 + (lv - 1) * 0.07),
+    lv3Chance: lv >= 3 ? Math.min(0.2, (lv - 2) * 0.05) : 0,
+    upgradeCoinCost: Math.round(95 * lv + (lv - 1) * (lv - 1) * 85),
+    upgradeGemCost: 4 + lv * 3,
   };
 }
 
@@ -69,13 +69,17 @@ export const GENERATOR_DROP_POOLS: Record<
   gen_tools: { secondary: 'camping', rare: 'tech' },
   gen_coffee: { secondary: 'bakery', rare: 'art' },
   gen_football: { secondary: 'picnic', rare: 'music' },
-  gen_tech: { secondary: 'music', rare: 'tools' },
-  gen_dolls: { secondary: 'art', rare: 'penguins' },
-  gen_penguins: { secondary: 'dolls', rare: 'camping' },
-  gen_art: { secondary: 'dolls', rare: 'music' },
+  gen_tech: { secondary: 'music', rare: 'astronomy' },
+  gen_dolls: { secondary: 'art', rare: 'jewelry' },
+  gen_penguins: { secondary: 'dolls', rare: 'potions' },
+  gen_art: { secondary: 'dolls', rare: 'jewelry' },
   gen_music: { secondary: 'tech', rare: 'art' },
   gen_picnic: { secondary: 'bakery', rare: 'garden' },
-  gen_camping: { secondary: 'tools', rare: 'garden' },
+  gen_camping: { secondary: 'tools', rare: 'marine' },
+  gen_marine: { secondary: 'camping', rare: 'jewelry' },
+  gen_potions: { secondary: 'garden', rare: 'astronomy' },
+  gen_astronomy: { secondary: 'tech', rare: 'potions' },
+  gen_jewelry: { secondary: 'dolls', rare: 'marine' },
 };
 
 export function getGeneratorDropTable(genId: GeneratorId, genLevel = 1): GeneratorDropEntry[] {
@@ -177,8 +181,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Кошик пекаря',
     chainId: 'bakery',
     description: 'Створює борошно й тісто для солодкої випічки.',
-    maxCharges: 10,
-    rechargeMs: 12_000,
+    maxCharges: 9,
+    rechargeMs: 28_000,
     accent: '#C96F28',
     bgTint: '#FBF0E4',
     unlockLevel: 1,
@@ -188,121 +192,165 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Садовий ящик',
     chainId: 'garden',
     description: 'Дарує насіння та паростки для садових квітів.',
-    maxCharges: 10,
-    rechargeMs: 12_000,
+    maxCharges: 9,
+    rechargeMs: 30_000,
     accent: '#2B8259',
     bgTint: '#E9F5EE',
-    unlockLevel: 2,
+    unlockLevel: 3,
   },
   gen_tools: {
     id: 'gen_tools',
     name: 'Скринька майстра',
     chainId: 'tools',
     description: 'Видає цвяхи та шурупи для ремонту містечка.',
-    maxCharges: 10,
-    rechargeMs: 13_000,
+    maxCharges: 9,
+    rechargeMs: 32_000,
     accent: '#4C6482',
     bgTint: '#EBF0F6',
-    unlockLevel: 4,
+    unlockLevel: 5,
   },
   gen_coffee: {
     id: 'gen_coffee',
     name: 'Кавоварка',
     chainId: 'coffee',
     description: 'Зерна та еспресо для затишної кав’ярні.',
-    maxCharges: 10,
-    rechargeMs: 14_000,
+    maxCharges: 8,
+    rechargeMs: 34_000,
     accent: '#7A4B32',
     bgTint: '#F4EBE5',
-    unlockLevel: 6,
+    unlockLevel: 7,
   },
   gen_football: {
     id: 'gen_football',
     name: 'Спортивна сумка',
     chainId: 'football',
     description: 'Видає футбольне екіпірування та кубки.',
-    maxCharges: 10,
-    rechargeMs: 13_000,
+    maxCharges: 8,
+    rechargeMs: 34_000,
     accent: '#1E7E4E',
     bgTint: '#E6F5EC',
-    unlockLevel: 8,
+    unlockLevel: 9,
   },
   gen_tech: {
     id: 'gen_tech',
     name: 'Коробка гаджетів',
     chainId: 'tech',
     description: 'Збирає аксесуари та комп’ютерну техніку.',
-    maxCharges: 10,
-    rechargeMs: 14_000,
+    maxCharges: 8,
+    rechargeMs: 36_000,
     accent: '#2D6BA3',
     bgTint: '#E8F2FA',
-    unlockLevel: 10,
+    unlockLevel: 11,
   },
   gen_dolls: {
     id: 'gen_dolls',
     name: 'Скриня іграшок',
     chainId: 'dolls',
     description: 'Створює милі дитячі ляльки та аксесуари.',
-    maxCharges: 10,
-    rechargeMs: 13_500,
+    maxCharges: 8,
+    rechargeMs: 36_000,
     accent: '#C4537A',
     bgTint: '#FBEBF1',
-    unlockLevel: 12,
+    unlockLevel: 13,
   },
   gen_penguins: {
     id: 'gen_penguins',
     name: 'Крижана брила',
     chainId: 'penguins',
     description: 'Приховує крижинки, яйця та веселих пінгвінів.',
-    maxCharges: 10,
-    rechargeMs: 13_500,
+    maxCharges: 8,
+    rechargeMs: 38_000,
     accent: '#2A7B9B',
     bgTint: '#E6F4F9',
-    unlockLevel: 14,
+    unlockLevel: 15,
   },
   gen_art: {
     id: 'gen_art',
     name: 'Мольберт художника',
     chainId: 'art',
     description: 'Дарує олівці, фарби та полотна для шедеврів.',
-    maxCharges: 10,
-    rechargeMs: 14_000,
+    maxCharges: 8,
+    rechargeMs: 38_000,
     accent: '#9D4EDD',
     bgTint: '#F5ECFC',
-    unlockLevel: 16,
+    unlockLevel: 17,
   },
   gen_music: {
     id: 'gen_music',
     name: 'Музична скринька',
     chainId: 'music',
     description: 'Створює ноти та дзвінкі інструменти для свята.',
-    maxCharges: 10,
-    rechargeMs: 14_500,
+    maxCharges: 8,
+    rechargeMs: 40_000,
     accent: '#E05A47',
     bgTint: '#FDF0ED',
-    unlockLevel: 18,
+    unlockLevel: 19,
   },
   gen_picnic: {
     id: 'gen_picnic',
     name: 'Кошик для пікніка',
     chainId: 'picnic',
     description: 'Спокусливі ягоди та соковиті фрукти для всієї родини.',
-    maxCharges: 10,
-    rechargeMs: 13_500,
+    maxCharges: 8,
+    rechargeMs: 40_000,
     accent: '#E87B1E',
     bgTint: '#FFF3E6',
-    unlockLevel: 20,
+    unlockLevel: 21,
   },
   gen_camping: {
     id: 'gen_camping',
     name: 'Рюкзак туриста',
     chainId: 'camping',
     description: 'Спорядження для пригод, походів і мандрівок.',
-    maxCharges: 10,
-    rechargeMs: 15_000,
+    maxCharges: 8,
+    rechargeMs: 42_000,
     accent: '#2E7D6B',
     bgTint: '#E8F5F1',
-    unlockLevel: 22,
+    unlockLevel: 23,
+  },
+  gen_marine: {
+    id: 'gen_marine',
+    name: 'Скриня моряка',
+    chainId: 'marine',
+    description: 'Хвилі приносять мушлі, перлини та морські реліквії.',
+    maxCharges: 8,
+    rechargeMs: 44_000,
+    accent: '#2563EB',
+    bgTint: '#EAF2FF',
+    unlockLevel: 25,
+  },
+  gen_potions: {
+    id: 'gen_potions',
+    name: 'Котел алхіміка',
+    chainId: 'potions',
+    description: 'Варить трави, зілля та сяючі еліксири мани.',
+    maxCharges: 8,
+    rechargeMs: 45_000,
+    accent: '#65A30D',
+    bgTint: '#F2FCE2',
+    unlockLevel: 27,
+  },
+  gen_astronomy: {
+    id: 'gen_astronomy',
+    name: 'Зоряний телескоп',
+    chainId: 'astronomy',
+    description: 'Відкриває зоряний пил, сузір’я, планети та галактики.',
+    maxCharges: 8,
+    rechargeMs: 46_000,
+    accent: '#4F46E5',
+    bgTint: '#EEF0FF',
+    unlockLevel: 29,
+  },
+  gen_jewelry: {
+    id: 'gen_jewelry',
+    name: 'Ювелірна скринька',
+    chainId: 'jewelry',
+    description: 'Дарує самоцвіти, персні та королівські прикраси.',
+    maxCharges: 8,
+    rechargeMs: 48_000,
+    accent: '#C026D3',
+    bgTint: '#FDF0FF',
+    unlockLevel: 31,
   },
 };
 
@@ -322,6 +370,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Ягідний кекс', sellValue: 28 },
       { level: 7, name: 'Кремове тістечко', sellValue: 50 },
       { level: 8, name: 'Святковий торт', sellValue: 95 },
+      { level: 9, name: 'Карамельний еклер', sellValue: 170 },
+      { level: 10, name: 'Торт «Наполеон»', sellValue: 310 },
+      { level: 11, name: 'Вежа з макаронів', sellValue: 560 },
+      { level: 12, name: 'Королівський торт', sellValue: 1050 },
     ],
   },
   garden: {
@@ -339,6 +391,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Соняшник', sellValue: 28 },
       { level: 7, name: 'Святковий букет', sellValue: 50 },
       { level: 8, name: 'Королівська орхідея', sellValue: 95 },
+      { level: 9, name: 'Квітучий кущ', sellValue: 170 },
+      { level: 10, name: 'Садовий бонсай', sellValue: 310 },
+      { level: 11, name: 'Зелена альтанка', sellValue: 560 },
+      { level: 12, name: 'Дерево життя', sellValue: 1050 },
     ],
   },
   tools: {
@@ -356,6 +412,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Пила', sellValue: 28 },
       { level: 7, name: 'Електродриль', sellValue: 50 },
       { level: 8, name: 'Набір майстра', sellValue: 95 },
+      { level: 9, name: 'Болгарка', sellValue: 170 },
+      { level: 10, name: 'Циркулярна пила', sellValue: 310 },
+      { level: 11, name: 'Верстак майстра', sellValue: 560 },
+      { level: 12, name: 'Золотий кейс майстра', sellValue: 1050 },
     ],
   },
   coffee: {
@@ -373,6 +433,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Цитрусовий лимонад', sellValue: 36 },
       { level: 7, name: 'Гаряче какао', sellValue: 65 },
       { level: 8, name: 'Ягідний коктейль', sellValue: 120 },
+      { level: 9, name: 'Айс-лате', sellValue: 215 },
+      { level: 10, name: 'Кавовий сервіз', sellValue: 390 },
+      { level: 11, name: 'Френч-прес', sellValue: 700 },
+      { level: 12, name: 'Кавомашина гранд', sellValue: 1280 },
     ],
   },
   football: {
@@ -390,6 +454,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Футбольний м’яч', sellValue: 28 },
       { level: 7, name: 'Футбольні ворота', sellValue: 50 },
       { level: 8, name: 'Золотий кубок', sellValue: 100 },
+      { level: 9, name: 'Рукавички воротаря', sellValue: 185 },
+      { level: 10, name: 'Капітанська пов’язка', sellValue: 340 },
+      { level: 11, name: 'Золота бутса', sellValue: 610 },
+      { level: 12, name: 'Кубок чемпіонів', sellValue: 1120 },
     ],
   },
   tech: {
@@ -407,6 +475,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Планшет', sellValue: 30 },
       { level: 7, name: 'Ноутбук', sellValue: 56 },
       { level: 8, name: 'Ігровий комп’ютер', sellValue: 110 },
+      { level: 9, name: 'Розумний годинник', sellValue: 200 },
+      { level: 10, name: 'Квадрокоптер', sellValue: 365 },
+      { level: 11, name: 'VR-шолом', sellValue: 660 },
+      { level: 12, name: 'Квантовий сервер', sellValue: 1200 },
     ],
   },
   dolls: {
@@ -424,6 +496,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Лялькова коляска', sellValue: 29 },
       { level: 7, name: 'Ляльковий будиночок', sellValue: 54 },
       { level: 8, name: 'Театр ляльок', sellValue: 105 },
+      { level: 9, name: 'Чарівна карусель', sellValue: 195 },
+      { level: 10, name: 'Казковий замок', sellValue: 350 },
+      { level: 11, name: 'Королівська карета', sellValue: 640 },
+      { level: 12, name: 'Палац ляльок', sellValue: 1160 },
     ],
   },
   penguins: {
@@ -441,6 +517,10 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Пінгвін-капітан', sellValue: 30 },
       { level: 7, name: 'Королівський пінгвін', sellValue: 55 },
       { level: 8, name: 'Сім’я пінгвінів', sellValue: 110 },
+      { level: 9, name: 'Затишне іглу', sellValue: 200 },
+      { level: 10, name: 'Крижаний човен', sellValue: 365 },
+      { level: 11, name: 'Льодовий палац', sellValue: 660 },
+      { level: 12, name: 'Полярна імперія', sellValue: 1200 },
     ],
   },
   art: {
@@ -509,6 +589,74 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 6, name: 'Намет', sellValue: 36 },
       { level: 7, name: 'Мапа скарбів', sellValue: 66 },
       { level: 8, name: 'Зірка мандрівника', sellValue: 130 },
+    ],
+  },
+  marine: {
+    id: 'marine',
+    title: 'Морські скарби',
+    kind: 'item',
+    accent: '#2563EB',
+    bgTint: '#EAF2FF',
+    items: [
+      { level: 1, name: 'Мушля', sellValue: 1 },
+      { level: 2, name: 'Морська зірка', sellValue: 3 },
+      { level: 3, name: 'Корал', sellValue: 6 },
+      { level: 4, name: 'Перлина', sellValue: 12 },
+      { level: 5, name: 'Пляшка з картою', sellValue: 22 },
+      { level: 6, name: 'Якір', sellValue: 40 },
+      { level: 7, name: 'Штурвал', sellValue: 72 },
+      { level: 8, name: 'Скарб Нептуна', sellValue: 140 },
+    ],
+  },
+  potions: {
+    id: 'potions',
+    title: 'Алхімія та зілля',
+    kind: 'item',
+    accent: '#65A30D',
+    bgTint: '#F2FCE2',
+    items: [
+      { level: 1, name: 'Чарівна травинка', sellValue: 1 },
+      { level: 2, name: 'Колба з росою', sellValue: 3 },
+      { level: 3, name: 'Маленьке зілля', sellValue: 6 },
+      { level: 4, name: 'Світлячок у банці', sellValue: 12 },
+      { level: 5, name: 'Книга заклять', sellValue: 24 },
+      { level: 6, name: 'Кристал мани', sellValue: 42 },
+      { level: 7, name: 'Чарівний еліксир', sellValue: 76 },
+      { level: 8, name: 'Філософський камінь', sellValue: 148 },
+    ],
+  },
+  astronomy: {
+    id: 'astronomy',
+    title: 'Космос і зорі',
+    kind: 'item',
+    accent: '#4F46E5',
+    bgTint: '#EEF0FF',
+    items: [
+      { level: 1, name: 'Зоряний пил', sellValue: 1 },
+      { level: 2, name: 'Метеорит', sellValue: 3 },
+      { level: 3, name: 'Сузір’я', sellValue: 7 },
+      { level: 4, name: 'Серп місяця', sellValue: 13 },
+      { level: 5, name: 'Планета з кільцем', sellValue: 25 },
+      { level: 6, name: 'Космічна ракета', sellValue: 45 },
+      { level: 7, name: 'Обсерваторія', sellValue: 82 },
+      { level: 8, name: 'Галактична сфера', sellValue: 158 },
+    ],
+  },
+  jewelry: {
+    id: 'jewelry',
+    title: 'Ювелірна майстерня',
+    kind: 'item',
+    accent: '#C026D3',
+    bgTint: '#FDF0FF',
+    items: [
+      { level: 1, name: 'Самоцвіт', sellValue: 1 },
+      { level: 2, name: 'Брошка', sellValue: 4 },
+      { level: 3, name: 'Срібна каблучка', sellValue: 7 },
+      { level: 4, name: 'Сережки', sellValue: 14 },
+      { level: 5, name: 'Аметистовий кулон', sellValue: 26 },
+      { level: 6, name: 'Діадема', sellValue: 48 },
+      { level: 7, name: 'Золоте кольє', sellValue: 86 },
+      { level: 8, name: 'Королівська корона', sellValue: 170 },
     ],
   },
   coin: {
@@ -648,8 +796,106 @@ export const INITIAL_TOWN_TASKS: TownTask[] = [
     storyNote: 'Глава 2 завершена! Уся площа святкує вашу перемогу.',
     cost: 5,
     costCurrency: 'stars',
+    rewardGems: 14,
+    rewardEnergy: 70,
+    completed: false,
+  },
+  // Глава 3: Морська гавань і алхімія
+  {
+    id: 'task_pier',
+    chapter: 3,
+    title: 'Дерев’яний причал',
+    description: 'Укріпити берег для човнів мандрівників.',
+    storyNote: 'Шум прибою кличе до нових скарбів за горизонтом!',
+    cost: 5,
+    costCurrency: 'stars',
+    rewardGems: 10,
+    rewardEnergy: 55,
+    completed: false,
+  },
+  {
+    id: 'task_lighthouse',
+    chapter: 3,
+    title: 'Старий маяк',
+    description: 'Відновити вогонь, що веде кораблі додому.',
+    storyNote: 'Маяк знову освітлює шлях морякам у сутінках.',
+    cost: 6,
+    costCurrency: 'stars',
+    rewardGems: 12,
+    rewardEnergy: 60,
+    completed: false,
+  },
+  {
+    id: 'task_apothecary',
+    chapter: 3,
+    title: 'Лавка травника',
+    description: 'Облаштувати полиці для зілля й настоянок.',
+    storyNote: 'Теплий аромат м’яти та шавлії заповнює вуличку.',
+    cost: 6,
+    costCurrency: 'stars',
+    rewardGems: 14,
+    rewardEnergy: 65,
+    completed: false,
+  },
+  {
+    id: 'task_sea_gate',
+    chapter: 3,
+    title: 'Гавань капітана',
+    description: 'Урочисто відкрити морські ворота міста!',
+    storyNote: 'Глава 3 завершена! Перший корабель привозить дарунки.',
+    cost: 7,
+    costCurrency: 'stars',
+    rewardGems: 20,
+    rewardEnergy: 85,
+    completed: false,
+  },
+  // Глава 4: Зоряна обсерваторія
+  {
+    id: 'task_gem_shop',
+    chapter: 4,
+    title: 'Ювелірна вітрина',
+    description: 'Виставити найкращі самоцвіти на оксамиті.',
+    storyNote: 'Вітрина виблискує, мов скарбниця під ранковим сонцем.',
+    cost: 7,
+    costCurrency: 'stars',
+    rewardGems: 14,
+    rewardEnergy: 65,
+    completed: false,
+  },
+  {
+    id: 'task_planetarium',
+    chapter: 4,
+    title: 'Купол планетарію',
+    description: 'Намалювати золоті сузір’я на високій стелі.',
+    storyNote: 'Навіть удень тут сяють далекі планети та комети.',
+    cost: 8,
+    costCurrency: 'stars',
+    rewardGems: 16,
+    rewardEnergy: 75,
+    completed: false,
+  },
+  {
+    id: 'task_observatory',
+    chapter: 4,
+    title: 'Великий телескоп',
+    description: 'Налаштувати лінзи на найяскравішу зірку.',
+    storyNote: 'З висоти вежі відкривається весь світ пригод!',
+    cost: 8,
+    costCurrency: 'stars',
     rewardGems: 18,
-    rewardEnergy: 90,
+    rewardEnergy: 80,
+    completed: false,
+  },
+  {
+    id: 'task_star_crown',
+    chapter: 4,
+    title: 'Корона майстра',
+    description: 'Завершити грандіозну пригоду майстерні!',
+    storyNote: 'Глава 4 завершена! Ваше ім’я тепер легенда містечка!',
+    cost: 9,
+    costCurrency: 'stars',
+    rewardGems: 28,
+    rewardEnergy: 110,
     completed: false,
   },
 ];
@@ -735,6 +981,54 @@ export const STICKERS: StickerDef[] = [
     level: 4,
     rewardGems: 5,
   },
+  {
+    id: 'stk_marine',
+    title: 'Скарб моря',
+    description: 'Відкрийте предмет 5-го рівня у Морських скарбах.',
+    chainId: 'marine',
+    level: 5,
+    rewardGems: 4,
+  },
+  {
+    id: 'stk_potions',
+    title: 'Таємниця зілля',
+    description: 'Відкрийте предмет 5-го рівня в Алхімії.',
+    chainId: 'potions',
+    level: 5,
+    rewardGems: 4,
+  },
+  {
+    id: 'stk_astronomy',
+    title: 'Зоряний шлях',
+    description: 'Відкрийте предмет 5-го рівня у Космосі.',
+    chainId: 'astronomy',
+    level: 5,
+    rewardGems: 4,
+  },
+  {
+    id: 'stk_jewelry',
+    title: 'Блиск корони',
+    description: 'Відкрийте предмет 5-го рівня у Ювелірній справі.',
+    chainId: 'jewelry',
+    level: 5,
+    rewardGems: 5,
+  },
+  {
+    id: 'stk_chapter_3',
+    title: 'Капітан гавані',
+    description: 'Завершіть Главу 3 «Морська гавань і алхімія».',
+    chainId: 'marine',
+    level: 7,
+    rewardGems: 8,
+  },
+  {
+    id: 'stk_chapter_4',
+    title: 'Легенда зірок',
+    description: 'Завершіть Главу 4 «Зоряна обсерваторія».',
+    chainId: 'astronomy',
+    level: 8,
+    rewardGems: 12,
+  },
 ];
 
 export function isStickerUnlocked(stickerId: string, state: SaveState): boolean {
@@ -756,11 +1050,27 @@ export function isStickerUnlocked(stickerId: string, state: SaveState): boolean 
       return disc.has('dolls:5');
     case 'stk_penguins':
       return disc.has('penguins:5');
+    case 'stk_marine':
+      return disc.has('marine:5');
+    case 'stk_potions':
+      return disc.has('potions:5');
+    case 'stk_astronomy':
+      return disc.has('astronomy:5');
+    case 'stk_jewelry':
+      return disc.has('jewelry:5');
     case 'stk_webs':
       return (state.unlockedWebsCount ?? 0) >= 3;
     case 'stk_chapter_1':
       return state.townTasks
         .filter((t) => t.chapter === 1)
+        .every((t) => t.completed);
+    case 'stk_chapter_3':
+      return state.townTasks
+        .filter((t) => t.chapter === 3)
+        .every((t) => t.completed);
+    case 'stk_chapter_4':
+      return state.townTasks
+        .filter((t) => t.chapter === 4)
         .every((t) => t.completed);
     default:
       return false;
@@ -778,22 +1088,22 @@ export function createDailyQuests(): DailyQuest[] {
   return [
     {
       id: 'dq_merges',
-      title: 'Зроби 12 злиттів',
+      title: 'Зроби 18 злиттів',
       metric: 'merges',
-      target: 12,
+      target: 18,
       progress: 0,
-      rewardCoins: 25,
+      rewardCoins: 28,
       rewardGems: 1,
       rewardEnergy: 15,
       claimed: false,
     },
     {
       id: 'dq_spawns',
-      title: 'Використай 18 енергії',
+      title: 'Використай 28 енергії',
       metric: 'energySpent',
-      target: 18,
+      target: 28,
       progress: 0,
-      rewardCoins: 30,
+      rewardCoins: 35,
       rewardGems: 2,
       rewardEnergy: 20,
       rewardBonusItem: { chainId: 'energy', level: 2 },
@@ -801,11 +1111,11 @@ export function createDailyQuests(): DailyQuest[] {
     },
     {
       id: 'dq_orders',
-      title: 'Виконай 3 замовлення',
+      title: 'Виконай 4 замовлення',
       metric: 'orders',
-      target: 3,
+      target: 4,
       progress: 0,
-      rewardCoins: 45,
+      rewardCoins: 55,
       rewardGems: 3,
       rewardEnergy: 25,
       rewardBonusItem: { chainId: 'coin', level: 3 },
@@ -836,12 +1146,12 @@ export function getGenPartSellValue(level: number): number {
 }
 
 export function getXpNeededForLevel(level: number): number {
-  if (level <= 1) return 30;
-  return Math.round(30 + (level - 1) * 38 + (level - 1) * (level - 1) * 18);
+  if (level <= 1) return 45;
+  return Math.round(45 + (level - 1) * 42 + Math.pow(level - 1, 1.75) * 14);
 }
 
 export function getStorageExpandCost(currentCapacity: number): number {
-  return 45 + (currentCapacity - 6) * 35;
+  return 60 + (currentCapacity - 6) * 45;
 }
 
 export const BACKDROPS: BackdropDef[] = [
@@ -989,6 +1299,41 @@ export const SEASON_TIERS: SeasonTierDef[] = [
     rewardEnergy: 80,
     rewardDice: 4,
     bonusItem: { chainId: 'coin', level: 4, label: 'Головна скриня' },
+  },
+  {
+    tier: 11,
+    pointsNeeded: 405,
+    rewardCoins: 260,
+    rewardGems: 12,
+    rewardEnergy: 70,
+    rewardDice: 3,
+  },
+  {
+    tier: 12,
+    pointsNeeded: 490,
+    rewardCoins: 300,
+    rewardGems: 15,
+    rewardEnergy: 85,
+    rewardDice: 4,
+    bonusItem: { chainId: 'energy', level: 4, label: 'Сонячна сфера' },
+  },
+  {
+    tier: 13,
+    pointsNeeded: 585,
+    rewardCoins: 360,
+    rewardGems: 18,
+    rewardEnergy: 95,
+    rewardDice: 4,
+    bonusItem: { chainId: 'xp', level: 4, label: 'Медаль майстра' },
+  },
+  {
+    tier: 14,
+    pointsNeeded: 700,
+    rewardCoins: 480,
+    rewardGems: 26,
+    rewardEnergy: 120,
+    rewardDice: 6,
+    bonusItem: { chainId: 'coin', level: 5, label: 'Скарбниця сезону' },
   },
 ];
 

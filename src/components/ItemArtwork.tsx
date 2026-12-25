@@ -208,6 +208,46 @@ function SharedDefs() {
         <stop offset="0%" stopColor="#C0F7ED" stopOpacity="0.95" />
         <stop offset="100%" stopColor="#0D9488" stopOpacity="0.0" />
       </radialGradient>
+      <linearGradient id="ma-marine" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#CBE4FF" />
+        <stop offset="30%" stopColor="#4F90F7" />
+        <stop offset="74%" stopColor="#2563EB" />
+        <stop offset="100%" stopColor="#163E99" />
+      </linearGradient>
+      <linearGradient id="ma-lime" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#ECFFB8" />
+        <stop offset="30%" stopColor="#A3E635" />
+        <stop offset="74%" stopColor="#65A30D" />
+        <stop offset="100%" stopColor="#3B6107" />
+      </linearGradient>
+      <linearGradient id="ma-indigo" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#DADFFF" />
+        <stop offset="30%" stopColor="#818CF8" />
+        <stop offset="74%" stopColor="#4F46E5" />
+        <stop offset="100%" stopColor="#2E268A" />
+      </linearGradient>
+      <linearGradient id="ma-magenta" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#FFD4FF" />
+        <stop offset="30%" stopColor="#E879F9" />
+        <stop offset="74%" stopColor="#C026D3" />
+        <stop offset="100%" stopColor="#7A1387" />
+      </linearGradient>
+      <radialGradient id="ma-glow-marine" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#C7E2FF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#2563EB" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-potions" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#E6FFB8" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#65A30D" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-astronomy" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#D6DCFF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#4F46E5" stopOpacity="0.0" />
+      </radialGradient>
+      <radialGradient id="ma-glow-jewelry" cx="50%" cy="45%" r="52%">
+        <stop offset="0%" stopColor="#FCCFFF" stopOpacity="0.95" />
+        <stop offset="100%" stopColor="#C026D3" stopOpacity="0.0" />
+      </radialGradient>
       <radialGradient id="ma-glow-coin" cx="50%" cy="45%" r="52%">
         <stop offset="0%" stopColor="#FFF5B3" stopOpacity="0.95" />
         <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.0" />
@@ -249,6 +289,10 @@ const CHAIN_STYLE: Record<
   music: { accent: '#F43F5E', soft: '#FFE0E8', deep: '#881337', glow: '#FFC2D3', sparkle: '#FFF0F4' },
   picnic: { accent: '#F97316', soft: '#FFEAD6', deep: '#7C2D12', glow: '#FFD1A6', sparkle: '#FFF4E0' },
   camping: { accent: '#0D9488', soft: '#CDF7F0', deep: '#134E4A', glow: '#9BECE0', sparkle: '#E8FFFB' },
+  marine: { accent: '#2563EB', soft: '#DCEBFF', deep: '#1E3A8A', glow: '#B8D6FF', sparkle: '#EEF6FF' },
+  potions: { accent: '#65A30D', soft: '#EEFCCD', deep: '#365314', glow: '#D5F799', sparkle: '#F7FFE6' },
+  astronomy: { accent: '#4F46E5', soft: '#E2E6FF', deep: '#312E81', glow: '#C4CCFF', sparkle: '#F0F2FF' },
+  jewelry: { accent: '#C026D3', soft: '#FBE6FF', deep: '#701A75', glow: '#F2BFFF', sparkle: '#FFF0FF' },
   coin: { accent: '#F59E0B', soft: '#FFF6C2', deep: '#8C5006', glow: '#FFE785', sparkle: '#FFF9CC' },
   energy: { accent: '#EAB308', soft: '#FFF9C9', deep: '#854D0E', glow: '#FFEF8A', sparkle: '#FFFFFF' },
   xp: { accent: '#3B82F6', soft: '#DAEFFF', deep: '#1E3A8A', glow: '#A8D8FF', sparkle: '#F0F8FF' },
@@ -267,6 +311,10 @@ const PEDESTAL_COLORS: Partial<Record<ChainId, { ring: string; base: string; top
   music: { ring: '#9E3224', base: '#ED4E68', top: '#FFE3E8' },
   picnic: { ring: '#A6520F', base: '#F07D1E', top: '#FFEDCC' },
   camping: { ring: '#175244', base: '#209E8C', top: '#CCF7F0' },
+  marine: { ring: '#1E3A8A', base: '#3B82F6', top: '#DBEAFE' },
+  potions: { ring: '#365314', base: '#84CC16', top: '#ECFCCB' },
+  astronomy: { ring: '#312E81', base: '#6366F1', top: '#E0E7FF' },
+  jewelry: { ring: '#701A75', base: '#D946EF', top: '#FAE8FF' },
 };
 
 function TwinkleStar({
@@ -300,7 +348,13 @@ function ItemStyleBackdrop({ chainId, level }: { chainId: ChainId; level: number
   return (
     <g>
       {/* Cohesive chain-colored radial aura behind every item */}
-      <circle cx="32" cy="33" r={level >= 6 ? 31 : 28.5} fill={glowId} opacity={level >= 6 ? 0.72 : level >= 3 ? 0.56 : 0.42} />
+      <circle
+        cx="32"
+        cy="33"
+        r={level >= 10 ? 31.5 : level >= 6 ? 31 : 28.5}
+        fill={glowId}
+        opacity={level >= 10 ? 0.92 : level >= 6 ? 0.72 : level >= 3 ? 0.56 : 0.42}
+      />
       {level >= 2 && (
         <g>
           {/* Subtle Playducky 2.5D tinted enamel cushion linking items of the same chain */}
@@ -311,9 +365,9 @@ function ItemStyleBackdrop({ chainId, level }: { chainId: ChainId; level: number
             height={level >= 6 ? 53 : 50}
             rx={level >= 6 ? 15 : 14}
             fill={cs.soft}
-            opacity={level >= 6 ? 0.78 : level >= 4 ? 0.62 : 0.42}
-            stroke={level >= 6 ? '#F5B82E' : cs.accent}
-            strokeWidth={level >= 6 ? 2.4 : level >= 4 ? 1.9 : 1.3}
+            opacity={level >= 10 ? 0.9 : level >= 6 ? 0.78 : level >= 4 ? 0.62 : 0.42}
+            stroke={level >= 11 ? '#E11D48' : level >= 9 ? '#8B5CF6' : level >= 6 ? '#F5B82E' : cs.accent}
+            strokeWidth={level >= 10 ? 2.8 : level >= 6 ? 2.4 : level >= 4 ? 1.9 : 1.3}
           />
           {level >= 4 && (
             <rect
@@ -323,9 +377,9 @@ function ItemStyleBackdrop({ chainId, level }: { chainId: ChainId; level: number
               height={level >= 6 ? 47 : 44}
               rx={level >= 6 ? 12 : 11}
               fill="url(#ma-item-shine)"
-              stroke={cs.accent}
-              strokeWidth={level >= 6 ? 1.4 : 0}
-              strokeOpacity="0.45"
+              stroke={level >= 10 ? '#FFE066' : cs.accent}
+              strokeWidth={level >= 10 ? 1.9 : level >= 6 ? 1.4 : 0}
+              strokeOpacity={level >= 10 ? 0.85 : 0.45}
             />
           )}
         </g>
@@ -342,7 +396,7 @@ function ItemTierSparkles({ chainId, level }: { chainId: ChainId; level: number 
       <TwinkleStar
         x={level >= 6 ? 53 : 52}
         y={level >= 6 ? 11 : 12}
-        r={level >= 8 ? 5.8 : level >= 6 ? 4.8 : 3.8}
+        r={level >= 11 ? 6.4 : level >= 8 ? 5.8 : level >= 6 ? 4.8 : 3.8}
         fill={level >= 6 ? '#FFE96A' : cs.sparkle}
         stroke={S}
       />
@@ -350,13 +404,31 @@ function ItemTierSparkles({ chainId, level }: { chainId: ChainId; level: number 
         <TwinkleStar
           x={11.5}
           y={13.5}
-          r={level >= 8 ? 4.2 : 3.3}
-          fill={cs.sparkle}
+          r={level >= 10 ? 4.8 : level >= 8 ? 4.2 : 3.3}
+          fill={level >= 11 ? '#FFF4A3' : cs.sparkle}
           stroke={cs.deep}
         />
       )}
       {level >= 8 && (
-        <circle cx="53.5" cy="49" r="2.2" fill="#FFF7B2" stroke={cs.deep} strokeWidth="0.9" />
+        <circle cx="53.5" cy="49" r={level >= 10 ? 2.6 : 2.2} fill="#FFF7B2" stroke={cs.deep} strokeWidth="0.9" />
+      )}
+      {level >= 10 && (
+        <TwinkleStar
+          x={11}
+          y={50}
+          r={level >= 12 ? 4.2 : 3.2}
+          fill="#FFFFFF"
+          stroke={level >= 12 ? '#D97706' : cs.deep}
+        />
+      )}
+      {level >= 12 && (
+        <TwinkleStar
+          x={52.5}
+          y={49.5}
+          r={4.2}
+          fill="#FFE96A"
+          stroke={S}
+        />
       )}
     </g>
   );
@@ -735,6 +807,92 @@ function renderGenerator(chainId: ChainId) {
         </g>
       );
 
+    case 'marine': // Скриня моряка — морська кобальтова скриня з перлиною й якорем!
+      return (
+        <g>
+          <GeneratorPedestal chainId="marine" />
+          {/* Curved vaulted chest lid */}
+          <path d="M8 29 C8 13 18 10 32 10 C46 10 56 13 56 29 Z" fill="url(#ma-marine)" stroke={S} strokeWidth="3" strokeLinejoin="round" />
+          <path d="M16 17 Q32 12 48 17" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.55" />
+          {/* Chunky navy-cobalt chest body */}
+          <rect x="8" y="27" width="48" height="29" rx="8" fill="url(#ma-marine)" stroke={S} strokeWidth="3" />
+          {/* Brass horizontal & vertical bands */}
+          <rect x="17" y="12" width="6" height="44" rx="1.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.9" />
+          <rect x="41" y="12" width="6" height="44" rx="1.5" fill="url(#ma-brass)" stroke={S} strokeWidth="1.9" />
+          <rect x="6" y="25" width="52" height="6" rx="2.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+          {/* Glowing pearl medallion lock */}
+          <circle cx="32" cy="29.5" r="7" fill="url(#ma-brass)" stroke={S} strokeWidth="2.2" />
+          <circle cx="32" cy="29.5" r="3.8" fill="#F0F8FF" stroke="#1E3A8A" strokeWidth="1.2" />
+          {/* Cute white anchor emblem */}
+          <path d="M32 39 V50 M27 42 H37 M26 47 C26 51.5 38 51.5 38 47" stroke="#DBEAFE" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        </g>
+      );
+
+    case 'potions': // Котел алхіміка — пухкий лаймово-смарагдовий котел із бульбашками!
+      return (
+        <g>
+          <GeneratorPedestal chainId="potions" />
+          {/* Bubbling magical potion spheres floating up */}
+          <circle cx="24" cy="14" r="5" fill="url(#ma-lime)" stroke={S} strokeWidth="2" />
+          <circle cx="36" cy="9.5" r="4.2" fill="#D9F99D" stroke={S} strokeWidth="1.9" />
+          <circle cx="43" cy="17" r="3.2" fill="url(#ma-lime)" stroke={S} strokeWidth="1.7" />
+          {/* Side cauldron handles */}
+          <circle cx="9.5" cy="34" r="6" fill="none" stroke="url(#ma-brass)" strokeWidth="4" />
+          <circle cx="54.5" cy="34" r="6" fill="none" stroke="url(#ma-brass)" strokeWidth="4" />
+          {/* Plump iron-emerald cauldron body */}
+          <ellipse cx="32" cy="39" rx="22" ry="18.5" fill="#2F3B27" stroke={S} strokeWidth="3" />
+          {/* Glowing lime elixir surface peeking out */}
+          <ellipse cx="32" cy="23.5" rx="19" ry="7" fill="url(#ma-lime)" stroke={S} strokeWidth="2.5" />
+          {/* Thick brass collar rim */}
+          <ellipse cx="32" cy="24.5" rx="20.5" ry="6.2" fill="none" stroke="url(#ma-brass)" strokeWidth="3" />
+          {/* Glowing alchemy rune drop on front */}
+          <path d="M32 33 C26 41 25 46 32 49 C39 46 38 41 32 33 Z" fill="url(#ma-lime)" stroke={S} strokeWidth="2" />
+          <ellipse cx="29.5" cy="42" rx="1.6" ry="3" fill="#FFFFFF" opacity="0.65" />
+        </g>
+      );
+
+    case 'astronomy': // Зоряний телескоп — блискучий індиго-золотий телескоп на тринозі!
+      return (
+        <g>
+          <GeneratorPedestal chainId="astronomy" />
+          {/* Sturdy brass tripod legs */}
+          <path d="M31 37 L16 55.5 M33 37 L48 55.5 M32 37 V56" stroke="url(#ma-brass)" strokeWidth="4.2" strokeLinecap="round" />
+          <path d="M31 37 L16 55.5 M33 37 L48 55.5 M32 37 V56" stroke={S} strokeWidth="1.2" strokeLinecap="round" opacity="0.4" />
+          {/* Main tilted indigo telescope barrel */}
+          <g transform="rotate(-32 32 28)">
+            <rect x="8" y="21" width="44" height="14" rx="5" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.8" />
+            <rect x="18" y="20" width="5" height="16" rx="1.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
+            <rect x="37" y="19" width="6" height="18" rx="2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
+            {/* Wide glowing glass lens */}
+            <ellipse cx="52" cy="28" rx="5" ry="9" fill="#E0E7FF" stroke={S} strokeWidth="2.4" />
+            <ellipse cx="52.5" cy="26" rx="2" ry="4" fill="#FFFFFF" opacity="0.85" />
+            <line x1="15" y1="24.5" x2="34" y2="24.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.55" />
+          </g>
+          {/* Floating little crescent star accent */}
+          <circle cx="32" cy="37" r="4.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+
+    case 'jewelry': // Ювелірна скринька — розкішна маджента-скринька з короною!
+      return (
+        <g>
+          <GeneratorPedestal chainId="jewelry" />
+          {/* Open lid behind box */}
+          <path d="M10 26 L16 10 H48 L54 26 Z" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.8" strokeLinejoin="round" />
+          <path d="M15 24 L19 13 H45 L49 24 Z" fill="#FAE8FF" stroke={S} strokeWidth="1.6" />
+          {/* Golden gem crown peeking out of velvet box */}
+          <path d="M21 26 L23 16 L28 21 L32 13 L36 21 L41 16 L43 26 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <circle cx="32" cy="21.5" r="2.8" fill="url(#ma-magenta)" stroke="#FFFFFF" strokeWidth="1" />
+          {/* Plush rounded jewelry chest base */}
+          <rect x="7" y="27" width="50" height="28" rx="8" fill="url(#ma-magenta)" stroke={S} strokeWidth="3" />
+          {/* Golden front trim and diamond clasp */}
+          <rect x="7" y="26" width="50" height="6" rx="2.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+          <polygon points="32,33 38,41 32,49 26,41" fill="#FAE8FF" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <polygon points="32,36 35,41 32,46 29,41" fill="url(#ma-magenta)" />
+          <line x1="13" y1="36" x2="21" y2="36" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.5" />
+        </g>
+      );
+
     case 'penguins': // Крижане іглу з величезним усміхненим пінгвінчиком!
     default:
       return (
@@ -859,7 +1017,6 @@ function renderBakery(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={25} cy={55} />
@@ -872,6 +1029,72 @@ function renderBakery(level: number) {
           <circle cx="42.5" cy="19.5" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
           <rect x="29.8" y="9" width="4.4" height="12" rx="1.2" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
           <path d="M32 2 C35.5 5.5 35.5 10 32 10 C28.5 10 28.5 5.5 32 2 Z" fill="url(#ma-gold)" stroke="#C2740A" strokeWidth="1.3" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={51} />
+          <g transform="rotate(-18 32 32)">
+            <rect x="8.5" y="22" width="47" height="20" rx="10" fill="url(#ma-crust)" stroke={S} strokeWidth="2.4" />
+            <path d="M10 31.5 C15 26 23 26 28 31.5 C33 26 41 26 46 31.5 C50 28 53 31 54 31.5" fill="none" stroke="url(#ma-cream)" strokeWidth="4.2" strokeLinecap="round" />
+            <path d="M10.5 27.5 C11.5 19.5 22 18.5 32 18.5 C42 18.5 52.5 19.5 53.5 27.5 C48 25 41 29.5 35 26.5 C28 24 22 29.5 10.5 27.5 Z" fill="url(#ma-honey)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+            <path d="M17 22.5 H38" stroke="url(#ma-gloss)" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx="24" cy="24" r="1.9" fill="#FFF3B0" />
+            <circle cx="38" cy="23.5" r="1.9" fill="#FFFFFF" />
+            <circle cx="46" cy="25" r="1.6" fill="#FFF3B0" />
+          </g>
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={54} />
+          <ellipse cx="32" cy="51.5" rx="23.5" ry="5.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <rect x="11" y="42" width="42" height="7" rx="2" fill="url(#ma-crust)" stroke={S} strokeWidth="2.1" />
+          <rect x="12.5" y="36.5" width="39" height="6" rx="1.6" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
+          <rect x="11" y="30" width="42" height="7" rx="2" fill="url(#ma-honey)" stroke={S} strokeWidth="2.1" />
+          <rect x="12.5" y="24.5" width="39" height="6" rx="1.6" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
+          <rect x="11" y="17.5" width="42" height="7.5" rx="2.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
+          <path d="M14 21 Q23 18 32 21 T50 21" stroke="#FFF7E2" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <path d="M18 17.5 L26 11 L32 15.5 L38 11 L46 17.5 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
+          <circle cx="32" cy="11.5" r="2.6" fill="#FFF6B3" stroke={S} strokeWidth="1.4" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={21} cy={55} />
+          <ellipse cx="32" cy="53" rx="20" ry="4.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <rect x="14" y="41.5" width="11.5" height="9.5" rx="4.5" fill="url(#ma-crust)" stroke={S} strokeWidth="1.8" />
+          <rect x="26.2" y="41.5" width="11.5" height="9.5" rx="4.5" fill="url(#ma-honey)" stroke={S} strokeWidth="1.8" />
+          <rect x="38.5" y="41.5" width="11.5" height="9.5" rx="4.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.8" />
+          <rect x="19.5" y="31.5" width="12" height="9.5" rx="4.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
+          <rect x="32.5" y="31.5" width="12" height="9.5" rx="4.5" fill="url(#ma-crust)" stroke={S} strokeWidth="1.9" />
+          <rect x="24" y="21.5" width="16" height="9.5" rx="4.5" fill="url(#ma-honey)" stroke={S} strokeWidth="2" />
+          <path d="M24.5 26 H39.5" stroke="#FFF7E2" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="32" cy="14" r="6" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <ellipse cx="30" cy="12" rx="2.2" ry="1.3" fill="#FFFFFF" opacity="0.85" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={26} cy={56} />
+          <ellipse cx="32" cy="53" rx="25.5" ry="5.5" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" />
+          <rect x="9.5" y="38.5" width="45" height="14" rx="4" fill="url(#ma-honey)" stroke={S} strokeWidth="2.3" />
+          <path d="M9.5 41 Q15 47 20.5 41 T32 41 T43.5 41 T54.5 41 V38.5 H9.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.5" />
+          <rect x="15.5" y="26.5" width="33" height="12.5" rx="3.5" fill="url(#ma-crust)" stroke={S} strokeWidth="2.2" />
+          <path d="M15.5 29 Q21 34 26.5 29 T37.5 29 T48.5 29 V26.5 H15.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.4" />
+          <rect x="21.5" y="16.5" width="21" height="10.5" rx="3" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" />
+          <path d="M23 16.5 L25 7.5 L32 12.5 L39 7.5 L41 16.5 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="25" cy="7.5" r="2.2" fill="#FFFFFF" stroke={S} strokeWidth="1.2" />
+          <circle cx="32" cy="11.5" r="2.4" fill="#FFEC99" stroke={S} strokeWidth="1.2" />
+          <circle cx="39" cy="7.5" r="2.2" fill="#FFFFFF" stroke={S} strokeWidth="1.2" />
+          <circle cx="15" cy="48" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1" />
+          <circle cx="32" cy="48" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1" />
+          <circle cx="49" cy="48" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1" />
         </g>
       );
   }
@@ -964,7 +1187,6 @@ function renderGarden(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={17} cy={55} />
@@ -977,6 +1199,67 @@ function renderGarden(level: number) {
           <ellipse cx="26.5" cy="30" rx="5.8" ry="6.2" transform="rotate(15 26.5 30)" fill="#E8FFF0" stroke={S} strokeWidth="2" />
           <ellipse cx="37.5" cy="30" rx="5.8" ry="6.2" transform="rotate(-15 37.5 30)" fill="#E8FFF0" stroke={S} strokeWidth="2" />
           <circle cx="32" cy="23" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={22} cy={55} />
+          <circle cx="20" cy="36" r="11" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
+          <circle cx="44" cy="36" r="11" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
+          <circle cx="32" cy="25" r="13.5" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" />
+          <circle cx="24" cy="40" r="9.5" fill="url(#ma-green)" stroke={S} strokeWidth="2" />
+          <circle cx="40" cy="40" r="9.5" fill="url(#ma-green)" stroke={S} strokeWidth="2" />
+          <rect x="13" y="45" width="38" height="8" rx="4" fill="url(#ma-wood)" stroke={S} strokeWidth="2.1" />
+          <circle cx="21" cy="31" r="3.8" fill="#E8FFF0" stroke={S} strokeWidth="1.5" />
+          <circle cx="34" cy="22" r="4.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <circle cx="43" cy="33" r="3.8" fill="#E8FFF0" stroke={S} strokeWidth="1.5" />
+          <circle cx="30" cy="36" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.5" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={20} cy={55} />
+          <path d="M16 42 H48 L43 54 H21 Z" fill="url(#ma-wood)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <rect x="14" y="39.5" width="36" height="5" rx="2.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
+          <path d="M32 41 C28 33 35 28 30 22 M31 32 C24 30 21 28 19 25 M32 29 C39 27 42 25 44 22" stroke="#6E4423" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+          <ellipse cx="18" cy="24" rx="9" ry="6" fill="url(#ma-green)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="45" cy="22" rx="9" ry="6" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="31" cy="16" rx="11.5" ry="7.2" fill="url(#ma-green)" stroke={S} strokeWidth="2.2" />
+          <circle cx="31" cy="14" r="3.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={55} />
+          <rect x="11" y="25" width="6" height="28" rx="2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <rect x="47" y="25" width="6" height="28" rx="2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <path d="M9 50 H55" stroke="url(#ma-emerald)" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M7 26 C11 11 53 11 57 26 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M16 25 C16 14 48 14 48 25" fill="none" stroke="url(#ma-emerald)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="32" cy="10" r="4.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+          <circle cx="20" cy="24" r="3.2" fill="#E8FFF0" stroke={S} strokeWidth="1.4" />
+          <circle cx="32" cy="22" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" />
+          <circle cx="44" cy="24" r="3.2" fill="#E8FFF0" stroke={S} strokeWidth="1.4" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={56} />
+          <path d="M26 53 C27 42 25 36 22 29 M38 53 C37 42 39 36 42 29 M32 54 V27" stroke="#6E4423" strokeWidth="5.2" strokeLinecap="round" fill="none" />
+          <circle cx="19" cy="24" r="10.5" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
+          <circle cx="45" cy="24" r="10.5" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.2" />
+          <circle cx="32" cy="16" r="12.5" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" />
+          <circle cx="26" cy="26" r="8.5" fill="url(#ma-green)" stroke={S} strokeWidth="1.9" />
+          <circle cx="38" cy="26" r="8.5" fill="url(#ma-green)" stroke={S} strokeWidth="1.9" />
+          <circle cx="32" cy="15" r="4.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+          <circle cx="19" cy="22" r="2.8" fill="#FFF3B0" stroke={S} strokeWidth="1.2" />
+          <circle cx="45" cy="22" r="2.8" fill="#FFF3B0" stroke={S} strokeWidth="1.2" />
+          <ellipse cx="32" cy="53" rx="18" ry="4" fill="url(#ma-green)" stroke={S} strokeWidth="2" />
         </g>
       );
   }
@@ -1070,7 +1353,6 @@ function renderTools(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={23} cy={55} />
@@ -1081,6 +1363,59 @@ function renderTools(level: number) {
           <path d="M23 24 L41 41" stroke="url(#ma-gold)" strokeWidth="5" strokeLinecap="round" />
           <circle cx="32" cy="32" r="5.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
           <path d="M14 19 H35" stroke="url(#ma-gloss)" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={54} />
+          <circle cx="44" cy="26" r="11.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.3" />
+          <circle cx="44" cy="26" r="4.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
+          <rect x="8.5" y="26" width="31" height="16" rx="6" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <path d="M14 42 L10 52 H21 L24 42 Z" fill="url(#ma-slate)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M35 19 C40 13 48 13 53 18" fill="none" stroke="url(#ma-slate)" strokeWidth="3.8" strokeLinecap="round" />
+          <line x1="14" y1="30" x2="30" y2="30" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={23} cy={55} />
+          <circle cx="32" cy="31" r="20" fill="url(#ma-steel)" stroke={S} strokeWidth="2.4" strokeDasharray="7 3" />
+          <circle cx="32" cy="31" r="15.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.2" />
+          <path d="M18 32 H46" stroke="url(#ma-red)" strokeWidth="7" strokeLinecap="round" />
+          <path d="M14 16 C22 10 42 10 50 16 V27 H14 Z" fill="url(#ma-red)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <circle cx="32" cy="31" r="5" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <rect x="15" y="45" width="34" height="7" rx="3" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={26} cy={55} />
+          <rect x="10" y="29" width="8" height="24" rx="2" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          <rect x="46" y="29" width="8" height="24" rx="2" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          <rect x="13" y="44" width="38" height="6" rx="2" fill="url(#ma-red)" stroke={S} strokeWidth="1.9" />
+          <rect x="6" y="23" width="52" height="9" rx="3" fill="url(#ma-red)" stroke={S} strokeWidth="2.4" />
+          <rect x="16" y="13" width="16" height="10" rx="2.5" fill="url(#ma-steel)" stroke={S} strokeWidth="2.1" />
+          <rect x="38" y="16" width="12" height="7" rx="2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+          <circle cx="24" cy="18" r="2.2" fill="url(#ma-slate)" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={26} cy={56} />
+          <path d="M22 15 V9.5 C22 7 42 7 42 9.5 V15" fill="none" stroke="url(#ma-gold)" strokeWidth="4.8" strokeLinecap="round" />
+          <rect x="7.5" y="15" width="49" height="39" rx="6" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" />
+          <rect x="12" y="20" width="40" height="29" rx="3.5" fill="url(#ma-red)" stroke={S} strokeWidth="2" />
+          <rect x="19" y="14" width="6" height="8" rx="1.8" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
+          <rect x="39" y="14" width="6" height="8" rx="1.8" fill="url(#ma-steel)" stroke={S} strokeWidth="1.7" />
+          <path d="M22 42 L41 25" stroke="url(#ma-steel)" strokeWidth="5.2" strokeLinecap="round" />
+          <path d="M23 25 L41 42" stroke="url(#ma-gold)" strokeWidth="5.2" strokeLinecap="round" />
+          <circle cx="32" cy="33.5" r="6" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <path d="M13 24 H33" stroke="url(#ma-gloss)" strokeWidth="2.6" strokeLinecap="round" />
         </g>
       );
   }
@@ -1167,7 +1502,6 @@ function renderCoffee(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={16} cy={55} />
@@ -1179,6 +1513,61 @@ function renderCoffee(level: number) {
           <circle cx="24" cy="18" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
           <circle cx="32" cy="16.5" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
           <circle cx="40" cy="18" r="3.6" fill="#4E2610" stroke="#F5E1CE" strokeWidth="1" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={16} cy={55} />
+          <line x1="37" y1="5" x2="32" y2="26" stroke="#633219" strokeWidth="4" strokeLinecap="round" />
+          <path d="M18 19 H46 L42.5 53 H21.5 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M20.5 34 H43.5 L41.5 51.5 H22.5 Z" fill="url(#ma-coffee)" />
+          <rect x="24" y="25" width="7.5" height="7" rx="1.8" transform="rotate(14 24 25)" fill="#FFFFFF" stroke="#965632" strokeWidth="1.2" opacity="0.9" />
+          <rect x="33.5" y="27" width="7" height="6.8" rx="1.8" transform="rotate(-12 33.5 27)" fill="#FFFFFF" stroke="#965632" strokeWidth="1.2" opacity="0.9" />
+          <ellipse cx="32" cy="19" rx="14" ry="4" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={55} />
+          <ellipse cx="32" cy="52" rx="25" ry="4.8" fill="url(#ma-brass)" stroke={S} strokeWidth="2.1" />
+          <path d="M40 24 C49 24 49 38 40 39" fill="none" stroke="url(#ma-copper)" strokeWidth="4.2" />
+          <path d="M14 22 H40 L37 47 H17 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M14 29 L7 22 L15 24" fill="url(#ma-cream)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <ellipse cx="27" cy="22" rx="13" ry="4.5" fill="url(#ma-coffee)" stroke={S} strokeWidth="2" />
+          <circle cx="27" cy="15.5" r="3.4" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <rect x="39" y="34" width="14" height="14" rx="4" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" />
+          <ellipse cx="46" cy="34" rx="7" ry="2.6" fill="url(#ma-coffee)" stroke={S} strokeWidth="1.6" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={19} cy={55} />
+          <path d="M43 24 C53 24 53 45 43 45" fill="none" stroke="url(#ma-coffee)" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="17" y="16" width="26" height="36" rx="4" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" />
+          <rect x="19" y="30" width="22" height="20" rx="2" fill="url(#ma-coffee)" />
+          <rect x="15" y="15" width="30" height="6" rx="2.5" fill="url(#ma-copper)" stroke={S} strokeWidth="2" />
+          <rect x="15" y="47" width="30" height="6" rx="2.5" fill="url(#ma-copper)" stroke={S} strokeWidth="2" />
+          <line x1="30" y1="7.5" x2="30" y2="30" stroke="url(#ma-brass)" strokeWidth="3.6" />
+          <circle cx="30" cy="7.5" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={56} />
+          <rect x="10" y="12" width="44" height="41" rx="6" fill="url(#ma-copper)" stroke={S} strokeWidth="2.5" />
+          <rect x="15" y="17" width="34" height="12" rx="3" fill="url(#ma-brass)" stroke={S} strokeWidth="2" />
+          <circle cx="24" cy="23" r="3.6" fill="url(#ma-cream)" stroke={S} strokeWidth="1.6" />
+          <circle cx="40" cy="23" r="3.6" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <rect x="17" y="32" width="30" height="16" rx="3" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          <rect x="27" y="31" width="10" height="6" rx="1.5" fill="url(#ma-steel)" stroke={S} strokeWidth="1.5" />
+          <path d="M25 39 H39 L37 48 H27 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
+          <ellipse cx="32" cy="39" rx="7" ry="2.2" fill="url(#ma-coffee)" />
+          <rect x="7" y="50" width="50" height="5.5" rx="2.5" fill="url(#ma-coffee)" stroke={S} strokeWidth="2" />
         </g>
       );
   }
@@ -1269,7 +1658,6 @@ function renderFootball(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={20} cy={56} />
@@ -1280,6 +1668,58 @@ function renderFootball(level: number) {
           <rect x="19" y="48" width="26" height="7.5" rx="2.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.2" />
           <path d="M22.5 17 L24 30" stroke="url(#ma-gloss)" strokeWidth="3.5" strokeLinecap="round" />
           <polygon points="32,18.5 34.2,23.5 39.5,23.5 35.2,26.8 36.8,32 32,28.8 27.2,32 28.8,26.8 24.5,23.5 29.8,23.5" fill="#FFFFFF" opacity="0.92" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={55} />
+          <path d="M12 29 C10 17 17 11 23 15 L27 25 L31 32 V50 H14 Z" fill="url(#ma-green)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M52 29 C54 17 47 11 41 15 L37 25 L33 32 V50 H50 Z" fill="url(#ma-emerald)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <rect x="13" y="44" width="19" height="8" rx="3" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          <rect x="32" y="44" width="19" height="8" rx="3" fill="url(#ma-slate)" stroke={S} strokeWidth="2" />
+          <rect x="17" y="25" width="9" height="14" rx="4" fill="url(#ma-cream)" opacity="0.82" />
+          <rect x="38" y="25" width="9" height="14" rx="4" fill="url(#ma-cream)" opacity="0.82" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={22} cy={53} />
+          <ellipse cx="32" cy="34" rx="23" ry="12" fill="url(#ma-green)" stroke={S} strokeWidth="2.4" />
+          <ellipse cx="32" cy="31" rx="16.5" ry="7.2" fill="#E6F5EC" stroke={S} strokeWidth="2" />
+          <rect x="10" y="32" width="44" height="7" rx="3" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" />
+          <text x="32" y="29" textAnchor="middle" fontSize="16" fontWeight="900" fill="url(#ma-emerald)" stroke={S} strokeWidth="0.9" fontFamily="Rubik, sans-serif">
+            C
+          </text>
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={55} />
+          <path d="M10 22 L25 20 L34 34 L52 38 C56 39 56 47 52 49 H10 C7 49 7 43 8.5 38 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M22 30 L37 42" stroke="#FFFFFF" strokeWidth="3.8" strokeLinecap="round" />
+          <path d="M17 35 L29 44" stroke="url(#ma-emerald)" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="8" y="46" width="47" height="6" rx="2.5" fill="url(#ma-wood)" stroke={S} strokeWidth="2.1" />
+          <circle cx="14" cy="52" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="29" cy="52" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+          <circle cx="46" cy="52" r="2.2" fill="url(#ma-gold)" stroke={S} strokeWidth="1.2" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={22} cy={56} />
+          <path d="M16 14 C5 14 5 31 20 33" fill="none" stroke="url(#ma-gold)" strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M48 14 C59 14 59 31 44 33" fill="none" stroke="url(#ma-gold)" strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M16.5 11 H47.5 L43.5 33 C42 40 37.5 43 32 43 C26.5 43 22 40 20.5 33 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="27.5" y="41.5" width="9" height="8" fill="url(#ma-emerald)" stroke={S} strokeWidth="2" />
+          <rect x="16" y="48.5" width="32" height="7.5" rx="3" fill="url(#ma-green)" stroke={S} strokeWidth="2.2" />
+          <circle cx="32" cy="24" r="7.5" fill="url(#ma-cream)" stroke={S} strokeWidth="1.9" />
+          <polygon points="32,19 35.5,22 34.2,26.5 29.8,26.5 28.5,22" fill="url(#ma-slate)" />
+          <path d="M21 15 L23 28" stroke="url(#ma-gloss)" strokeWidth="3.2" strokeLinecap="round" />
         </g>
       );
   }
@@ -1378,7 +1818,6 @@ function renderTech(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={27} cy={56} />
@@ -1391,6 +1830,60 @@ function renderTech(level: number) {
           <rect x="18.5" y="40" width="6.5" height="5.5" fill="url(#ma-steel)" />
           <rect x="11.5" y="45" width="20.5" height="4" rx="1.6" fill="url(#ma-steel)" stroke={S} strokeWidth="1.6" />
           <rect x="6.5" y="50" width="30" height="5.5" rx="1.8" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={18} cy={55} />
+          <rect x="23" y="6.5" width="18" height="49" rx="5" fill="url(#ma-blue)" stroke={S} strokeWidth="2.2" />
+          <rect x="16" y="16" width="32" height="30" rx="9" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
+          <rect x="20" y="20" width="24" height="22" rx="6" fill="url(#ma-ice)" />
+          <line x1="32" y1="31" x2="32" y2="23" stroke="#1D2D44" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="32" y1="31" x2="38" y2="33" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="48" y="27" width="4.5" height="8" rx="2" fill="url(#ma-steel)" stroke={S} strokeWidth="1.6" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={54} />
+          <ellipse cx="14" cy="18" rx="9.5" ry="3.2" fill="url(#ma-ice)" stroke={S} strokeWidth="1.8" />
+          <ellipse cx="50" cy="18" rx="9.5" ry="3.2" fill="url(#ma-ice)" stroke={S} strokeWidth="1.8" />
+          <line x1="14" y1="20" x2="26" y2="30" stroke="url(#ma-steel)" strokeWidth="4.2" strokeLinecap="round" />
+          <line x1="50" y1="20" x2="38" y2="30" stroke="url(#ma-steel)" strokeWidth="4.2" strokeLinecap="round" />
+          <rect x="21" y="27" width="22" height="14" rx="6" fill="url(#ma-blue)" stroke={S} strokeWidth="2.3" />
+          <circle cx="32" cy="34" r="5" fill="url(#ma-slate)" stroke={S} strokeWidth="1.8" />
+          <circle cx="32" cy="34" r="2.3" fill="url(#ma-screen)" />
+          <path d="M22 41 L18 49 H46 L42 41" fill="none" stroke="url(#ma-slate)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={53} />
+          <path d="M12 24 C12 10 52 10 52 24" fill="none" stroke="url(#ma-slate)" strokeWidth="5.2" strokeLinecap="round" />
+          <rect x="8" y="23" width="48" height="22" rx="10" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
+          <rect x="12" y="27" width="40" height="14" rx="7" fill="url(#ma-blue)" stroke="#FFFFFF" strokeWidth="1.2" />
+          <path d="M16 34 C22 29 30 39 38 30 C43 27 46 31 48 34" fill="none" stroke="url(#ma-screen)" strokeWidth="3" strokeLinecap="round" />
+          <path d="M26 45 C29 39 35 39 38 45" fill="url(#ma-cream)" stroke={S} strokeWidth="1.8" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={56} />
+          <rect x="11" y="9" width="42" height="46" rx="5.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.5" />
+          {[16, 28, 40].map((y) => (
+            <g key={y}>
+              <rect x="15.5" y={y} width="33" height="9" rx="2.5" fill="url(#ma-blue)" stroke={S} strokeWidth="1.6" />
+              <circle cx="21" cy={y + 4.5} r="2.2" fill="url(#ma-screen)" />
+              <circle cx="28" cy={y + 4.5} r="2.2" fill="#FFFFFF" />
+              <rect x="34" y={y + 3} width="11" height="3" rx="1.2" fill="url(#ma-ice)" />
+            </g>
+          ))}
+          <circle cx="32" cy="12" r="2.2" fill="url(#ma-ice)" />
         </g>
       );
   }
@@ -1493,7 +1986,6 @@ function renderDolls(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={26} cy={56} />
@@ -1504,6 +1996,66 @@ function renderDolls(level: number) {
           <circle cx="32" cy="33.5" r="6.5" fill="#FCE0C4" stroke={S} strokeWidth="1.7" />
           <path d="M26.5 46 C26.5 39.5 37.5 39.5 37.5 46 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
           <rect x="5.5" y="47" width="53" height="7.5" rx="2.8" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={23} cy={56} />
+          <rect x="11" y="46" width="42" height="7.5" rx="3.5" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" />
+          <line x1="20" y1="24" x2="20" y2="46" stroke="url(#ma-gold)" strokeWidth="3.2" />
+          <line x1="32" y1="21" x2="32" y2="46" stroke="url(#ma-gold)" strokeWidth="3.6" />
+          <line x1="44" y1="24" x2="44" y2="46" stroke="url(#ma-gold)" strokeWidth="3.2" />
+          <path d="M9 26 L32 8 L55 26 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M18 26 L32 10 L46 26 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="1.7" />
+          <circle cx="32" cy="7.5" r="3.5" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" />
+          <circle cx="20" cy="36" r="4.5" fill="#FFB8CE" stroke={S} strokeWidth="1.6" />
+          <circle cx="44" cy="36" r="4.5" fill="#FFB8CE" stroke={S} strokeWidth="1.6" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={24} cy={56} />
+          <polygon points="10,24 16,9 22,24" fill="url(#ma-pink)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="42,24 48,9 54,24" fill="url(#ma-pink)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="24,18 32,4 40,18" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+          <rect x="11" y="23" width="10" height="31" rx="2" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" />
+          <rect x="43" y="23" width="10" height="31" rx="2" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" />
+          <rect x="21" y="18" width="22" height="36" rx="2" fill="#FFF0F5" stroke={S} strokeWidth="2.2" />
+          <path d="M27 54 V40 C27 35 37 35 37 40 V54 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2" />
+          <circle cx="32" cy="27" r="4" fill="url(#ma-pink)" stroke={S} strokeWidth="1.6" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={56} />
+          <circle cx="32" cy="31" r="17" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" />
+          <circle cx="32" cy="31" r="12" fill="url(#ma-pink)" stroke={S} strokeWidth="2" />
+          <circle cx="32" cy="31" r="6" fill="#FFF5F8" stroke={S} strokeWidth="1.7" />
+          <path d="M12 29 H52" stroke="url(#ma-gold)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="19" cy="49" r="6.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.2" />
+          <circle cx="45" cy="49" r="6.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.2" />
+          <circle cx="19" cy="49" r="2.5" fill="url(#ma-gold)" />
+          <circle cx="45" cy="49" r="2.5" fill="url(#ma-gold)" />
+          <path d="M26 14 L28 7 L32 11 L36 7 L38 14 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" strokeLinejoin="round" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={27} cy={56} />
+          <rect x="6" y="47" width="52" height="7.5" rx="3" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+          <polygon points="8,24 14,10 20,24" fill="url(#ma-pink)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="44,24 50,10 56,24" fill="url(#ma-pink)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="22,19 32,3 42,19" fill="url(#ma-pink)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <rect x="9" y="24" width="46" height="24" rx="2.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" />
+          <rect x="14" y="29" width="8" height="10" rx="2" fill="#FFB8CE" stroke={S} strokeWidth="1.6" />
+          <rect x="42" y="29" width="8" height="10" rx="2" fill="#FFB8CE" stroke={S} strokeWidth="1.6" />
+          <path d="M26 48 V34 C26 28 38 28 38 34 V48 Z" fill="url(#ma-pink)" stroke={S} strokeWidth="2.1" />
+          <circle cx="32" cy="14" r="3.8" fill="url(#ma-gold)" stroke={S} strokeWidth="1.7" />
         </g>
       );
   }
@@ -1607,7 +2159,6 @@ function renderPenguins(level: number) {
         </g>
       );
     case 8:
-    default:
       return (
         <g>
           <GroundShadow rx={26} cy={55} />
@@ -1627,6 +2178,58 @@ function renderPenguins(level: number) {
           <circle cx="29.5" cy="39" r="1.5" fill={S} />
           <circle cx="34.5" cy="39" r="1.5" fill={S} />
           <polygon points="30,41 34,41 32,44.2" fill="url(#ma-gold)" />
+        </g>
+      );
+    case 9:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={55} />
+          <path d="M9 48 C9 20 22 14 32 14 C42 14 55 20 55 48 Z" fill="url(#ma-ice)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M12 34 H52 M18 24 H46 M32 14 V34 M22 34 V48 M42 34 V48" stroke="#FFFFFF" strokeWidth="1.9" opacity="0.85" />
+          <path d="M24 48 V37 C24 31 40 31 40 37 V48 Z" fill="url(#ma-slate)" stroke={S} strokeWidth="2.2" />
+          <rect x="7" y="47" width="50" height="7" rx="3.2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+    case 10:
+      return (
+        <g>
+          <GroundShadow rx={25} cy={55} />
+          <path d="M9 36 H55 L46 50 H18 Z" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M12 36 H52 L48 42 H16 Z" fill="url(#ma-ice)" />
+          <line x1="30" y1="36" x2="30" y2="10" stroke="url(#ma-wood)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M30 12 L48 31 H30 Z" fill="url(#ma-cream)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+          <circle cx="22" cy="30" r="6" fill="url(#ma-slate)" stroke={S} strokeWidth="1.9" />
+          <polygon points="18,30 23,32 18,34" fill="url(#ma-gold)" />
+          <path d="M7 51 Q18 47 32 51 T57 51" fill="none" stroke="url(#ma-ice)" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      );
+    case 11:
+      return (
+        <g>
+          <GroundShadow rx={26} cy={56} />
+          <polygon points="10,27 16,10 22,27" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="42,27 48,10 54,27" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="22,22 32,4 42,22" fill="url(#ma-ice)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <rect x="11" y="25" width="42" height="27" rx="3" fill="url(#ma-cream)" stroke={S} strokeWidth="2.3" />
+          <path d="M26 52 V38 C26 32 38 32 38 38 V52 Z" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2" />
+          <rect x="15" y="32" width="7" height="8" rx="1.5" fill="url(#ma-ice)" stroke={S} strokeWidth="1.5" />
+          <rect x="42" y="32" width="7" height="8" rx="1.5" fill="url(#ma-ice)" stroke={S} strokeWidth="1.5" />
+        </g>
+      );
+    case 12:
+    default:
+      return (
+        <g>
+          <GroundShadow rx={26} cy={56} />
+          <ellipse cx="32" cy="52" rx="26" ry="5.5" fill="url(#ma-ice)" stroke={S} strokeWidth="2.1" />
+          <path d="M11 49 C12 24 22 14 32 14 C42 14 52 24 53 49 Z" fill="url(#ma-ice-deep)" stroke={S} strokeWidth="2.3" />
+          <ellipse cx="32" cy="37" rx="14.5" ry="15.5" fill="url(#ma-slate)" stroke={S} strokeWidth="2.4" />
+          <ellipse cx="32" cy="40" rx="9.5" ry="11" fill="url(#ma-cream)" />
+          <path d="M20 20 L23 8 L32 14 L41 8 L44 20 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.1" strokeLinejoin="round" />
+          <circle cx="32" cy="14" r="2.6" fill="url(#ma-ice)" stroke={S} strokeWidth="1.2" />
+          <circle cx="27" cy="29" r="2" fill="#FFFFFF" />
+          <circle cx="37" cy="29" r="2" fill="#FFFFFF" />
+          <polygon points="28,31 36,31 32,36" fill="url(#ma-gold)" stroke={S} strokeWidth="1.6" strokeLinejoin="round" />
         </g>
       );
   }
@@ -2167,6 +2770,373 @@ function renderGenPart(chainId: ChainId, level: number) {
   );
 }
 
+function renderMarine(level: number) {
+  switch (level) {
+    case 1: // Мушля
+      return (
+        <g>
+          <GroundShadow rx={19} cy={53} />
+          <path d="M12 36 C12 18 22 12 32 12 C42 12 52 18 52 36 L40 50 H24 Z" fill="url(#ma-marine)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M32 14 V48 M23 18 L28 48 M41 18 L36 48 M16 27 L25 48 M48 27 L39 48" stroke="#DBEAFE" strokeWidth="1.9" strokeLinecap="round" opacity="0.72" />
+          <rect x="22" y="47" width="20" height="5" rx="2.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+    case 2: // Морська зірка
+      return (
+        <g>
+          <GroundShadow rx={19} cy={54} />
+          <path d="M32 9 L39 24 L55 25.5 L42.5 36.5 L46.5 52.5 L32 44 L17.5 52.5 L21.5 36.5 L9 25.5 L25 24 Z" fill="url(#ma-marine)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="32" cy="31" r="4.2" fill="#DBEAFE" />
+          <circle cx="26" cy="28" r="1.8" fill="#FFFFFF" />
+          <circle cx="38" cy="28" r="1.8" fill="#FFFFFF" />
+          <circle cx="32" cy="20" r="1.8" fill="#FFFFFF" />
+        </g>
+      );
+    case 3: // Корал
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <path d="M32 52 V28 M32 36 C24 34 18 28 19 20 M32 34 C40 32 46 25 45 17 M25 28 C25 21 28 15 32 13 M39 26 C39 19 36 16 32 14" stroke={S} strokeWidth="9.5" strokeLinecap="round" fill="none" />
+          <path d="M32 52 V28 M32 36 C24 34 18 28 19 20 M32 34 C40 32 46 25 45 17 M25 28 C25 21 28 15 32 13 M39 26 C39 19 36 16 32 14" stroke="url(#ma-marine)" strokeWidth="5.5" strokeLinecap="round" fill="none" />
+          <circle cx="19" cy="19" r="3.2" fill="#DBEAFE" />
+          <circle cx="45" cy="16" r="3.2" fill="#DBEAFE" />
+          <circle cx="32" cy="12" r="3.2" fill="#DBEAFE" />
+        </g>
+      );
+    case 4: // Перлина
+      return (
+        <g>
+          <GroundShadow rx={22} cy={54} />
+          <path d="M10 38 C10 20 20 12 32 12 C44 12 54 20 54 38 Z" fill="url(#ma-marine)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M10 38 C10 49 20 53 32 53 C44 53 54 49 54 38 Z" fill="#1E3A8A" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <circle cx="32" cy="36" r="11.5" fill="url(#ma-cream)" stroke={S} strokeWidth="2.4" />
+          <ellipse cx="28" cy="31" rx="4" ry="2.6" fill="#FFFFFF" transform="rotate(-25 28 31)" />
+        </g>
+      );
+    case 5: // Пляшка з картою
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <g transform="rotate(28 32 32)">
+            <rect x="27" y="9" width="10" height="10" rx="2" fill="url(#ma-wood)" stroke={S} strokeWidth="2" />
+            <rect x="26" y="16" width="12" height="8" rx="2" fill="url(#ma-marine)" stroke={S} strokeWidth="2.2" />
+            <rect x="19" y="23" width="26" height="29" rx="9" fill="url(#ma-marine)" stroke={S} strokeWidth="2.5" opacity="0.92" />
+            <rect x="26" y="31" width="12" height="16" rx="2.5" transform="rotate(-12 32 39)" fill="url(#ma-cream)" stroke="#1E3A8A" strokeWidth="1.6" />
+            <line x1="23" y1="29" x2="23" y2="45" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+          </g>
+        </g>
+      );
+    case 6: // Якір
+      return (
+        <g>
+          <GroundShadow rx={18} cy={55} />
+          <circle cx="32" cy="14" r="5" fill="none" stroke="url(#ma-marine)" strokeWidth="4.2" />
+          <path d="M32 19 V51 M21 26 H43 M14 39 C14 55 50 55 50 39" stroke={S} strokeWidth="9" strokeLinecap="round" fill="none" />
+          <path d="M32 19 V51 M21 26 H43 M14 39 C14 55 50 55 50 39" stroke="url(#ma-marine)" strokeWidth="4.8" strokeLinecap="round" fill="none" />
+          <circle cx="32" cy="14" r="5" fill="none" stroke="url(#ma-gold)" strokeWidth="2.2" />
+        </g>
+      );
+    case 7: // Штурвал
+      return (
+        <g>
+          <GroundShadow rx={21} cy={55} />
+          {[0, 45, 90, 135].map((d) => (
+            <line key={d} x1="32" y1="8" x2="32" y2="56" stroke={S} strokeWidth="6" strokeLinecap="round" transform={`rotate(${d} 32 32)`} />
+          ))}
+          {[0, 45, 90, 135].map((d) => (
+            <line key={`b-${d}`} x1="32" y1="8" x2="32" y2="56" stroke="url(#ma-marine)" strokeWidth="2.8" strokeLinecap="round" transform={`rotate(${d} 32 32)`} />
+          ))}
+          <circle cx="32" cy="32" r="15" fill="none" stroke={S} strokeWidth="7.5" />
+          <circle cx="32" cy="32" r="15" fill="none" stroke="url(#ma-marine)" strokeWidth="4" />
+          <circle cx="32" cy="32" r="6" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" />
+        </g>
+      );
+    case 8: // Скарб Нептуна
+    default:
+      return (
+        <g>
+          <GroundShadow rx={22} cy={56} />
+          <rect x="12" y="29" width="40" height="24" rx="6" fill="url(#ma-marine)" stroke={S} strokeWidth="2.6" />
+          <path d="M12 31 L18 19 H46 L52 31 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32 23 V7 M24 19 V11 M40 19 V11 M24 19 Q32 23 40 19" stroke="url(#ma-gold)" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          <circle cx="32" cy="40" r="6.5" fill="#DBEAFE" stroke={S} strokeWidth="2" />
+          <circle cx="32" cy="40" r="3.2" fill="url(#ma-marine)" />
+        </g>
+      );
+  }
+}
+
+function renderPotions(level: number) {
+  switch (level) {
+    case 1: // Чарівна травинка
+      return (
+        <g>
+          <GroundShadow rx={14} cy={54} />
+          <path d="M32 52 V24" stroke="#365314" strokeWidth="4" strokeLinecap="round" />
+          <path d="M32 42 C18 40 14 28 21 23 C27 25 32 34 32 42 Z" fill="url(#ma-lime)" stroke={S} strokeWidth="2.3" />
+          <path d="M32 34 C46 32 50 20 43 15 C37 17 32 26 32 34 Z" fill="url(#ma-lime)" stroke={S} strokeWidth="2.3" />
+          <circle cx="32" cy="18" r="4.5" fill="#ECFCCB" stroke={S} strokeWidth="1.8" />
+        </g>
+      );
+    case 2: // Колба з росою
+      return (
+        <g>
+          <GroundShadow rx={15} cy={54} />
+          <rect x="26" y="10" width="12" height="7" rx="2" fill="url(#ma-wood)" stroke={S} strokeWidth="2" />
+          <path d="M25 16 H39 L40 26 C46 31 48 44 41 51 C37 54 27 54 23 51 C16 44 18 31 24 26 Z" fill="#F4FEE0" stroke={S} strokeWidth="2.5" />
+          <path d="M20 40 C26 36 38 43 44 39 C45 45 42 50 32 52 C22 50 19 45 20 40 Z" fill="url(#ma-lime)" />
+          <ellipse cx="25" cy="34" rx="2.4" ry="5" fill="#FFFFFF" opacity="0.7" />
+        </g>
+      );
+    case 3: // Маленьке зілля
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <rect x="26" y="9" width="12" height="7" rx="2" fill="url(#ma-wood)" stroke={S} strokeWidth="2" />
+          <rect x="23" y="15" width="18" height="5" rx="2" fill="url(#ma-cream)" stroke={S} strokeWidth="2" />
+          <circle cx="32" cy="37" r="17" fill="#F4FEE0" stroke={S} strokeWidth="2.6" />
+          <path d="M16.5 34 Q24 30 32 35 T47.5 34 A15.5 15.5 0 1 1 16.5 34 Z" fill="url(#ma-lime)" />
+          <circle cx="27" cy="40" r="2.6" fill="#FFFFFF" opacity="0.75" />
+          <circle cx="37" cy="44" r="2" fill="#FFFFFF" opacity="0.6" />
+        </g>
+      );
+    case 4: // Світлячок у банці
+      return (
+        <g>
+          <GroundShadow rx={17} cy={55} />
+          <rect x="21" y="11" width="22" height="7" rx="2.5" fill="url(#ma-brass)" stroke={S} strokeWidth="2.2" />
+          <rect x="17" y="18" width="30" height="35" rx="9" fill="#ECFCCB" stroke={S} strokeWidth="2.6" />
+          <circle cx="32" cy="36" r="10" fill="url(#ma-lime)" opacity="0.65" />
+          <circle cx="32" cy="36" r="5" fill="#FEF08A" stroke="#365314" strokeWidth="1.5" />
+          <ellipse cx="23" cy="28" rx="2.5" ry="7" fill="#FFFFFF" opacity="0.7" />
+        </g>
+      );
+    case 5: // Книга заклять
+      return (
+        <g>
+          <GroundShadow rx={21} cy={54} />
+          <rect x="13" y="11" width="38" height="43" rx="5" fill="url(#ma-lime)" stroke={S} strokeWidth="2.6" />
+          <rect x="13" y="11" width="8" height="43" rx="3" fill="#365314" stroke={S} strokeWidth="2" />
+          <circle cx="35" cy="32" r="9" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <path d="M35 26 C31 31 31 35 35 38 C39 35 39 31 35 26 Z" fill="#ECFCCB" />
+        </g>
+      );
+    case 6: // Кристал мани
+      return (
+        <g>
+          <GroundShadow rx={16} cy={55} />
+          <polygon points="32,7 48,26 40,54 24,54 16,26" fill="url(#ma-lime)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
+          <polygon points="32,7 40,26 32,54 24,26" fill="#D9F99D" opacity="0.72" />
+          <line x1="22" y1="22" x2="31" y2="11" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      );
+    case 7: // Чарівний еліксир
+      return (
+        <g>
+          <GroundShadow rx={20} cy={55} />
+          <polygon points="27,8 37,8 39,20 52,51 12,51 25,20" fill="#F4FEE0" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <polygon points="22,30 42,30 50,49 14,49" fill="url(#ma-lime)" />
+          <rect x="24" y="8" width="16" height="5" rx="2" fill="url(#ma-gold)" stroke={S} strokeWidth="2" />
+          <circle cx="29" cy="40" r="3" fill="#FFFFFF" opacity="0.75" />
+          <circle cx="38" cy="44" r="2.2" fill="#FFFFFF" opacity="0.65" />
+        </g>
+      );
+    case 8: // Філософський камінь
+    default:
+      return (
+        <g>
+          <GroundShadow rx={20} cy={55} />
+          <circle cx="32" cy="31" r="23" fill="#D9F99D" opacity="0.65" />
+          <polygon points="32,8 52,22 45,48 19,48 12,22" fill="url(#ma-gold)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
+          <polygon points="32,14 45,25 39,43 25,43 19,25" fill="url(#ma-lime)" stroke={S} strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="32,17 38,26 32,33 26,26" fill="#FFFFFF" opacity="0.72" />
+        </g>
+      );
+  }
+}
+
+function renderAstronomy(level: number) {
+  switch (level) {
+    case 1: // Зоряний пил
+      return (
+        <g>
+          <GroundShadow rx={16} cy={52} />
+          <TwinkleStar x={24} y={24} r={7.5} fill="url(#ma-indigo)" stroke={S} />
+          <TwinkleStar x={43} y={32} r={6} fill="#A5B4FC" stroke={S} />
+          <TwinkleStar x={30} y={44} r={5.2} fill="#E0E7FF" stroke={S} />
+          <circle cx="42" cy="18" r="2.6" fill="#FFE96A" stroke={S} strokeWidth="1.2" />
+        </g>
+      );
+    case 2: // Метеорит
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <path d="M12 12 L28 28" stroke="#A5B4FC" strokeWidth="6" strokeLinecap="round" opacity="0.65" />
+          <path d="M18 10 L33 25" stroke="#E0E7FF" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="37" cy="36" r="15.5" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.6" />
+          <circle cx="32" cy="32" r="3.4" fill="#312E81" opacity="0.5" />
+          <circle cx="42" cy="40" r="2.6" fill="#312E81" opacity="0.5" />
+        </g>
+      );
+    case 3: // Сузір’я
+      return (
+        <g>
+          <GroundShadow rx={20} cy={53} />
+          <path d="M14 42 L26 24 L38 30 L50 14" stroke="url(#ma-indigo)" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+          <path d="M26 24 L36 46" stroke="url(#ma-indigo)" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <TwinkleStar x={14} y={42} r={5} fill="#FFE96A" stroke={S} />
+          <TwinkleStar x={26} y={24} r={5.8} fill="#FFFFFF" stroke={S} />
+          <TwinkleStar x={38} y={30} r={4.8} fill="#C7D2FE" stroke={S} />
+          <TwinkleStar x={50} y={14} r={6} fill="#FFE96A" stroke={S} />
+          <TwinkleStar x={36} y={46} r={4.6} fill="#FFFFFF" stroke={S} />
+        </g>
+      );
+    case 4: // Серп місяця
+      return (
+        <g>
+          <GroundShadow rx={16} cy={54} />
+          <path d="M40 12 A20 20 0 1 0 40 52 A15 15 0 1 1 40 12 Z" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <TwinkleStar x={43} y={24} r={4.8} fill="#FFE96A" stroke={S} />
+          <circle cx="24" cy="24" r="2.2" fill="#FFFFFF" opacity="0.6" />
+        </g>
+      );
+    case 5: // Планета з кільцем
+      return (
+        <g>
+          <GroundShadow rx={22} cy={54} />
+          <ellipse cx="32" cy="33" rx="26" ry="7.5" transform="rotate(-18 32 33)" fill="none" stroke={S} strokeWidth="6.5" />
+          <ellipse cx="32" cy="33" rx="26" ry="7.5" transform="rotate(-18 32 33)" fill="none" stroke="#C7D2FE" strokeWidth="3.5" />
+          <circle cx="32" cy="32" r="15.5" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.5" />
+          <path d="M18 38 C24 34 40 31 46 27" stroke="#A5B4FC" strokeWidth="3" fill="none" opacity="0.6" />
+          <path d="M10 40 A26 7.5 -18 0 0 54 26" fill="none" stroke="#FFE96A" strokeWidth="2.4" strokeLinecap="round" />
+        </g>
+      );
+    case 6: // Космічна ракета
+      return (
+        <g>
+          <GroundShadow rx={17} cy={55} />
+          <path d="M26 44 L32 56 L38 44 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.8" />
+          <path d="M22 36 L14 46 L23 45 Z M42 36 L50 46 L41 45 Z" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M32 7 C43 17 44 35 41 45 H23 C20 35 21 17 32 7 Z" fill="#EEF2FF" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M24 19 Q32 13 40 19 L32 7 Z" fill="url(#ma-indigo)" />
+          <circle cx="32" cy="28" r="5.8" fill="url(#ma-indigo)" stroke={S} strokeWidth="2" />
+          <circle cx="30" cy="26" r="1.8" fill="#FFFFFF" opacity="0.85" />
+        </g>
+      );
+    case 7: // Обсерваторія
+      return (
+        <g>
+          <GroundShadow rx={22} cy={55} />
+          <rect x="14" y="31" width="36" height="22" rx="4" fill="#E0E7FF" stroke={S} strokeWidth="2.5" />
+          <path d="M12 31 C12 14 21 9 32 9 C43 9 52 14 52 31 Z" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.7" />
+          <line x1="36" y1="18" x2="50" y2="9" stroke="url(#ma-gold)" strokeWidth="5" strokeLinecap="round" />
+          <rect x="27" y="40" width="10" height="13" rx="3" fill="url(#ma-indigo)" stroke={S} strokeWidth="2" />
+        </g>
+      );
+    case 8: // Галактична сфера
+    default:
+      return (
+        <g>
+          <GroundShadow rx={22} cy={55} />
+          <circle cx="32" cy="31" r="23" fill="#C7D2FE" opacity="0.7" />
+          <circle cx="32" cy="31" r="18" fill="url(#ma-indigo)" stroke={S} strokeWidth="2.7" />
+          <ellipse cx="32" cy="31" rx="22" ry="7" transform="rotate(-24 32 31)" fill="none" stroke="url(#ma-gold)" strokeWidth="3.2" />
+          <ellipse cx="32" cy="31" rx="14" ry="5" transform="rotate(28 32 31)" fill="none" stroke="#FFFFFF" strokeWidth="2.4" opacity="0.8" />
+          <TwinkleStar x={32} y={31} r={6.5} fill="#FFE96A" stroke={S} />
+        </g>
+      );
+  }
+}
+
+function renderJewelry(level: number) {
+  switch (level) {
+    case 1: // Самоцвіт
+      return (
+        <g>
+          <GroundShadow rx={16} cy={52} />
+          <polygon points="20,21 44,21 52,32 32,53 12,32" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <polygon points="20,21 44,21 32,32" fill="#FFFFFF" opacity="0.55" />
+          <line x1="12" y1="32" x2="52" y2="32" stroke="#FAE8FF" strokeWidth="1.8" />
+        </g>
+      );
+    case 2: // Брошка
+      return (
+        <g>
+          <GroundShadow rx={17} cy={53} />
+          <ellipse cx="32" cy="32" rx="17" ry="20" fill="url(#ma-gold)" stroke={S} strokeWidth="2.6" />
+          <ellipse cx="32" cy="32" rx="11.5" ry="14" fill="url(#ma-magenta)" stroke={S} strokeWidth="2" />
+          <ellipse cx="28" cy="25" rx="3.2" ry="5" fill="#FFFFFF" opacity="0.55" transform="rotate(14 28 25)" />
+        </g>
+      );
+    case 3: // Срібна каблучка
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <circle cx="32" cy="36" r="15" fill="none" stroke={S} strokeWidth="8.5" />
+          <circle cx="32" cy="36" r="15" fill="none" stroke="url(#ma-steel)" strokeWidth="4.8" />
+          <polygon points="25,13 39,13 43,21 32,27 21,21" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.3" strokeLinejoin="round" />
+          <polygon points="27,15 34,15 31,20" fill="#FFFFFF" opacity="0.65" />
+        </g>
+      );
+    case 4: // Сережки
+      return (
+        <g>
+          <GroundShadow rx={20} cy={54} />
+          <circle cx="22" cy="18" r="5" fill="none" stroke="url(#ma-gold)" strokeWidth="2.6" />
+          <circle cx="42" cy="18" r="5" fill="none" stroke="url(#ma-gold)" strokeWidth="2.6" />
+          <path d="M22 23 C14 34 14 48 22 50 C30 48 30 34 22 23 Z" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.4" />
+          <path d="M42 23 C34 34 34 48 42 50 C50 48 50 34 42 23 Z" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.4" />
+          <ellipse cx="19" cy="36" rx="2" ry="4" fill="#FFFFFF" opacity="0.6" />
+          <ellipse cx="39" cy="36" rx="2" ry="4" fill="#FFFFFF" opacity="0.6" />
+        </g>
+      );
+    case 5: // Аметистовий кулон
+      return (
+        <g>
+          <GroundShadow rx={18} cy={54} />
+          <path d="M16 11 C16 25 22 30 32 30 C42 30 48 25 48 11" fill="none" stroke="url(#ma-gold)" strokeWidth="3.2" strokeLinecap="round" />
+          <polygon points="32,26 45,38 32,54 19,38" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.6" strokeLinejoin="round" />
+          <polygon points="32,30 38,38 32,48 26,38" fill="#FAE8FF" opacity="0.58" />
+        </g>
+      );
+    case 6: // Діадема
+      return (
+        <g>
+          <GroundShadow rx={22} cy={52} />
+          <path d="M10 42 C14 26 24 22 32 14 C40 22 50 26 54 42 C42 38 22 38 10 42 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="32" cy="24" r="5" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.8" />
+          <circle cx="20" cy="34" r="3.4" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.4" />
+          <circle cx="44" cy="34" r="3.4" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.4" />
+        </g>
+      );
+    case 7: // Золоте кольє
+      return (
+        <g>
+          <GroundShadow rx={22} cy={54} />
+          <path d="M10 14 C10 38 20 45 32 45 C44 45 54 38 54 14" fill="none" stroke={S} strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M10 14 C10 38 20 45 32 45 C44 45 54 38 54 14" fill="none" stroke="url(#ma-gold)" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="19" cy="36" r="4.8" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.8" />
+          <circle cx="45" cy="36" r="4.8" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.8" />
+          <polygon points="32,37 39,46 32,56 25,46" fill="url(#ma-magenta)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+        </g>
+      );
+    case 8: // Королівська корона
+    default:
+      return (
+        <g>
+          <GroundShadow rx={23} cy={55} />
+          <circle cx="32" cy="30" r="24" fill="#F5D0FE" opacity="0.7" />
+          <path d="M10 47 L6 19 L21 29 L32 10 L43 29 L58 19 L54 47 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.7" strokeLinejoin="round" />
+          <rect x="10" y="42" width="44" height="9" rx="3" fill="url(#ma-brass)" stroke={S} strokeWidth="2.3" />
+          <circle cx="32" cy="34" r="5.5" fill="url(#ma-magenta)" stroke={S} strokeWidth="2" />
+          <circle cx="18" cy="37" r="3.4" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.5" />
+          <circle cx="46" cy="37" r="3.4" fill="url(#ma-magenta)" stroke={S} strokeWidth="1.5" />
+          <circle cx="32" cy="9" r="3.2" fill="#FAE8FF" stroke={S} strokeWidth="1.5" />
+        </g>
+      );
+  }
+}
+
 function renderChainItem(chainId: ChainId, level: number) {
   switch (chainId) {
     case 'bakery':
@@ -2191,6 +3161,14 @@ function renderChainItem(chainId: ChainId, level: number) {
       return renderPicnic(level);
     case 'camping':
       return renderCamping(level);
+    case 'marine':
+      return renderMarine(level);
+    case 'potions':
+      return renderPotions(level);
+    case 'astronomy':
+      return renderAstronomy(level);
+    case 'jewelry':
+      return renderJewelry(level);
     default:
       return renderPenguins(level);
   }
