@@ -594,6 +594,13 @@ export function MergeBoard({
                         genEmpty ? 'opacity-65' : ''
                       }`}
                     >
+                      {/* Soft radiant mint spotlight halo behind ready-order items */}
+                      {isReadyOrderItem && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-[-10%] rounded-full bg-[radial-gradient(circle,rgba(52,217,130,0.52)_0%,rgba(52,217,130,0)_72%)] animate-ready-halo"
+                        />
+                      )}
                       {/* Subtle rotating golden sunburst aura behind high-tier items (Lv 6+) & upgraded generators (Lv 4–5) */}
                       {((item.kind === 'item' && !item.locked && !item.isBubble && item.level >= 6) ||
                         (item.kind === 'generator' && !item.locked && item.level >= 4)) && (
@@ -819,12 +826,18 @@ export function MergeBoard({
                       <CobwebOverlay />
                       {item.kind !== 'generator' &&
                         unlockedMergeKeys.has(`${item.kind}:${item.chainId}:${item.level}`) && (
-                          <span
-                            className="absolute top-0.5 right-0.5 z-20 px-1 py-0.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#169653] text-white text-[8px] font-extrabold leading-none shadow-sm ring-1 ring-white animate-pulse"
-                            title="У вас є такий самий предмет — злийте, щоб звільнити!"
-                          >
-                            ✦
-                          </span>
+                          <>
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-[2px] z-10 rounded-[9px] ring-2 ring-[#34D982]/85 animate-ready-halo"
+                            />
+                            <span
+                              className="absolute top-0.5 right-0.5 z-20 px-1 py-0.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#169653] text-white text-[8px] font-extrabold leading-none shadow-sm ring-1 ring-white animate-pulse"
+                              title="У вас є такий самий предмет — злийте, щоб звільнити!"
+                            >
+                              ✦
+                            </span>
+                          </>
                         )}
                       {(item.kind === 'generator' ||
                         (item.kind === 'genPart' &&
@@ -919,21 +932,33 @@ export function MergeBoard({
         </div>
       </div>
 
-      {/* Smooth GPU-composited floating drag ghost with subtle Playducky tilt */}
+      {/* Smooth GPU-composited floating drag ghost with Playducky tilt, drop shadow & level badge */}
       {drag?.active && draggedItem && (() => {
         const tilt = Math.max(-14, Math.min(14, (drag.curX - drag.startX) * 0.12));
         return (
           <div
-            className="fixed top-0 left-0 pointer-events-none z-50 w-16 h-16 drop-shadow-[0_14px_18px_rgba(47,34,20,0.34)] will-change-transform"
+            className="fixed top-0 left-0 pointer-events-none z-50 w-16 h-16 will-change-transform"
             style={{
-              transform: `translate3d(${drag.curX - 32}px, ${drag.curY - 32}px, 0) scale(1.16) rotate(${tilt}deg)`,
+              transform: `translate3d(${drag.curX - 32}px, ${drag.curY - 36}px, 0) scale(1.16) rotate(${tilt}deg)`,
             }}
           >
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-3 rounded-full bg-[#3B2410]/32 blur-[3px]"
+            />
             <ItemArtwork
               kind={draggedItem.kind}
               chainId={draggedItem.chainId}
               level={draggedItem.level}
+              className="relative z-[1] w-full h-full drop-shadow-[0_10px_14px_rgba(47,34,20,0.28)]"
             />
+            <span className="absolute -bottom-0.5 -left-0.5 z-[2] px-1 py-0.5 rounded-full bg-[#FFFDF8] border border-[#D4B488] text-[9px] font-extrabold text-[#4A2E14] leading-none shadow-sm tabular-nums">
+              {draggedItem.kind === 'generator'
+                ? `★${draggedItem.level}`
+                : draggedItem.kind === 'genPart'
+                  ? `Ч.${draggedItem.level}`
+                  : draggedItem.level}
+            </span>
           </div>
         );
       })()}

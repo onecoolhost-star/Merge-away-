@@ -67,20 +67,30 @@ export function TitleOverlay({ hasSave, onStart }: TitleOverlayProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2F261F]/48 backdrop-blur-xs animate-modal-backdrop">
       <div className="relative overflow-hidden w-full max-w-[440px] rounded-[30px] bg-gradient-to-b from-[#FFFDF8] via-[#FFF9EE] to-[#F7E8CF] border-4 border-[#E5B869] p-6 sm:p-7 shadow-[0_24px_60px_rgba(47,30,18,0.38),0_6px_0_#B38239,inset_0_2px_0_rgba(255,255,255,0.95)] text-center animate-modal-pop">
-        {/* Soft golden storybook sunburst glow behind avatars */}
+        {/* Rotating golden storybook sunburst rays behind hero trio */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full opacity-55 animate-sunburst-spin"
+          style={{
+            background:
+              'conic-gradient(from 0deg, rgba(255,214,88,0.36) 0deg 18deg, transparent 18deg 36deg, rgba(255,214,88,0.36) 36deg 54deg, transparent 54deg 72deg, rgba(255,214,88,0.36) 72deg 90deg, transparent 90deg 108deg, rgba(255,214,88,0.36) 108deg 126deg, transparent 126deg 144deg, rgba(255,214,88,0.36) 144deg 162deg, transparent 162deg 180deg, rgba(255,214,88,0.36) 180deg 198deg, transparent 198deg 216deg, rgba(255,214,88,0.36) 216deg 234deg, transparent 234deg 252deg, rgba(255,214,88,0.36) 252deg 270deg, transparent 270deg 288deg, rgba(255,214,88,0.36) 288deg 306deg, transparent 306deg 324deg, rgba(255,214,88,0.36) 324deg 342deg, transparent 342deg 360deg)',
+          }}
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(255,220,100,0.48)_0%,rgba(255,220,100,0)_70%)]"
         />
 
-        <div className="relative flex items-center justify-center -space-x-3 mb-3">
-          <CitizenAvatar citizenId="baker" size="md" className="ring-white shadow-md" />
-          <CitizenAvatar citizenId="gardener" size="lg" className="ring-[#F5B727] z-10 shadow-lg" />
-          <CitizenAvatar citizenId="carpenter" size="md" className="ring-white shadow-md" />
+        <div className="relative flex items-center justify-center -space-x-3 mb-2">
+          <CitizenAvatar citizenId="baker" size="md" className="ring-3 ring-white shadow-md" />
+          <CitizenAvatar citizenId="gardener" size="lg" className="ring-3 ring-[#FFE066] z-10 shadow-xl" />
+          <CitizenAvatar citizenId="carpenter" size="md" className="ring-3 ring-white shadow-md" />
+          <span aria-hidden="true" className="absolute -top-1 right-16 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_6px_#FFE066] animate-gen-sparkle" />
+          <span aria-hidden="true" className="absolute top-3 left-14 w-2 h-2 rounded-full bg-[#FFF7B2] shadow-[0_0_5px_#F5B727] animate-gen-sparkle" style={{ animationDelay: '0.8s' }} />
         </div>
 
-        {/* Playducky-style glossy title ribbon */}
-        <div className="relative inline-block px-5 py-1.5 rounded-2xl bg-gradient-to-b from-[#FFCA40] via-[#F49D1A] to-[#D97706] border-2 border-[#FFF3B0] shadow-[0_4px_0_#9E5204,0_6px_14px_rgba(120,60,10,0.28)]">
+        {/* Playducky-style glossy title ribbon with overlapping seam */}
+        <div className="relative inline-block -mt-1 px-6 py-2 rounded-2xl bg-gradient-to-b from-[#FFD24C] via-[#F49D1A] to-[#D97706] border-2 border-[#FFF6C4] shadow-[0_4px_0_#9E5204,0_8px_18px_rgba(120,60,10,0.32),inset_0_2px_0_rgba(255,255,255,0.65)]">
           <h1 className="font-display font-extrabold text-2xl sm:text-[27px] text-white tracking-tight drop-shadow-[0_2px_0_#7A3B03]">
             Майстерня Злиття
           </h1>

@@ -574,15 +574,15 @@ export function InspectorBar({
 
   return (
     <footer className="w-full mx-auto px-0.5">
-      <div className="rounded-[20px] bg-gradient-to-b from-[#FFFDF9] via-[#FBF1DF] to-[#F0DAB6] border-2 border-[#CFA468] shadow-[0_3.5px_0_#946D3C,0_6px_14px_rgba(47,30,18,0.2),inset_0_2px_0_rgba(255,255,255,0.98),inset_0_-1.5px_0_rgba(148,109,60,0.2)] px-2 py-1 flex flex-col gap-1">
+      <div className="rounded-[20px] bg-gradient-to-b from-[#FFFDF9] via-[#FBF1DF] to-[#EED5AD] border-2 border-[#C99B5E] shadow-[0_4px_0_#8C6434,0_7px_16px_rgba(47,30,18,0.22),inset_0_2px_0_rgba(255,255,255,0.98),inset_0_-1.5px_0_rgba(148,109,60,0.24)] px-2 py-1 flex flex-col gap-1">
         <div className="flex items-center justify-between gap-1.5 min-h-[38px]">
           <div className="flex-1 min-w-0">{leftContent}</div>
 
-          <div className="flex items-center gap-1 pl-1.5 border-l-2 border-[#DFC9A4] shrink-0">
+          <div className="flex items-center gap-1 pl-1.5 border-l-2 border-[#DEC69E] shrink-0">
             <button
               type="button"
               onClick={onOpenStorage}
-              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFF9EE] via-[#EFE0C5] to-[#DFC498] border-2 border-[#C49E6A] shadow-[0_2.5px_0_#8C693B,inset_0_1px_0_rgba(255,255,255,0.9)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3D24] transition-all cursor-pointer"
+              className="gloss-cap relative w-[34px] h-[38px] rounded-[12px] bg-gradient-to-b from-[#FFF9EE] via-[#EFE0C5] to-[#DFC498] border-2 border-[#C49E6A] ring-1 ring-inset ring-white/70 shadow-[0_3px_0_#8C693B,0_4px_8px_rgba(62,40,18,0.16)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3D24] transition-all cursor-pointer"
               aria-label="Комора"
               title={`Комора (${storageCount}/${storageCapacity})`}
             >
@@ -595,14 +595,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenDaily}
-              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFECF5] via-[#F7B8DA] to-[#EA8EC0] border-2 border-[#D6589B] shadow-[0_2.5px_0_#9E2C69,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#6E0E3E] transition-all cursor-pointer"
+              className="gloss-cap relative w-[34px] h-[38px] rounded-[12px] bg-gradient-to-b from-[#FFECF5] via-[#F7B8DA] to-[#EA8EC0] border-2 border-[#D6589B] ring-1 ring-inset ring-white/70 shadow-[0_3px_0_#9E2C69,0_4px_8px_rgba(120,24,72,0.18)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#6E0E3E] transition-all cursor-pointer"
               aria-label="Події, сезон і кубик удачі"
               title="Події: Щоденні виклики, Сезонний пропуск, Кубик і Колесо удачі"
             >
               <Sparkles className="relative z-10 w-3.5 h-3.5" />
               <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Події</span>
               {claimableDailyCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[14px] h-[14px] px-0.5 rounded-full bg-gradient-to-b from-[#FF4D9C] to-[#C81B68] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-xs tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[15px] h-[15px] px-0.5 rounded-full bg-gradient-to-b from-[#FF4D9C] to-[#C81B68] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-sm tabular-nums animate-tut-bounce">
                   {claimableDailyCount}
                 </span>
               )}
@@ -611,14 +611,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenCollection}
-              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#E8FCF2] via-[#B4EACD] to-[#7ED6A8] border-2 border-[#42A875] shadow-[0_2.5px_0_#24734B,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#0E4F2F] transition-all cursor-pointer"
+              className="gloss-cap relative w-[34px] h-[38px] rounded-[12px] bg-gradient-to-b from-[#E8FCF2] via-[#B4EACD] to-[#7ED6A8] border-2 border-[#42A875] ring-1 ring-inset ring-white/70 shadow-[0_3px_0_#24734B,0_4px_8px_rgba(18,90,52,0.18)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#0E4F2F] transition-all cursor-pointer"
               aria-label="Книга та наклейки"
               title="Книга колекції, наклейки та генератори"
             >
               <BookOpen className="relative z-10 w-3.5 h-3.5" />
               <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Книга</span>
               {unclaimedDiscoveriesCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[14px] h-[14px] px-0.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#158F4F] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-xs tabular-nums">
+                <span className="absolute -top-1.5 -right-1.5 z-20 min-w-[15px] h-[15px] px-0.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#158F4F] text-white text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white shadow-sm tabular-nums animate-tut-bounce">
                   {unclaimedDiscoveriesCount}
                 </span>
               )}
@@ -627,14 +627,14 @@ export function InspectorBar({
             <button
               type="button"
               onClick={onOpenTown}
-              className="gloss-cap relative w-8 h-9 rounded-[11px] bg-gradient-to-b from-[#FFF7DA] via-[#FAD985] to-[#F2C04B] border-2 border-[#D4941E] shadow-[0_2.5px_0_#9A650A,inset_0_1px_0_rgba(255,255,255,0.85)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3604] transition-all cursor-pointer"
+              className="gloss-cap relative w-[34px] h-[38px] rounded-[12px] bg-gradient-to-b from-[#FFF7DA] via-[#FAD985] to-[#F2C04B] border-2 border-[#D4941E] ring-1 ring-inset ring-white/75 shadow-[0_3px_0_#9A650A,0_4px_8px_rgba(128,82,12,0.2)] hover:brightness-[1.03] active:translate-y-[1.5px] flex flex-col items-center justify-center text-[#5C3604] transition-all cursor-pointer"
               aria-label="Глави пригоди"
               title="Глави пригоди, Зіркова скриня та фони"
             >
               <Star className="relative z-10 w-3.5 h-3.5 fill-white text-[#A86908] drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]" />
               <span className="relative z-10 text-[7px] font-display font-extrabold leading-none mt-0.5">Глави</span>
               {hasAffordableTownTask && (
-                <span className="absolute -top-1.5 -right-1.5 z-20 w-[14px] h-[14px] rounded-full bg-gradient-to-b from-[#FF5D5D] to-[#C92A2A] text-white text-[9px] font-extrabold leading-none flex items-center justify-center ring-1.5 ring-white shadow-xs">
+                <span className="absolute -top-1.5 -right-1.5 z-20 w-[15px] h-[15px] rounded-full bg-gradient-to-b from-[#FF5D5D] to-[#C92A2A] text-white text-[9px] font-extrabold leading-none flex items-center justify-center ring-1.5 ring-white shadow-sm animate-tut-bounce">
                   !
                 </span>
               )}

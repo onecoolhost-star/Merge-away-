@@ -108,20 +108,20 @@ export function OrdersPanel({
       })()}
 
       <div
-        className="relative grid grid-cols-4 gap-1.5 p-[5px] pb-[7px] rounded-[20px] border-2 border-[#FFF3D9]/75 shadow-[inset_0_2px_5px_rgba(47,30,18,0.28),0_3px_0_rgba(91,58,32,0.28),0_5px_12px_rgba(47,30,18,0.14)]"
+        className="relative grid grid-cols-4 gap-1.5 px-[5px] pt-[12px] pb-[7px] rounded-[20px] border-2 border-[#FFF5DF]/88 shadow-[inset_0_2px_4px_rgba(92,42,18,0.22),0_3px_0_rgba(128,62,32,0.34),0_6px_14px_rgba(47,30,18,0.18)]"
         style={{
           backgroundImage:
-            'repeating-linear-gradient(90deg, rgba(255,250,236,0.28) 0px, rgba(255,250,236,0.28) 18px, rgba(91,58,32,0.14) 18px, rgba(91,58,32,0.14) 36px), linear-gradient(180deg, rgba(164,110,66,0.52) 0%, rgba(102,65,36,0.54) 100%)',
+            'repeating-linear-gradient(90deg, rgba(255,250,236,0.58) 0px, rgba(255,250,236,0.58) 18px, rgba(226,119,78,0.34) 18px, rgba(226,119,78,0.34) 36px), linear-gradient(180deg, #E89668 0%, #B85D38 100%)',
         }}
       >
-        {/* Playducky scalloped café awning fringe along bottom edge */}
+        {/* Playducky alternating cream/coral scalloped café awning fringe along bottom edge */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[4px] inset-x-3 h-[6px] opacity-90"
+          className="pointer-events-none absolute -bottom-[5px] inset-x-3 h-[7px] drop-shadow-[0_2px_1px_rgba(62,30,14,0.26)]"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 8px 0px, rgba(255,248,228,0.92) 0px, rgba(255,248,228,0.92) 5.5px, transparent 6px)',
-            backgroundSize: '16px 6px',
+              'radial-gradient(circle at 9px 0px, #FFF6E3 0px, #FFF6E3 6px, transparent 6.5px), radial-gradient(circle at 27px 0px, #E38B62 0px, #E38B62 6px, transparent 6.5px)',
+            backgroundSize: '36px 7px',
             backgroundRepeat: 'repeat-x',
           }}
         />
@@ -168,7 +168,7 @@ export function OrdersPanel({
               title={`${citizen.name}: ${order.requirements
                 .map((r) => `${getItemDef(r.chainId, r.level).name} (рів. ${r.level})${r.count > 1 ? ` ×${r.count}` : ''}`)
                 .join(' + ')}`}
-              className={`relative overflow-hidden rounded-[16px] pt-1.5 pb-1 px-1 flex flex-col items-center justify-between border-2 transition-all duration-150 min-h-[84px] cursor-pointer ${
+              className={`relative overflow-visible rounded-[16px] pt-[18px] pb-1 px-1 flex flex-col items-center justify-between border-2 transition-all duration-150 min-h-[76px] cursor-pointer ${
                 isTutOrder
                   ? 'bg-gradient-to-b from-[#FFFDF2] via-[#E5F9EE] to-[#CEF0DD] border-[#F59E0B] ring-3 ring-[#FFE066] shadow-[0_3px_0_#117543,0_0_16px_rgba(245,158,11,0.5)] z-20 animate-order-pulse'
                   : ready
@@ -180,41 +180,50 @@ export function OrdersPanel({
                         : 'bg-gradient-to-b from-[#FFFFFF] via-[#FFFBF2] to-[#F1E2CA] border-[#D4B488] shadow-[0_2.5px_0_#A68459,inset_0_1.5px_0_rgba(255,255,255,0.95)] hover:border-[#BA9766]'
               }`}
             >
-              {/* Subtle curved candy-gloss top sheen on every order ticket */}
+              {/* Clipped inner shell for top gloss sheen, awning accent strip & ready shimmer */}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[14px] overflow-hidden">
+                <span
+                  className="absolute top-0 left-0 right-0 h-[3.5px] opacity-90"
+                  style={{
+                    background: ready
+                      ? 'linear-gradient(90deg, #34D982 0%, #169653 100%)'
+                      : `linear-gradient(90deg, ${citizen.fallbackColor} 0%, ${citizen.fallbackColor}cc 100%)`,
+                  }}
+                />
+                <span className="absolute top-[3.5px] inset-x-1 h-4 rounded-t-[10px] bg-gradient-to-b from-white/75 to-transparent" />
+                {ready && (
+                  <span className="absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/70 to-transparent animate-order-shine" />
+                )}
+              </span>
+
+              {/* Tiny Playducky speech-bubble pointer aiming down at the merge board */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[4px] inset-x-1 h-4 rounded-t-[11px] bg-gradient-to-b from-white/70 to-transparent"
+                className={`pointer-events-none absolute -bottom-[5px] left-1/2 -translate-x-1/2 w-[9px] h-[9px] rotate-45 rounded-[1.5px] border-r-2 border-b-2 z-[1] ${
+                  isTutOrder
+                    ? 'bg-[#CEF0DD] border-[#F59E0B]'
+                    : ready
+                      ? 'bg-[#C8EED8] border-[#1BA862]'
+                      : isHighValue
+                        ? 'bg-[#FAE29C] border-[#E0A324]'
+                        : partiallyReady
+                          ? 'bg-[#E2F5EB] border-[#52BE87]'
+                          : 'bg-[#F1E2CA] border-[#D4B488]'
+                }`}
               />
-              {/* Glossy diagonal shimmer sweep on ready orders */}
-              {ready && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/65 to-transparent animate-order-shine"
-                />
-              )}
+
               {isTutOrder && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0.5 right-0.5 z-20 w-4 h-4 rounded-full bg-gradient-to-b from-[#FFE066] to-[#F59E0B] text-[#4A2E07] text-[8px] font-extrabold flex items-center justify-center ring-1 ring-white animate-tut-bounce"
+                  className="pointer-events-none absolute -top-2 right-0.5 z-30 w-4 h-4 rounded-full bg-gradient-to-b from-[#FFE066] to-[#F59E0B] text-[#4A2E07] text-[8px] font-extrabold flex items-center justify-center ring-1.5 ring-white animate-tut-bounce shadow-xs"
                 >
                   ▼
                 </span>
               )}
 
-              {/* Citizen signature top awning trim */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 right-0 h-[4px] opacity-90"
-                style={{
-                  background: ready
-                    ? 'linear-gradient(90deg, #34D982 0%, #169653 100%)'
-                    : `linear-gradient(90deg, ${citizen.fallbackColor} 0%, ${citizen.fallbackColor}cc 100%)`,
-                }}
-              />
-
               {/* Star reward corner badge */}
               <span
-                className="gloss-cap absolute top-1 left-0.5 flex items-center gap-0.5 rounded-full bg-gradient-to-b from-[#FFE470] to-[#E59E16] text-[#4A2E07] px-1 py-0.5 text-[8px] font-extrabold leading-none shadow-xs ring-1 ring-white tabular-nums z-10"
+                className="gloss-cap absolute top-1 left-0.5 flex items-center gap-0.5 rounded-full bg-gradient-to-b from-[#FFE470] to-[#E59E16] text-[#4A2E07] px-1 py-0.5 text-[7.5px] font-extrabold leading-none shadow-xs ring-1 ring-white tabular-nums z-20"
                 title={`Нагорода: ${order.rewardStars} зірок пригоди`}
               >
                 <Star className="w-2 h-2 fill-current" />
@@ -225,39 +234,40 @@ export function OrdersPanel({
               {isHighValue && !isTutOrder && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1 right-0.5 z-10 px-1 py-0.5 rounded-full bg-gradient-to-b from-[#FF82BE] to-[#D61E76] text-white text-[6.5px] font-extrabold leading-none shadow-xs ring-1 ring-white tracking-tight"
+                  className="pointer-events-none absolute top-1 right-0.5 z-20 px-1 py-0.5 rounded-full bg-gradient-to-b from-[#FF82BE] to-[#D61E76] text-white text-[6px] font-extrabold leading-none shadow-xs ring-1 ring-white tracking-tight"
                 >
                   VIP
                 </span>
               )}
 
-              {/* Top citizen avatar with vibrant glossy ring & soft ready spotlight */}
-              <div className={`relative shrink-0 ${ready ? 'animate-avatar-joy' : ''}`}>
+              {/* Pop-out citizen avatar floating above the top ticket rim like Merge Away! */}
+              <div
+                className={`absolute -top-[10px] left-1/2 -translate-x-1/2 z-10 shrink-0 ${
+                  ready ? 'animate-avatar-joy' : ''
+                }`}
+              >
                 {ready && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(52,217,130,0.5)_0%,rgba(52,217,130,0)_72%)]"
+                    className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(52,217,130,0.58)_0%,rgba(52,217,130,0)_72%)] animate-ready-halo"
                   />
                 )}
                 <CitizenAvatar
                   citizenId={order.citizenId}
                   size="sm"
-                  className={`relative z-[1] !w-7 !h-7 shadow-[0_2px_3px_rgba(47,30,18,0.22)] ${
+                  className={`relative z-[1] !w-7 !h-7 ring-2 shadow-[0_2px_4px_rgba(47,30,18,0.28)] ${
                     ready ? 'ring-[#1BA862]' : isHighValue ? 'ring-[#E8A21C]' : 'ring-white'
                   }`}
                 />
                 {ready && (
-                  <span className="absolute -top-0.5 -right-0.5 z-[2] w-3.5 h-3.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#169653] text-white flex items-center justify-center shadow-xs ring-1 ring-white">
+                  <span className="absolute -top-0.5 -right-1 z-[2] w-3.5 h-3.5 rounded-full bg-gradient-to-b from-[#34D982] to-[#169653] text-white flex items-center justify-center shadow-xs ring-1.5 ring-white">
                     <Check className="w-2 h-2 stroke-[3.5]" />
                   </span>
                 )}
               </div>
 
-              {/* Speech-bubble dashed divider + tiny centered pointer */}
-              <div aria-hidden="true" className="relative w-[84%] flex items-center justify-center my-[1.5px]">
-                <span className="w-full border-t border-dashed border-[#C7AC87]/80" />
-                <span className="absolute -top-[2.5px] w-1.5 h-1.5 rotate-45 bg-[#FFFDF8] border-t border-l border-[#C7AC87]/70" />
-              </div>
+              {/* Tiny decorative horizontal hairline framing the requested item */}
+              <div aria-hidden="true" className="w-[78%] border-t border-dashed border-[#C7AC87]/75 mb-[1px]" />
 
               {/* Requested item icon(s) */}
               <div className="flex items-center justify-center gap-0.5 min-h-[30px]">
