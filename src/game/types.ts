@@ -15,7 +15,13 @@ export type ItemCategory =
   | 'potions'
   | 'astronomy'
   | 'jewelry';
-export type BonusCategory = 'coin' | 'energy' | 'xp';
+export type BonusCategory =
+  | 'coin'
+  | 'energy'
+  | 'xp'
+  | 'boostEnergy'
+  | 'boostRecharge'
+  | 'boostUpgrade';
 export type ChainId = ItemCategory | BonusCategory;
 
 export type GeneratorId =
@@ -142,7 +148,7 @@ export interface DailyQuest {
   rewardCoins: number;
   rewardGems: number;
   rewardEnergy: number;
-  rewardBonusItem?: { chainId: 'coin' | 'energy' | 'xp'; level: number };
+  rewardBonusItem?: { chainId: BonusCategory; level: number };
   claimed: boolean;
 }
 
@@ -212,7 +218,7 @@ export interface LoginRewardDef {
   gems: number;
   energy: number;
   dice: number;
-  parcel?: { chainId: 'coin' | 'energy' | 'xp'; level: number; label: string };
+  parcel?: { chainId: BonusCategory; level: number; label: string };
 }
 
 export interface SeasonTierDef {
@@ -222,7 +228,7 @@ export interface SeasonTierDef {
   rewardGems: number;
   rewardEnergy: number;
   rewardDice: number;
-  bonusItem?: { chainId: 'coin' | 'energy' | 'xp'; level: number; label: string };
+  bonusItem?: { chainId: BonusCategory; level: number; label: string };
 }
 
 export interface RollTileDef {
@@ -295,6 +301,8 @@ export interface SaveState {
   lastOrderCompletedAt: number;
   // Star Chest milestone in Chapters (fills with adventure stars earned!)
   starChestProgress: number;
+  // Timed infinite energy booster end timestamp (epoch ms)
+  infiniteEnergyUntil?: number;
   // Beginner guided tutorial (0..3 active steps, 4 reward ready, 5 completed/skipped)
   tutorialStep: number;
   muted: boolean;

@@ -17,6 +17,7 @@ import {
 } from './catalog';
 import {
   BoardItem,
+  BonusCategory,
   DailyQuestMetric,
   GeneratorId,
   ItemCategory,
@@ -59,7 +60,7 @@ export function createItem(chainId: ItemCategory, level: number, locked = false)
   };
 }
 
-export function createBonus(chainId: 'coin' | 'energy' | 'xp', level: number): BoardItem {
+export function createBonus(chainId: BonusCategory, level: number): BoardItem {
   return {
     id: createUid('bon'),
     kind: 'bonus',
@@ -517,6 +518,7 @@ export function createInitialState(): SaveState {
     orderStreak: 0,
     lastOrderCompletedAt: 0,
     starChestProgress: 0,
+    infiniteEnergyUntil: 0,
     tutorialStep: 0,
     muted: false,
   };
@@ -633,11 +635,23 @@ export function applyOfflineRegen(state: SaveState, now = Date.now()): SaveState
     let charges = cell.charges ?? stats.maxCharges;
     let rechargeAt = cell.rechargeAt ?? null;
 
-    if (charges < stats.maxCharges && rechargeAt !== null && now >= rechargeAt) {
-      const elapsed = now - rechargeAt;
-      const restored = 1 + Math.floor(elapsed / stats.rechargeMs);
-      charges = Math.min(stats.maxCharges, charges + restored);
-      rechargeAt = charges >= stats.maxCharges ? null : now + stats.rechargeMs - (elapsed % stats.rechargeMs);
+    // Seamless upgrade for older saves that stored the old 8–9 charge cap
+    if (cell.maxCharges !== undefined && cell.maxCharges < stats.maxCharges && charges > 0) {
+      charges = stats.maxCharges;
+      rechargeAt = null;
+    }
+
+    if (charges <= 0) {
+      if (rechargeAt === null) {
+        rechargeAt = now + stats.rechargeMs;
+      } else if (now >= rechargeAt) {
+        // Cooldown finished — restore full burst of 30–40 items at once!
+        charges = stats.maxCharges;
+        rechargeAt = null;
+      }
+    } else if (rechargeAt !== null) {
+      // Never run a partial-charge cooldown timer while items remain
+      rechargeAt = null;
     }
 
     if (charges !== cell.charges || rechargeAt !== cell.rechargeAt || cell.maxCharges !== stats.maxCharges) {
@@ -840,6 +854,8 @@ export function loadSavedState(): SaveState | null {
         typeof parsed.starChestProgress === 'number'
           ? Math.max(0, parsed.starChestProgress)
           : Math.min(8, parsed.stars ?? 0),
+      infiniteEnergyUntil:
+        typeof parsed.infiniteEnergyUntil === 'number' ? parsed.infiniteEnergyUntil : 0,
       tutorialStep:
         typeof parsed.tutorialStep === 'number'
           ? Math.max(0, Math.min(5, parsed.tutorialStep))

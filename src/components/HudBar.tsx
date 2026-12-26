@@ -11,6 +11,7 @@ interface HudBarProps {
   maxEnergy: number;
   energyBoost: 1 | 2;
   lastEnergyAt: number;
+  infiniteEnergyUntil?: number;
   now: number;
   muted: boolean;
   onOpenEnergy: () => void;
@@ -47,6 +48,7 @@ export function HudBar({
   maxEnergy,
   energyBoost,
   lastEnergyAt,
+  infiniteEnergyUntil = 0,
   now,
   muted,
   onOpenEnergy,
@@ -59,7 +61,9 @@ export function HudBar({
   const xpNeeded = getXpNeededForLevel(level);
   const xpPct = Math.min(100, Math.max(0, (xp / xpNeeded) * 100));
   const xpDashOffset = XP_RING_CIRCUMFERENCE * (1 - xpPct / 100);
-  const energyMissing = energy < maxEnergy;
+  const infRemainingMs = Math.max(0, infiniteEnergyUntil - now);
+  const isInfiniteEnergy = infRemainingMs > 0;
+  const energyMissing = !isInfiniteEnergy && energy < maxEnergy;
   const energyRemainingMs = energyMissing
     ? ENERGY_RECHARGE_MS - ((now - lastEnergyAt) % ENERGY_RECHARGE_MS)
     : 0;
@@ -122,24 +126,52 @@ export function HudBar({
             </span>
           </button>
 
-          {/* Energy */}
+          {/* Energy (glows cyan-gold with ∞ when Infinite Energy card is active!) */}
           <button
             type="button"
             onClick={onOpenEnergy}
-            className="relative flex items-center gap-[2px] h-[20px] @[360px]:h-[22px] @[410px]:h-[24px] pl-[12px] @[360px]:pl-[14px] @[410px]:pl-[16px] pr-[2px] @[410px]:pr-0.5 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F7E9CF] border-[1.5px] @[360px]:border-2 border-[#D4AA68] shadow-[0_2px_0_#96703B,inset_0_1px_0_rgba(255,255,255,0.95)] hover:brightness-[1.03] active:translate-y-[1px] transition-all cursor-pointer shrink-0"
-            title={`Енергія: ${energy}/${maxEnergy} — поповнити`}
+            className={`relative flex items-center gap-[2px] h-[20px] @[360px]:h-[22px] @[410px]:h-[24px] pl-[12px] @[360px]:pl-[14px] @[410px]:pl-[16px] pr-[2px] @[410px]:pr-0.5 rounded-full border-[1.5px] @[360px]:border-2 hover:brightness-[1.03] active:translate-y-[1px] transition-all cursor-pointer shrink-0 ${
+              isInfiniteEnergy
+                ? 'bg-gradient-to-b from-[#ECFEFF] via-[#CFFAFE] to-[#A5F3FC] border-[#06B6D4] shadow-[0_2px_0_#0E7490,0_0_10px_rgba(34,211,238,0.5)]'
+                : 'bg-gradient-to-b from-[#FFFFFF] to-[#F7E9CF] border-[#D4AA68] shadow-[0_2px_0_#96703B,inset_0_1px_0_rgba(255,255,255,0.95)]'
+            }`}
+            title={
+              isInfiniteEnergy
+                ? `Безкінечна енергія! Залишилось ${formatCountdown(infRemainingMs)}`
+                : `Енергія: ${energy}/${maxEnergy} — поповнити`
+            }
           >
-            <span className="gloss-cap absolute -left-[4px] @[360px]:-left-[5px] top-1/2 -translate-y-1/2 w-[17px] h-[17px] @[360px]:w-[19px] @[360px]:h-[19px] @[410px]:w-[21px] @[410px]:h-[21px] rounded-full bg-gradient-to-b from-[#FFF07C] via-[#FFC524] to-[#E58E09] border-[1.5px] border-white shadow-[0_1.5px_0_#9A5804,0_2px_3px_rgba(80,48,0,0.28)] flex items-center justify-center">
-              <Zap className="relative z-10 w-[9.5px] h-[9.5px] @[360px]:w-[10.5px] @[360px]:h-[10.5px] @[410px]:w-[11px] @[410px]:h-[11px] text-[#6E3602] fill-white drop-shadow-[0_0.5px_0_rgba(255,255,255,0.8)]" />
+            <span
+              className={`gloss-cap absolute -left-[4px] @[360px]:-left-[5px] top-1/2 -translate-y-1/2 w-[17px] h-[17px] @[360px]:w-[19px] @[360px]:h-[19px] @[410px]:w-[21px] @[410px]:h-[21px] rounded-full border-[1.5px] border-white flex items-center justify-center ${
+                isInfiniteEnergy
+                  ? 'bg-gradient-to-b from-[#67E8F9] via-[#06B6D4] to-[#0E7490] shadow-[0_1.5px_0_#155E75,0_0_8px_rgba(34,211,238,0.55)]'
+                  : 'bg-gradient-to-b from-[#FFF07C] via-[#FFC524] to-[#E58E09] shadow-[0_1.5px_0_#9A5804,0_2px_3px_rgba(80,48,0,0.28)]'
+              }`}
+            >
+              <Zap
+                className={`relative z-10 w-[9.5px] h-[9.5px] @[360px]:w-[10.5px] @[360px]:h-[10.5px] @[410px]:w-[11px] @[410px]:h-[11px] fill-white ${
+                  isInfiniteEnergy ? 'text-[#FFE066]' : 'text-[#6E3602]'
+                }`}
+              />
             </span>
             <div className="flex flex-col items-start leading-none">
-              <span className="text-[9.5px] @[360px]:text-[10px] @[410px]:text-[11px] font-display font-extrabold text-[#3B2616] whitespace-nowrap">
-                {energy}
+              <span
+                className={`text-[9.5px] @[360px]:text-[10px] @[410px]:text-[11px] font-display font-extrabold whitespace-nowrap ${
+                  isInfiniteEnergy ? 'text-[#0E7490]' : 'text-[#3B2616]'
+                }`}
+              >
+                {isInfiniteEnergy ? '∞' : energy}
               </span>
-              {energyMissing && (
-                <span className="text-[5.5px] @[360px]:text-[6px] @[410px]:text-[6.5px] font-bold text-[#8A6D4E] whitespace-nowrap leading-none">
-                  {formatCountdown(energyRemainingMs)}
+              {isInfiniteEnergy ? (
+                <span className="text-[5.5px] @[360px]:text-[6px] @[410px]:text-[6.5px] font-extrabold text-[#0E7490] whitespace-nowrap leading-none">
+                  {formatCountdown(infRemainingMs)}
                 </span>
+              ) : (
+                energyMissing && (
+                  <span className="text-[5.5px] @[360px]:text-[6px] @[410px]:text-[6.5px] font-bold text-[#8A6D4E] whitespace-nowrap leading-none">
+                    {formatCountdown(energyRemainingMs)}
+                  </span>
+                )
               )}
             </div>
             <span className="w-[11px] h-[11px] @[360px]:w-[13px] @[360px]:h-[13px] @[410px]:w-[14px] @[410px]:h-[14px] rounded-full bg-gradient-to-b from-[#40E38C] to-[#159350] text-white flex items-center justify-center shrink-0 shadow-[0_1px_0_#0D6335] ring-1 ring-white/80">

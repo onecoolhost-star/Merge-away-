@@ -296,6 +296,9 @@ const CHAIN_STYLE: Record<
   coin: { accent: '#F59E0B', soft: '#FFF6C2', deep: '#8C5006', glow: '#FFE785', sparkle: '#FFF9CC' },
   energy: { accent: '#EAB308', soft: '#FFF9C9', deep: '#854D0E', glow: '#FFEF8A', sparkle: '#FFFFFF' },
   xp: { accent: '#3B82F6', soft: '#DAEFFF', deep: '#1E3A8A', glow: '#A8D8FF', sparkle: '#F0F8FF' },
+  boostEnergy: { accent: '#06B6D4', soft: '#CFFAFE', deep: '#155E75', glow: '#67E8F9', sparkle: '#FFFDF0' },
+  boostRecharge: { accent: '#10B981', soft: '#D1FAE5', deep: '#065F46', glow: '#6EE7B7', sparkle: '#ECFFF6' },
+  boostUpgrade: { accent: '#9333EA', soft: '#F3E8FF', deep: '#581C87', glow: '#E9D5FF', sparkle: '#FFF3B0' },
 };
 
 const PEDESTAL_COLORS: Partial<Record<ChainId, { ring: string; base: string; top: string }>> = {
@@ -2280,6 +2283,141 @@ function renderBonus(chainId: ChainId, level: number) {
           <path d="M36.5 7.5 L15 35 H31 L26 56.5 L49.5 26.5 H33.5 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M33.5 14 L21 31 H31" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" opacity="0.9" />
           <TwinkleStar x={49} y={13} r={4} fill="#FFFFFF" stroke="#B87A08" />
+        </g>
+      </g>
+    );
+  }
+
+  if (chainId === 'boostEnergy') {
+    if (level >= 4) {
+      // Full glossy Infinite Energy Booster Card
+      return (
+        <g>
+          <GroundShadow rx={20} cy={56} />
+          <circle cx="32" cy="31" r="26" fill="#22D3EE" opacity="0.28" />
+          <rect x="11" y="7" width="42" height="49" rx="9" fill="url(#ma-blue)" stroke={S} strokeWidth="2.8" />
+          <rect x="14.5" y="10.5" width="35" height="42" rx="6.5" fill="#0891B2" stroke="#E0F2FE" strokeWidth="1.8" />
+          <path d="M16 12 H48 C48 20 38 24 16 25 Z" fill="#FFFFFF" opacity="0.3" />
+          {/* Radiant golden bolt behind ∞ emblem */}
+          <path d="M35 13 L21 31 H31 L27 48 L43 28 H33 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.9" strokeLinejoin="round" />
+          {/* Crisp white infinity pill badge */}
+          <rect x="17" y="34" width="30" height="14" rx="7" fill="#FFFDF4" stroke={S} strokeWidth="1.8" />
+          <path
+            d="M24.5 41 C24.5 38.2 28.5 38.2 32 41 C35.5 43.8 39.5 43.8 39.5 41 C39.5 38.2 35.5 38.2 32 41 C28.5 43.8 24.5 43.8 24.5 41 Z"
+            fill="none"
+            stroke="#0E7490"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <TwinkleStar x={49} y={11} r={4.2} fill="#FFF7B2" stroke={S} />
+          <TwinkleStar x={14} y={17} r={3} fill="#FFFFFF" stroke="#0E7490" />
+        </g>
+      );
+    }
+    const scale = 0.72 + level * 0.1;
+    return (
+      <g>
+        <GroundShadow rx={16} cy={54} />
+        <g transform={`translate(32 32) scale(${scale}) translate(-32 -32)`}>
+          <circle cx="32" cy="32" r="22" fill="#22D3EE" opacity={0.18 + level * 0.08} />
+          {level >= 2 && (
+            <rect x="16" y="13" width="32" height="38" rx="7" fill="#0891B2" stroke={S} strokeWidth="2.3" opacity="0.92" />
+          )}
+          {level >= 3 && (
+            <rect x="19" y="16" width="26" height="32" rx="5" fill="#22D3EE" stroke="#E0F7FA" strokeWidth="1.5" opacity="0.88" />
+          )}
+          <path d="M35.5 11 L17 34 H30 L26.5 53 L47 28 H34 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32.5 17 L22.5 30.5 H30.5" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.9" />
+          {level >= 2 && <TwinkleStar x={48} y={15} r={3.6} fill="#FFFFFF" stroke="#0E7490" />}
+          {level >= 3 && <TwinkleStar x={16} y={45} r={3.4} fill="#FFF7B2" stroke="#0E7490" />}
+        </g>
+      </g>
+    );
+  }
+
+  if (chainId === 'boostRecharge') {
+    if (level >= 4) {
+      // Full glossy Generator Instant Recharge Card
+      return (
+        <g>
+          <GroundShadow rx={20} cy={56} />
+          <circle cx="32" cy="31" r="26" fill="#34D399" opacity="0.28" />
+          <rect x="11" y="7" width="42" height="49" rx="9" fill="url(#ma-green)" stroke={S} strokeWidth="2.8" />
+          <rect x="14.5" y="10.5" width="35" height="42" rx="6.5" fill="#059669" stroke="#D1FAE5" strokeWidth="1.8" />
+          <path d="M16 12 H48 C48 20 38 24 16 25 Z" fill="#FFFFFF" opacity="0.3" />
+          {/* Clockwise refresh ring */}
+          <path d="M43 31 A11 11 0 1 1 38 21.5" fill="none" stroke="#FFFDF4" strokeWidth="4.2" strokeLinecap="round" />
+          <polygon points="34,16 44.5,19 37.5,27" fill="#FFE066" stroke={S} strokeWidth="1.6" strokeLinejoin="round" />
+          {/* Inner fast lightning dot */}
+          <path d="M33.5 24.5 L27 32.5 H32 L30 39 L37 30.5 H32 Z" fill="url(#ma-gold)" stroke={S} strokeWidth="1.4" strokeLinejoin="round" />
+          <TwinkleStar x={49} y={11} r={4.2} fill="#FFF7B2" stroke={S} />
+          <TwinkleStar x={14} y={46} r={3} fill="#D1FAE5" stroke="#065F46" />
+        </g>
+      );
+    }
+    const scale = 0.72 + level * 0.1;
+    return (
+      <g>
+        <GroundShadow rx={16} cy={54} />
+        <g transform={`translate(32 32) scale(${scale}) translate(-32 -32)`}>
+          <circle cx="32" cy="32" r="22" fill="#34D399" opacity={0.18 + level * 0.08} />
+          {level >= 2 && (
+            <rect x="16" y="13" width="32" height="38" rx="7" fill="#059669" stroke={S} strokeWidth="2.3" opacity="0.92" />
+          )}
+          {/* Golden gear / timer motif */}
+          <circle cx="32" cy="32" r="13.5" fill="url(#ma-green)" stroke={S} strokeWidth="2.4" />
+          <circle cx="32" cy="32" r="8.5" fill="#FFFDF4" stroke="#065F46" strokeWidth="1.8" />
+          <path d="M32 25 V32 L37 35" stroke="#059669" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          {level >= 2 && (
+            <path d="M43 22 L47 17" stroke="#FFE066" strokeWidth="2.6" strokeLinecap="round" />
+          )}
+          {level >= 3 && <TwinkleStar x={48} y={15} r={3.6} fill="#FFF7B2" stroke="#065F46" />}
+        </g>
+      </g>
+    );
+  }
+
+  if (chainId === 'boostUpgrade') {
+    if (level >= 4) {
+      // Full glossy Item Level-Up Booster Card
+      return (
+        <g>
+          <GroundShadow rx={20} cy={56} />
+          <circle cx="32" cy="31" r="26" fill="#C084FC" opacity="0.3" />
+          <rect x="11" y="7" width="42" height="49" rx="9" fill="url(#ma-purple)" stroke={S} strokeWidth="2.8" />
+          <rect x="14.5" y="10.5" width="35" height="42" rx="6.5" fill="#7E22CE" stroke="#FDE68A" strokeWidth="2" />
+          <path d="M16 12 H48 C48 20 38 24 16 25 Z" fill="#FFFFFF" opacity="0.32" />
+          {/* Bold golden UP arrow */}
+          <polygon points="32,14 45,29 37.5,29 37.5,41 26.5,41 26.5,29 19,29" fill="url(#ma-gold)" stroke={S} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Crisp +1 pill badge */}
+          <rect x="20" y="38" width="24" height="12" rx="6" fill="#FFFDF4" stroke={S} strokeWidth="1.7" />
+          <text x="32" y="47" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#6B21A8" fontFamily="Rubik, sans-serif">
+            +1
+          </text>
+          <TwinkleStar x={49} y={11} r={4.3} fill="#FFF7B2" stroke={S} />
+          <TwinkleStar x={14} y={16} r={3.2} fill="#F3E8FF" stroke="#581C87" />
+        </g>
+      );
+    }
+    const scale = 0.72 + level * 0.1;
+    return (
+      <g>
+        <GroundShadow rx={16} cy={54} />
+        <g transform={`translate(32 32) scale(${scale}) translate(-32 -32)`}>
+          <circle cx="32" cy="32" r="22" fill="#C084FC" opacity={0.18 + level * 0.08} />
+          {level >= 2 && (
+            <rect x="16" y="13" width="32" height="38" rx="7" fill="#7E22CE" stroke={S} strokeWidth="2.3" opacity="0.92" />
+          )}
+          <polygon
+            points="32,12 42,26 36,26 36,48 28,48 28,26 22,26"
+            fill="url(#ma-gold)"
+            stroke={S}
+            strokeWidth="2.3"
+            strokeLinejoin="round"
+          />
+          {level >= 2 && <circle cx="32" cy="38" r="3" fill="#FFF7B2" opacity="0.85" />}
+          {level >= 3 && <TwinkleStar x={48} y={15} r={3.8} fill="#FFF7B2" stroke="#581C87" />}
+          {level >= 3 && <TwinkleStar x={16} y={44} r={3.2} fill="#FFFFFF" stroke="#581C87" />}
         </g>
       </g>
     );

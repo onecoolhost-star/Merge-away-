@@ -4,6 +4,7 @@ import {
   FREE_DAILY_ENERGY,
   GENERATOR_RECHARGE_GEM_COST,
   GENERATORS,
+  INFINITE_ENERGY_DURATION_MS,
   LOGIN_REWARDS,
   MAX_ENERGY,
   MAX_GEN_PART_LEVEL,
@@ -17,7 +18,9 @@ import {
   STICKERS,
   WHEEL_EXTRA_SPIN_GEM_COST,
   WHEEL_SLICES,
+  formatCooldown,
   getBackdropDef,
+  getBoosterShortTitle,
   getGenPartName,
   getGenPartSellValue,
   getGeneratorStats,
@@ -27,7 +30,9 @@ import {
   getTodayKey,
   getXpNeededForLevel,
   isBackdropUnlocked,
+  isBoosterChain,
   isStickerUnlocked,
+  pickRandomBoosterChain,
   rollGeneratorDrop,
 } from './game/catalog';
 import {
@@ -410,17 +415,22 @@ export default function App() {
         const genId = getGeneratorIdForItem(item);
         if (!genId) return;
         const def = GENERATORS[genId];
-        const charges = item.charges ?? def.maxCharges;
+        const genStats = getGeneratorStats(def, item.level);
+        const charges = item.charges ?? genStats.maxCharges;
 
         if (charges <= 0) {
           sound.error();
           triggerShake(index);
-          showToast('Генератор відновлюється...');
+          const remMs = item.rechargeAt ? Math.max(0, item.rechargeAt - Date.now()) : genStats.rechargeMs;
+          showToast(`Перезарядження: ${formatCooldown(remMs)}`);
           return;
         }
+        const t = Date.now();
+        const isInfiniteEnergy = t < (state.infiniteEnergyUntil ?? 0);
         const boost = state.energyBoost === 2 ? 2 : 1;
-        const energyCost = state.energy >= boost ? boost : 1;
-        if (state.energy <= 0) {
+        const energyCost = isInfiniteEnergy ? 0 : state.energy >= boost ? boost : 1;
+        const effectiveBoost = isInfiniteEnergy ? boost : energyCost;
+        if (!isInfiniteEnergy && state.energy <= 0) {
           sound.error();
           triggerShake(index);
           showToast('Бракує енергії!');
@@ -435,11 +445,10 @@ export default function App() {
           return;
         }
 
-        const genStats = getGeneratorStats(def, item.level);
-        const isFever = Date.now() < feverUntil;
+        const isFever = t < feverUntil;
         const r = Math.random();
         let spawnLevel = 1;
-        if (energyCost === 2) {
+        if (effectiveBoost === 2) {
           const lv3Odds = Math.min(0.55, (isFever ? 0.45 : 0.18) + genStats.lv3Chance);
           spawnLevel = r < lv3Odds ? 3 : 2;
         } else {
@@ -454,20 +463,37 @@ export default function App() {
           anim: 'spawn' as const,
           spawnFromIdx: index,
         };
-        const t = Date.now();
         sound.spawn();
         if (drop.rarity === 'rare') {
           spawnBurst(emptyIdx, 10);
-          spawnFloater(emptyIdx, `Рідко! Рів. ${spawnLevel}`, '#DB2777');
+          spawnFloater(emptyIdx, `Рідко! Рів. ${spawnLevel}${isInfiniteEnergy ? ' ∞' : ''}`, '#DB2777');
         } else if (drop.rarity === 'secondary') {
           spawnBurst(emptyIdx, 6);
-          spawnFloater(emptyIdx, `Бонус! Рів. ${spawnLevel}`, '#2563EB');
+          spawnFloater(emptyIdx, `Бонус! Рів. ${spawnLevel}${isInfiniteEnergy ? ' ∞' : ''}`, '#2563EB');
         } else {
           spawnFloater(
             emptyIdx,
-            energyCost === 2 ? `Рів. ${spawnLevel} ×2!` : spawnLevel >= 2 ? `Рів. ${spawnLevel}!` : `+1`,
-            energyCost === 2 ? '#7C3AED' : spawnLevel >= 2 ? '#D97706' : def.accent
+            isInfiniteEnergy
+              ? spawnLevel >= 2
+                ? `Рів. ${spawnLevel} ∞`
+                : '∞!'
+              : energyCost === 2
+                ? `Рів. ${spawnLevel} ×2!`
+                : spawnLevel >= 2
+                  ? `Рів. ${spawnLevel}!`
+                  : `+1`,
+            isInfiniteEnergy
+              ? '#0891B2'
+              : energyCost === 2
+                ? '#7C3AED'
+                : spawnLevel >= 2
+                  ? '#D97706'
+                  : def.accent
           );
+        }
+
+        if (charges === 1) {
+          spawnFloater(index, `⏳ ${formatCooldown(genStats.rechargeMs)}`, '#8E5718');
         }
 
         setState((prev) => {
@@ -480,7 +506,8 @@ export default function App() {
               ...curGen,
               charges: nextCharges,
               maxCharges: genStats.maxCharges,
-              rechargeAt: curGen.rechargeAt ?? t + genStats.rechargeMs,
+              // Merge Away! rule: cooldown starts ONLY once the full batch runs out
+              rechargeAt: nextCharges <= 0 ? t + genStats.rechargeMs : null,
               anim: 'press',
             };
           }
@@ -488,11 +515,12 @@ export default function App() {
           return {
             ...prev,
             board: nextBoard,
-            energy: prev.energy - energyCost,
-            lastEnergyAt: wasFull ? t : prev.lastEnergyAt,
+            energy: energyCost > 0 ? prev.energy - energyCost : prev.energy,
+            lastEnergyAt: energyCost > 0 && wasFull ? t : prev.lastEnergyAt,
             totalSpawnsCount: (prev.totalSpawnsCount ?? 0) + 1,
             totalEnergySpent: (prev.totalEnergySpent ?? 0) + energyCost,
-            dailyQuests: incrementDailyProgress(prev, 'energySpent', energyCost),
+            dailyQuests:
+              energyCost > 0 ? incrementDailyProgress(prev, 'energySpent', energyCost) : prev.dailyQuests,
             discovered: addDiscovery(prev.discovered, dropChainId, spawnLevel),
             tutorialStep: prev.tutorialStep === 1 ? 2 : prev.tutorialStep,
           };
@@ -502,6 +530,87 @@ export default function App() {
       }
 
       if (item.kind === 'bonus') {
+        if (isBoosterChain(item.chainId)) {
+          if (item.level < 4) {
+            sound.error();
+            triggerShake(index);
+            showToast('Злийте 2 однакові частини, щоб зібрати картку!');
+            return;
+          }
+          if (item.chainId === 'boostEnergy') {
+            const tNow = Date.now();
+            sound.levelUp();
+            triggerConfetti();
+            spawnBurst(index, 14);
+            spawnFloater(index, '∞ Енергія +2:00!', '#0891B2');
+            setState((prev) => {
+              const nextBoard = [...prev.board];
+              nextBoard[index] = null;
+              return {
+                ...prev,
+                board: nextBoard,
+                infiniteEnergyUntil: Math.max(tNow, prev.infiniteEnergyUntil ?? 0) + INFINITE_ENERGY_DURATION_MS,
+              };
+            });
+            setSelectedIndex(null);
+            showToast('∞ Безкінечна енергія активована (+2:00)!');
+            return;
+          }
+          if (item.chainId === 'boostRecharge') {
+            const restoredIndices: number[] = [];
+            state.board.forEach((cell, ci) => {
+              if (!cell || cell.kind !== 'generator' || cell.locked) return;
+              const gid = getGeneratorIdForItem(cell);
+              const gDef = gid ? GENERATORS[gid] : null;
+              if (!gDef) return;
+              const gStats = getGeneratorStats(gDef, cell.level);
+              if ((cell.charges ?? gStats.maxCharges) < gStats.maxCharges || cell.rechargeAt) {
+                restoredIndices.push(ci);
+              }
+            });
+            if (restoredIndices.length === 0) {
+              sound.error();
+              triggerShake(index);
+              showToast('Усі генератори вже повністю заряджені!');
+              return;
+            }
+            sound.collectEnergy();
+            triggerConfetti();
+            restoredIndices.forEach((ri) => {
+              spawnBurst(ri, 10);
+              spawnFloater(ri, '↻ 100%!', '#059669');
+            });
+            setState((prev) => {
+              const nextBoard = [...prev.board];
+              nextBoard[index] = null;
+              for (const ri of restoredIndices) {
+                const c = nextBoard[ri];
+                if (!c || c.kind !== 'generator') continue;
+                const gid = getGeneratorIdForItem(c);
+                const gDef = gid ? GENERATORS[gid] : null;
+                if (!gDef) continue;
+                const gStats = getGeneratorStats(gDef, c.level);
+                nextBoard[ri] = {
+                  ...c,
+                  charges: gStats.maxCharges,
+                  maxCharges: gStats.maxCharges,
+                  rechargeAt: null,
+                  anim: 'merge',
+                };
+              }
+              return { ...prev, board: nextBoard };
+            });
+            clearAnimLater(restoredIndices, 380);
+            setSelectedIndex(null);
+            showToast(`Відновлено генераторів: ${restoredIndices.length}!`);
+            return;
+          }
+          // boostUpgrade Lv 4 is dragged onto a target item/generator
+          sound.select();
+          showToast('Перетягніть картку на предмет або генератор (+1 рів.)!');
+          return;
+        }
+
         const def = getItemDef(item.chainId, item.level);
         const val = def.collectValue ?? 1;
 
@@ -563,7 +672,7 @@ export default function App() {
         }
       }
     },
-    [state, feverUntil, showToast, spawnBurst, spawnFloater, triggerShake, applyXpGain, clearAnimLater]
+    [state, feverUntil, showToast, spawnBurst, spawnFloater, triggerShake, triggerConfetti, applyXpGain, clearAnimLater, markActivity]
   );
 
   const handleMoveOrMerge = useCallback(
@@ -585,6 +694,141 @@ export default function App() {
         });
         clearAnimLater([toIndex], 290);
         setSelectedIndex(toIndex);
+        return;
+      }
+
+      // Dragging Lv 4 Upgrade Card onto an unlocked item, generator, or genPart boosts its level +1!
+      if (
+        source.kind === 'bonus' &&
+        source.chainId === 'boostUpgrade' &&
+        source.level >= 4 &&
+        !target.locked &&
+        !target.isBubble
+      ) {
+        if (target.kind === 'item' && target.level < getMaxLevel(target.chainId)) {
+          const nextLv = target.level + 1;
+          const nextDef = getItemDef(target.chainId, nextLv);
+          sound.levelUp();
+          triggerConfetti();
+          spawnBurst(toIndex, 16);
+          spawnFloater(toIndex, `▲ Рів. ${nextLv}!`, '#7C3AED');
+          setState((prev) => {
+            const nextBoard = [...prev.board];
+            nextBoard[fromIndex] = null;
+            nextBoard[toIndex] = { ...target, level: nextLv, anim: 'merge' };
+            return {
+              ...prev,
+              board: nextBoard,
+              discovered: addDiscovery(prev.discovered, target.chainId, nextLv),
+            };
+          });
+          clearAnimLater([toIndex], 380);
+          setSelectedIndex(toIndex);
+          showToast(`Підвищено до рів. ${nextLv}: «${nextDef.name}»!`);
+          return;
+        }
+        if (target.kind === 'generator' && target.level < MAX_GENERATOR_LEVEL) {
+          const genId = getGeneratorIdForItem(target);
+          const genDef = genId ? GENERATORS[genId] : null;
+          if (genDef) {
+            const nextLv = target.level + 1;
+            const nextStats = getGeneratorStats(genDef, nextLv);
+            sound.levelUp();
+            triggerConfetti();
+            spawnBurst(toIndex, 18);
+            spawnFloater(toIndex, `▲ ★${nextLv}!`, '#7C3AED');
+            setState((prev) => {
+              const nextBoard = [...prev.board];
+              nextBoard[fromIndex] = null;
+              nextBoard[toIndex] = {
+                ...target,
+                level: nextLv,
+                charges: nextStats.maxCharges,
+                maxCharges: nextStats.maxCharges,
+                rechargeAt: null,
+                anim: 'merge',
+              };
+              return { ...prev, board: nextBoard };
+            });
+            clearAnimLater([toIndex], 380);
+            setSelectedIndex(toIndex);
+            showToast(`«${genDef.name}» підвищено до рівня ${nextLv}!`);
+            return;
+          }
+        }
+        if (target.kind === 'genPart' && target.level < MAX_GEN_PART_LEVEL) {
+          const nextLv = target.level + 1;
+          sound.levelUp();
+          triggerConfetti();
+          spawnBurst(toIndex, 14);
+          spawnFloater(toIndex, `▲ Ч.${nextLv}/3!`, '#7C3AED');
+          setState((prev) => {
+            const nextBoard = [...prev.board];
+            nextBoard[fromIndex] = null;
+            nextBoard[toIndex] = { ...target, level: nextLv, anim: 'merge' };
+            return { ...prev, board: nextBoard };
+          });
+          clearAnimLater([toIndex], 380);
+          setSelectedIndex(toIndex);
+          showToast(`Деталь підвищено до частини ${nextLv}/3!`);
+          return;
+        }
+      }
+
+      // Dragging Lv 4 Recharge Card onto an unlocked generator recharges ALL recharging generators!
+      if (
+        source.kind === 'bonus' &&
+        source.chainId === 'boostRecharge' &&
+        source.level >= 4 &&
+        target.kind === 'generator' &&
+        !target.locked
+      ) {
+        const restoredIndices: number[] = [];
+        state.board.forEach((cell, ci) => {
+          if (!cell || cell.kind !== 'generator' || cell.locked) return;
+          const gid = getGeneratorIdForItem(cell);
+          const gDef = gid ? GENERATORS[gid] : null;
+          if (!gDef) return;
+          const gStats = getGeneratorStats(gDef, cell.level);
+          if ((cell.charges ?? gStats.maxCharges) < gStats.maxCharges || cell.rechargeAt) {
+            restoredIndices.push(ci);
+          }
+        });
+        if (restoredIndices.length === 0) {
+          sound.error();
+          triggerShake(toIndex);
+          showToast('Усі генератори вже повністю заряджені!');
+          return;
+        }
+        sound.collectEnergy();
+        triggerConfetti();
+        restoredIndices.forEach((ri) => {
+          spawnBurst(ri, 10);
+          spawnFloater(ri, '↻ 100%!', '#059669');
+        });
+        setState((prev) => {
+          const nextBoard = [...prev.board];
+          nextBoard[fromIndex] = null;
+          for (const ri of restoredIndices) {
+            const c = nextBoard[ri];
+            if (!c || c.kind !== 'generator') continue;
+            const gid = getGeneratorIdForItem(c);
+            const gDef = gid ? GENERATORS[gid] : null;
+            if (!gDef) continue;
+            const gStats = getGeneratorStats(gDef, c.level);
+            nextBoard[ri] = {
+              ...c,
+              charges: gStats.maxCharges,
+              maxCharges: gStats.maxCharges,
+              rechargeAt: null,
+              anim: 'merge',
+            };
+          }
+          return { ...prev, board: nextBoard };
+        });
+        clearAnimLater(restoredIndices, 380);
+        setSelectedIndex(toIndex);
+        showToast(`Відновлено генераторів: ${restoredIndices.length}!`);
         return;
       }
 
@@ -680,28 +924,42 @@ export default function App() {
         if (comboTimerRef.current) window.clearTimeout(comboTimerRef.current);
         comboTimerRef.current = window.setTimeout(() => setMergeComboDisplay(0), 4600);
 
+        const isBoosterMerge = source.kind === 'bonus' && isBoosterChain(source.chainId);
         if (wasLocked) {
           sound.unlockWeb();
+        } else if (isBoosterMerge && nextLevel >= 4) {
+          sound.levelUp();
+          triggerConfetti();
         } else {
           sound.merge(Math.min(8, nextLevel + (nextCombo > 1 ? 1 : 0)));
         }
         spawnBurst(toIndex, nextLevel >= 4 || nextCombo >= 2 ? 12 : 8);
         spawnFloater(
           toIndex,
-          source.kind === 'genPart'
-            ? nextLevel >= MAX_GEN_PART_LEVEL
-              ? `Частина 3/3! ⚡`
+          isBoosterMerge
+            ? nextLevel >= 4
+              ? 'Картка готова! ✦'
               : `Частина ${nextLevel}/3!`
-            : wasLocked
-              ? `Звільнено! Рів. ${nextLevel}`
+            : source.kind === 'genPart'
+              ? nextLevel >= MAX_GEN_PART_LEVEL
+                ? `Частина 3/3! ⚡`
+                : `Частина ${nextLevel}/3!`
+              : wasLocked
+                ? `Звільнено! Рів. ${nextLevel}`
+                : nextCombo >= 2
+                  ? `Комбо ×${nextCombo}! Рів. ${nextLevel}`
+                  : `Рів. ${nextLevel}!`,
+          isBoosterMerge
+            ? source.chainId === 'boostEnergy'
+              ? '#0891B2'
+              : source.chainId === 'boostRecharge'
+                ? '#059669'
+                : '#7C3AED'
+            : source.kind === 'genPart'
+              ? '#2563EB'
               : nextCombo >= 2
-                ? `Комбо ×${nextCombo}! Рів. ${nextLevel}`
-                : `Рів. ${nextLevel}!`,
-          source.kind === 'genPart'
-            ? '#2563EB'
-            : nextCombo >= 2
-              ? '#DB2777'
-              : '#1B8A5A'
+                ? '#DB2777'
+                : '#1B8A5A'
         );
 
         let bonusIndex = -1;
@@ -722,26 +980,35 @@ export default function App() {
             setFeverMeter(nextFeverVal);
           }
         }
-        if (source.kind === 'item' && nextLevel >= 3) {
+        if (source.kind === 'item' && nextLevel >= 2) {
           const tempBoard = [...state.board];
           tempBoard[fromIndex] = null;
           const freeIdx = findNearestEmptyCell(tempBoard, toIndex);
           if (freeIdx !== -1) {
-            const roll = Math.random();
-            if (roll < 0.16 && nextLevel <= 6) {
-              // Playducky signature floating bonus duplicate bubble!
+            const boosterChance =
+              nextLevel >= 5 ? (isFeverNow ? 0.28 : 0.2) : isFeverNow ? 0.14 : 0.08;
+            if (Math.random() < boosterChance) {
+              const bc = pickRandomBoosterChain();
               bonusIndex = freeIdx;
-              bonusItem = createBubble(source.chainId as ItemCategory, nextLevel);
-            } else if (roll < (isFeverNow ? 0.62 : 0.42)) {
-              bonusIndex = freeIdx;
-              const bRoll = Math.random();
-              bonusItem =
-                bRoll < 0.45
-                  ? createBonus('coin', isFeverNow ? 2 : 1)
-                  : bRoll < 0.78
-                    ? createBonus('xp', 1)
-                    : createBonus('energy', 1);
-              bonusItem = { ...bonusItem, anim: 'spawn' };
+              bonusItem = { ...createBonus(bc, 1), anim: 'spawn' };
+              spawnFloater(freeIdx, `✦ ${getBoosterShortTitle(bc)}`, '#7C3AED');
+            } else if (nextLevel >= 3) {
+              const roll = Math.random();
+              if (roll < 0.16 && nextLevel <= 6) {
+                // Playducky signature floating bonus duplicate bubble!
+                bonusIndex = freeIdx;
+                bonusItem = createBubble(source.chainId as ItemCategory, nextLevel);
+              } else if (roll < (isFeverNow ? 0.62 : 0.42)) {
+                bonusIndex = freeIdx;
+                const bRoll = Math.random();
+                bonusItem =
+                  bRoll < 0.45
+                    ? createBonus('coin', isFeverNow ? 2 : 1)
+                    : bRoll < 0.78
+                      ? createBonus('xp', 1)
+                      : createBonus('energy', 1);
+                bonusItem = { ...bonusItem, anim: 'spawn' };
+              }
             }
           }
         }
@@ -989,8 +1256,24 @@ export default function App() {
         xpRes.next.completedOrdersCount
       );
 
+      const isVip = (order.rewardStars ?? 1) >= 3;
+      let bonusParcels = xpRes.next.parcels;
+      if (isVip || Math.random() < 0.3) {
+        const bc = pickRandomBoosterChain();
+        const bLv = isVip ? 2 : 1;
+        bonusParcels = [
+          ...bonusParcels,
+          createParcel(`Картка: ${getBoosterShortTitle(bc)}`, {
+            kind: 'bonus',
+            chainId: bc,
+            level: bLv,
+          }),
+        ];
+      }
+
       return {
         ...xpRes.next,
+        parcels: bonusParcels,
         orders: [...remainingOrders, freshOrder],
       };
     });
@@ -1293,6 +1576,7 @@ export default function App() {
       const partPool = eligibleGens.length > 0 ? eligibleGens.map((g) => g.chainId) : ['bakery' as ItemCategory];
       const partCat = partPool[Math.floor(Math.random() * partPool.length)] ?? 'bakery';
       const genName = GENERATORS[`gen_${partCat}` as GeneratorId]?.name ?? 'Генератор';
+      const bc = pickRandomBoosterChain();
       return {
         ...prev,
         coins: prev.coins + 60,
@@ -1307,10 +1591,15 @@ export default function App() {
             chainId: partCat,
             level: 1,
           }),
+          createParcel(`Картка: ${getBoosterShortTitle(bc)}`, {
+            kind: 'bonus',
+            chainId: bc,
+            level: 2,
+          }),
         ],
       };
     });
-    showToast('Скарбничку розбито! +60 мон. · +6 крист. · +30 ен. · деталь генератора!');
+    showToast('Скарбничку розбито! +60 мон. · +6 крист. · +30 ен. · деталь + частина картки!');
     triggerConfetti();
   };
 
@@ -1325,6 +1614,8 @@ export default function App() {
       const partPool = eligibleGens.length > 0 ? eligibleGens.map((g) => g.chainId) : ['garden' as ItemCategory];
       const partCat = partPool[Math.floor(Math.random() * partPool.length)] ?? 'garden';
       const genName = GENERATORS[`gen_${partCat}` as GeneratorId]?.name ?? 'Генератор';
+      const bc = pickRandomBoosterChain();
+      const bLv = Math.random() < 0.35 ? 4 : 2;
       return {
         ...prev,
         coins: prev.coins + 50,
@@ -1334,7 +1625,12 @@ export default function App() {
         starChestProgress: Math.max(0, (prev.starChestProgress ?? 0) - STAR_CHEST_TARGET),
         parcels: [
           ...prev.parcels,
-          createParcel('Зоряний подарунок', { kind: 'bonus', chainId: 'energy', level: 2 }),
+          createParcel(
+            bLv === 4
+              ? `Картка: ${getBoosterShortTitle(bc)}`
+              : `Частина: ${getBoosterShortTitle(bc)}`,
+            { kind: 'bonus', chainId: bc, level: bLv }
+          ),
           createParcel(`Деталь: ${genName}`, {
             kind: 'genPart',
             chainId: partCat,
@@ -1343,7 +1639,7 @@ export default function App() {
         ],
       };
     });
-    showToast('Зіркову скриню відкрито! +50 мон. · +5 крист. · деталь генератора!');
+    showToast('Зіркову скриню відкрито! +50 мон. · +5 крист. · деталь + картка!');
   };
 
   const handleTriggerHint = () => {
@@ -1405,9 +1701,15 @@ export default function App() {
         else if (slice.kind === 'stars') stars += slice.amount;
         else if (slice.kind === 'dice') dice += slice.amount;
         else {
+          const bc = pickRandomBoosterChain();
+          const bLv = Math.random() < 0.5 ? 4 : 2;
           parcels = [
             ...parcels,
-            createParcel('Приз колеса', { kind: 'bonus', chainId: 'coin', level: 3 }),
+            createParcel(`Картка: ${getBoosterShortTitle(bc)}`, {
+              kind: 'bonus',
+              chainId: bc,
+              level: bLv,
+            }),
           ];
         }
 
@@ -1478,11 +1780,16 @@ export default function App() {
             dice += tile.amount;
             rewardMsg = `+${tile.amount} кубик!`;
           } else {
+            const bc = pickRandomBoosterChain();
             parcels = [
               ...parcels,
-              createParcel('Приз кубика', { kind: 'bonus', chainId: 'coin', level: 3 }),
+              createParcel(`Картка: ${getBoosterShortTitle(bc)}`, {
+                kind: 'bonus',
+                chainId: bc,
+                level: 2,
+              }),
             ];
-            rewardMsg = 'Бонус у черзі!';
+            rewardMsg = `Частина: ${getBoosterShortTitle(bc)}!`;
           }
 
           if (crossedStart) {
@@ -1863,6 +2170,7 @@ export default function App() {
           maxEnergy={state.maxEnergy}
           energyBoost={state.energyBoost}
           lastEnergyAt={state.lastEnergyAt}
+          infiniteEnergyUntil={state.infiniteEnergyUntil ?? 0}
           now={now}
           muted={state.muted}
           onOpenEnergy={() => {

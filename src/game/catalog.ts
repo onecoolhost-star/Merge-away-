@@ -32,7 +32,7 @@ export const MAX_ENERGY = 100;
 export const ENERGY_RECHARGE_MS = 75_000; // +1 energy every 75s for a tougher, strategic pacing
 export const MAX_STORAGE_CAPACITY = 12;
 export const BUBBLE_DURATION_MS = 60_000; // 60s before bubble pops into bonus coin
-export const GENERATOR_RECHARGE_GEM_COST = 3;
+export const GENERATOR_RECHARGE_GEM_COST = 4;
 export const FREE_DAILY_ENERGY = 20;
 export const PIGGY_TARGET = 16;
 export const WHEEL_EXTRA_SPIN_GEM_COST = 4;
@@ -40,13 +40,43 @@ export const ORDER_STREAK_WINDOW_MS = 120_000; // 2 min hot streak window
 export const STAR_CHEST_TARGET = 12;
 export const MAX_GEN_PART_LEVEL = 3; // Merge 1+1 -> 2, 2+2 -> 3, 3+3 -> full generator!
 export const MAX_GENERATOR_LEVEL = 5;
+export const INFINITE_ENERGY_DURATION_MS = 120_000; // 2:00 of unlimited generator taps!
+export const BOOSTER_CHAIN_IDS = ['boostEnergy', 'boostRecharge', 'boostUpgrade'] as const;
+export type BoosterChainId = (typeof BOOSTER_CHAIN_IDS)[number];
+
+export function isBoosterChain(chainId: ChainId): chainId is BoosterChainId {
+  return (
+    chainId === 'boostEnergy' ||
+    chainId === 'boostRecharge' ||
+    chainId === 'boostUpgrade'
+  );
+}
+
+export function pickRandomBoosterChain(): BoosterChainId {
+  return BOOSTER_CHAIN_IDS[Math.floor(Math.random() * BOOSTER_CHAIN_IDS.length)];
+}
+
+export function getBoosterShortTitle(chainId: BoosterChainId): string {
+  if (chainId === 'boostEnergy') return 'Безкінечна енергія';
+  if (chainId === 'boostRecharge') return 'Відновлення генераторів';
+  return 'Підвищення рівня';
+}
+
+export function formatCooldown(ms: number): string {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
 
 export function getGeneratorStats(def: GeneratorDef, level = 1) {
   const lv = Math.max(1, Math.min(MAX_GENERATOR_LEVEL, level));
+  // Original Merge Away! balance: 30–40 items per burst, then 1–2 min cooldown by type & level
+  const chargeBonus = Math.round((lv - 1) * 1.5); // Lv1:+0, Lv2:+2, Lv3:+3, Lv4:+5, Lv5:+6
   return {
     level: lv,
-    maxCharges: def.maxCharges + (lv - 1) * 2,
-    rechargeMs: Math.max(12_000, Math.round(def.rechargeMs * Math.pow(0.91, lv - 1))),
+    maxCharges: Math.min(40, def.maxCharges + chargeBonus),
+    rechargeMs: Math.max(60_000, Math.min(120_000, Math.round(def.rechargeMs * Math.pow(0.92, lv - 1)))),
     lv2Chance: Math.min(0.4, 0.1 + (lv - 1) * 0.07),
     lv3Chance: lv >= 3 ? Math.min(0.2, (lv - 2) * 0.05) : 0,
     upgradeCoinCost: Math.round(95 * lv + (lv - 1) * (lv - 1) * 85),
@@ -181,8 +211,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Кошик пекаря',
     chainId: 'bakery',
     description: 'Створює борошно й тісто для солодкої випічки.',
-    maxCharges: 9,
-    rechargeMs: 28_000,
+    maxCharges: 34,
+    rechargeMs: 84_000, // 1:24 -> 1:00 at Lv5
     accent: '#C96F28',
     bgTint: '#FBF0E4',
     unlockLevel: 1,
@@ -192,8 +222,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Садовий ящик',
     chainId: 'garden',
     description: 'Дарує насіння та паростки для садових квітів.',
-    maxCharges: 9,
-    rechargeMs: 30_000,
+    maxCharges: 34,
+    rechargeMs: 86_000, // 1:26 -> 1:02 at Lv5
     accent: '#2B8259',
     bgTint: '#E9F5EE',
     unlockLevel: 3,
@@ -203,8 +233,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Скринька майстра',
     chainId: 'tools',
     description: 'Видає цвяхи та шурупи для ремонту містечка.',
-    maxCharges: 9,
-    rechargeMs: 32_000,
+    maxCharges: 34,
+    rechargeMs: 88_000, // 1:28 -> 1:03 at Lv5
     accent: '#4C6482',
     bgTint: '#EBF0F6',
     unlockLevel: 5,
@@ -214,8 +244,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Кавоварка',
     chainId: 'coffee',
     description: 'Зерна та еспресо для затишної кав’ярні.',
-    maxCharges: 8,
-    rechargeMs: 34_000,
+    maxCharges: 32,
+    rechargeMs: 92_000, // 1:32 -> 1:06 at Lv5
     accent: '#7A4B32',
     bgTint: '#F4EBE5',
     unlockLevel: 7,
@@ -225,8 +255,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Спортивна сумка',
     chainId: 'football',
     description: 'Видає футбольне екіпірування та кубки.',
-    maxCharges: 8,
-    rechargeMs: 34_000,
+    maxCharges: 32,
+    rechargeMs: 94_000, // 1:34 -> 1:07 at Lv5
     accent: '#1E7E4E',
     bgTint: '#E6F5EC',
     unlockLevel: 9,
@@ -236,8 +266,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Коробка гаджетів',
     chainId: 'tech',
     description: 'Збирає аксесуари та комп’ютерну техніку.',
-    maxCharges: 8,
-    rechargeMs: 36_000,
+    maxCharges: 32,
+    rechargeMs: 96_000, // 1:36 -> 1:09 at Lv5
     accent: '#2D6BA3',
     bgTint: '#E8F2FA',
     unlockLevel: 11,
@@ -247,8 +277,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Скриня іграшок',
     chainId: 'dolls',
     description: 'Створює милі дитячі ляльки та аксесуари.',
-    maxCharges: 8,
-    rechargeMs: 36_000,
+    maxCharges: 32,
+    rechargeMs: 98_000, // 1:38 -> 1:10 at Lv5
     accent: '#C4537A',
     bgTint: '#FBEBF1',
     unlockLevel: 13,
@@ -258,8 +288,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Крижана брила',
     chainId: 'penguins',
     description: 'Приховує крижинки, яйця та веселих пінгвінів.',
-    maxCharges: 8,
-    rechargeMs: 38_000,
+    maxCharges: 32,
+    rechargeMs: 100_000, // 1:40 -> 1:12 at Lv5
     accent: '#2A7B9B',
     bgTint: '#E6F4F9',
     unlockLevel: 15,
@@ -269,8 +299,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Мольберт художника',
     chainId: 'art',
     description: 'Дарує олівці, фарби та полотна для шедеврів.',
-    maxCharges: 8,
-    rechargeMs: 38_000,
+    maxCharges: 31,
+    rechargeMs: 104_000, // 1:44 -> 1:15 at Lv5
     accent: '#9D4EDD',
     bgTint: '#F5ECFC',
     unlockLevel: 17,
@@ -280,8 +310,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Музична скринька',
     chainId: 'music',
     description: 'Створює ноти та дзвінкі інструменти для свята.',
-    maxCharges: 8,
-    rechargeMs: 40_000,
+    maxCharges: 31,
+    rechargeMs: 106_000, // 1:46 -> 1:16 at Lv5
     accent: '#E05A47',
     bgTint: '#FDF0ED',
     unlockLevel: 19,
@@ -291,8 +321,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Кошик для пікніка',
     chainId: 'picnic',
     description: 'Спокусливі ягоди та соковиті фрукти для всієї родини.',
-    maxCharges: 8,
-    rechargeMs: 40_000,
+    maxCharges: 31,
+    rechargeMs: 108_000, // 1:48 -> 1:17 at Lv5
     accent: '#E87B1E',
     bgTint: '#FFF3E6',
     unlockLevel: 21,
@@ -302,8 +332,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Рюкзак туриста',
     chainId: 'camping',
     description: 'Спорядження для пригод, походів і мандрівок.',
-    maxCharges: 8,
-    rechargeMs: 42_000,
+    maxCharges: 31,
+    rechargeMs: 110_000, // 1:50 -> 1:19 at Lv5
     accent: '#2E7D6B',
     bgTint: '#E8F5F1',
     unlockLevel: 23,
@@ -313,8 +343,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Скриня моряка',
     chainId: 'marine',
     description: 'Хвилі приносять мушлі, перлини та морські реліквії.',
-    maxCharges: 8,
-    rechargeMs: 44_000,
+    maxCharges: 30,
+    rechargeMs: 114_000, // 1:54 -> 1:22 at Lv5
     accent: '#2563EB',
     bgTint: '#EAF2FF',
     unlockLevel: 25,
@@ -324,8 +354,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Котел алхіміка',
     chainId: 'potions',
     description: 'Варить трави, зілля та сяючі еліксири мани.',
-    maxCharges: 8,
-    rechargeMs: 45_000,
+    maxCharges: 30,
+    rechargeMs: 116_000, // 1:56 -> 1:23 at Lv5
     accent: '#65A30D',
     bgTint: '#F2FCE2',
     unlockLevel: 27,
@@ -335,8 +365,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Зоряний телескоп',
     chainId: 'astronomy',
     description: 'Відкриває зоряний пил, сузір’я, планети та галактики.',
-    maxCharges: 8,
-    rechargeMs: 46_000,
+    maxCharges: 30,
+    rechargeMs: 118_000, // 1:58 -> 1:25 at Lv5
     accent: '#4F46E5',
     bgTint: '#EEF0FF',
     unlockLevel: 29,
@@ -346,8 +376,8 @@ export const GENERATORS: Record<GeneratorId, GeneratorDef> = {
     name: 'Ювелірна скринька',
     chainId: 'jewelry',
     description: 'Дарує самоцвіти, персні та королівські прикраси.',
-    maxCharges: 8,
-    rechargeMs: 48_000,
+    maxCharges: 30,
+    rechargeMs: 120_000, // 2:00 -> 1:26 at Lv5
     accent: '#C026D3',
     bgTint: '#FDF0FF',
     unlockLevel: 31,
@@ -697,6 +727,45 @@ export const CHAINS: Record<ChainId, ChainDef> = {
       { level: 2, name: 'Блакитна зірка', sellValue: 5, collectValue: 15 },
       { level: 3, name: 'Зоряний сувій', sellValue: 12, collectValue: 40 },
       { level: 4, name: 'Медаль майстра', sellValue: 25, collectValue: 100 },
+    ],
+  },
+  boostEnergy: {
+    id: 'boostEnergy',
+    title: 'Безкінечна енергія',
+    kind: 'bonus',
+    accent: '#0891B2',
+    bgTint: '#E0F7FA',
+    items: [
+      { level: 1, name: 'Іскра енергії (Ч.1/3)', sellValue: 4 },
+      { level: 2, name: 'Промінь енергії (Ч.2/3)', sellValue: 10 },
+      { level: 3, name: 'Сфера енергії (Ч.3/3)', sellValue: 22 },
+      { level: 4, name: 'Картка безкінечної енергії', sellValue: 50, collectValue: 120 },
+    ],
+  },
+  boostRecharge: {
+    id: 'boostRecharge',
+    title: 'Відновлення генераторів',
+    kind: 'bonus',
+    accent: '#059669',
+    bgTint: '#E2FBF0',
+    items: [
+      { level: 1, name: 'Гвинтик часу (Ч.1/3)', sellValue: 4 },
+      { level: 2, name: 'Шестерня часу (Ч.2/3)', sellValue: 10 },
+      { level: 3, name: 'Механізм часу (Ч.3/3)', sellValue: 22 },
+      { level: 4, name: 'Картка відновлення генераторів', sellValue: 50, collectValue: 1 },
+    ],
+  },
+  boostUpgrade: {
+    id: 'boostUpgrade',
+    title: 'Підвищення рівня',
+    kind: 'bonus',
+    accent: '#9333EA',
+    bgTint: '#F4E9FF',
+    items: [
+      { level: 1, name: 'Уламок зірки (Ч.1/3)', sellValue: 5 },
+      { level: 2, name: 'Промінь зірки (Ч.2/3)', sellValue: 12 },
+      { level: 3, name: 'Кристал росту (Ч.3/3)', sellValue: 26 },
+      { level: 4, name: 'Картка підвищення рівня', sellValue: 60, collectValue: 1 },
     ],
   },
 };

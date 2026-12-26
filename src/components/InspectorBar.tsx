@@ -19,6 +19,7 @@ import {
   GENERATORS,
   MAX_GEN_PART_LEVEL,
   MAX_GENERATOR_LEVEL,
+  formatCooldown,
   getGenPartName,
   getGenPartSellValue,
   getGeneratorDropTable,
@@ -26,6 +27,7 @@ import {
   getItemDef,
   getMaxLevel,
   getXpNeededForLevel,
+  isBoosterChain,
 } from '../game/catalog';
 import { getGeneratorIdForItem } from '../game/engine';
 import { BoardItem, GeneratorId } from '../game/types';
@@ -204,7 +206,7 @@ export function InspectorBar({
                 <div className="text-[10px] font-semibold text-[#8A7562] truncate tabular-nums">
                   {isLocked
                     ? `Відкриється на рів. ${def.unlockLevel}`
-                    : `Рів. ${selectedItem.level}/${MAX_GENERATOR_LEVEL} · ⚡${stats.maxCharges} · ${Math.round(stats.rechargeMs / 1000)}с`}
+                    : `Рів. ${selectedItem.level}/${MAX_GENERATOR_LEVEL} · ⚡${stats.maxCharges} · ${formatCooldown(stats.rechargeMs)}`}
                 </div>
               </div>
             </button>
@@ -224,7 +226,7 @@ export function InspectorBar({
                         ? 'bg-gradient-to-b from-[#FFE066] to-[#E5A11A] hover:brightness-105 text-[#4A2E07] shadow-[0_2px_0_#A67312]'
                         : 'bg-[#EDE3D2] text-[#8F7C66] opacity-70 cursor-not-allowed'
                     }`}
-                    title={`Покращити до рів. ${selectedItem.level + 1}: +3 заряди, швидша перезарядка, вищий шанс рідкісних предметів`}
+                    title={`Покращити до рів. ${selectedItem.level + 1}: більше зарядів (30–40), швидша перезарядка (1–2 хв), вищий шанс рідкісних предметів`}
                   >
                     <ArrowUp className="relative z-10 w-3 h-3 stroke-[3]" />
                     <Coins className="relative z-10 w-2.5 h-2.5" />
@@ -445,9 +447,17 @@ export function InspectorBar({
               <div className="text-[10px] font-semibold text-[#8A7562] tabular-nums truncate">
                 {selectedItem.isBubble
                   ? `Бульбашка · Копія рів. ${selectedItem.level}`
-                  : canQuickSubmit
-                    ? 'Готово! ×2 клік — здати замовлення'
-                    : `Рів. ${selectedItem.level}/${maxLv}${sourceGen ? ` · ${sourceGen.name}` : ''}`}
+                  : selectedItem.kind === 'bonus' && isBoosterChain(selectedItem.chainId)
+                    ? selectedItem.level < 4
+                      ? `Частина ${selectedItem.level}/3 · Злийте 2 однакові`
+                      : selectedItem.chainId === 'boostEnergy'
+                        ? '2:00 безлімітної енергії (∞)'
+                        : selectedItem.chainId === 'boostRecharge'
+                          ? 'Миттєво зарядити всі генератори'
+                          : 'Перетягніть на предмет (+1 рів.)'
+                    : canQuickSubmit
+                      ? 'Готово! ×2 клік — здати замовлення'
+                      : `Рів. ${selectedItem.level}/${maxLv}${sourceGen ? ` · ${sourceGen.name}` : ''}`}
               </div>
             </div>
           </button>
@@ -475,6 +485,66 @@ export function InspectorBar({
                   {selectedItem.bubbleGemCost ?? 2}
                 </button>
               </div>
+            ) : selectedItem.kind === 'bonus' && isBoosterChain(selectedItem.chainId) ? (
+              selectedItem.level < 4 ? (
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={onStore}
+                    disabled={!storageHasSpace}
+                    className="w-8 h-8 rounded-xl bg-[#F4EDE0] hover:bg-[#E9DFCD] disabled:opacity-40 text-[#5B4B3E] flex items-center justify-center transition-colors cursor-pointer"
+                    title={storageHasSpace ? 'В комору' : 'Комора заповнена'}
+                  >
+                    <Archive className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onSell}
+                    className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#FDF2DC] hover:bg-[#F7E5C0] border border-[#E6D0A3] text-[#8E5718] text-[11px] font-extrabold transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                    title="Продати частину за монети"
+                  >
+                    <Coins className="w-3 h-3" />+{itemDef.sellValue}
+                  </button>
+                </div>
+              ) : selectedItem.chainId === 'boostEnergy' ? (
+                <button
+                  type="button"
+                  onClick={onCollect}
+                  className="gloss-cap px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-[#22D3EE] to-[#0284C7] hover:brightness-105 text-white text-[10px] font-extrabold shadow-[0_2px_0_#075985] transition-all shrink-0 cursor-pointer tabular-nums whitespace-nowrap"
+                  title="Активувати 2 хвилини безкінечної енергії"
+                >
+                  <span className="relative z-10">∞ +2:00</span>
+                </button>
+              ) : selectedItem.chainId === 'boostRecharge' ? (
+                <button
+                  type="button"
+                  onClick={onCollect}
+                  className="gloss-cap px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-[#34D399] to-[#059669] hover:brightness-105 text-white text-[10px] font-extrabold shadow-[0_2px_0_#065F46] transition-all shrink-0 cursor-pointer whitespace-nowrap"
+                  title="Миттєво зарядити всі генератори на дошці"
+                >
+                  <span className="relative z-10">↻ Все</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={onStore}
+                    disabled={!storageHasSpace}
+                    className="w-8 h-8 rounded-xl bg-[#F4EDE0] hover:bg-[#E9DFCD] disabled:opacity-40 text-[#5B4B3E] flex items-center justify-center transition-colors cursor-pointer"
+                    title={storageHasSpace ? 'В комору' : 'Комора заповнена'}
+                  >
+                    <Archive className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onSell}
+                    className="flex items-center gap-0.5 px-2 py-1.5 rounded-xl bg-[#FDF2DC] hover:bg-[#F7E5C0] border border-[#E6D0A3] text-[#8E5718] text-[11px] font-extrabold transition-colors cursor-pointer tabular-nums whitespace-nowrap"
+                    title="Продати картку за монети"
+                  >
+                    <Coins className="w-3 h-3" />+{itemDef.sellValue}
+                  </button>
+                </div>
+              )
             ) : selectedItem.kind === 'bonus' ? (
               <button
                 type="button"
